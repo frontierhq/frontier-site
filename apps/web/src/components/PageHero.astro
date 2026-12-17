@@ -7,15 +7,12 @@ const {
 } = Astro.props
 ---
 
-<section class="bg-frontier-dark px-6 pt-36 pb-20 text-frontier-white lg:px-8">
-  <div class="mx-auto max-w-7xl">
-    {
-      eyebrow && (
-        <p class="text-sm font-bold uppercase tracking-[0.25em] text-frontier-cyan">
-          {eyebrow}
-        </p>
-      )
-    }
+<section
+  data-theme="dark"
+  class="bg-frontier-dark px-6 pt-12 pb-16 text-frontier-white sm:pt-16 sm:pb-20 lg:px-8 lg:pt-12"
+>
+  <div class="mx-auto max-w-frontier">
+    {eyebrow && <p class="eyebrow context-label">{eyebrow}</p>}
 
     <h1
       class="mt-6 max-w-5xl text-5xl font-bold leading-none tracking-tight sm:text-6xl lg:text-7xl"
@@ -33,7 +30,7 @@ const {
 
     {
       subHeading && (
-        <p class="mt-10 max-w-3xl text-lg leading-8 text-frontier-light-grey">
+        <p class="mt-8 max-w-[65ch] text-lg leading-8 text-muted">
           {subHeading}
         </p>
       )

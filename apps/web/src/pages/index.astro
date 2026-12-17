@@ -1,97 +1,70 @@
 ---
-import { getCollection } from 'astro:content'
-
+import { getCollection, getEntry } from 'astro:content'
+import Capabilities from '../components/Capabilities.astro'
 import CTASection from '../components/CTASection.astro'
 import FeaturedCaseStudies from '../components/FeaturedCaseStudies.astro'
 import Hero from '../components/Hero.astro'
+import HowWeWork from '../components/HowWeWork.astro'
 import Layout from '../layouts/Layout.astro'
 import PartnerEcosystem from '../components/PartnerEcosystem.astro'
-import PlatformEstate from '../components/PlatformEstate.astro'
-import WhatWeDo from '../components/WhatWeDo.astro'
-import WhyProgressGetsHard from '../components/WhyProgressGetsHard.astro'
+import SectionDivider from '../components/SectionDivider.astro'
 
-type HomePage = {
-  title?: string
-  seoTitle?: string
-  seoDescription?: string
-  hero?: Record<string, string>
-}
-
-// type HomeService = {
-//   title: string
-//   slug: {
-//     current: string
-//   }
-//   summary?: string
-// }
-
-type HomePartner = {
-  name: string
-  slug?: {
-    current: string
-  }
-}
-
-type HomeCaseStudy = {
-  title: string
-  slug: {
-    current: string
-  }
-  summary?: string
-  clientType?: string
-}
-
-const page = (await getCollection('pages')).find(
-  (entry) => entry.data.slug === 'home'
-)
-const partners: HomePartner[] = (await getCollection('partners'))
+const page = await getEntry('pages', 'home')
+if (!page?.data.hero || !page.data.homepage)
+  throw new Error('The homepage content is missing its hero or sections.')
+const { hero, homepage } = page.data
+const partners = (await getCollection('partners'))
   .sort((a, b) => a.data.name.localeCompare(b.data.name))
-  .map(({ data }) => ({ name: data.name, slug: { current: data.slug } }))
-const caseStudies: HomeCaseStudy[] = (await getCollection('caseStudies'))
-  .sort(
-    (a, b) =>
-      Number(b.data.featured ?? false) - Number(a.data.featured ?? false) ||
-      a.data.title.localeCompare(b.data.title)
-  )
-  .slice(0, 2)
-  .map(({ data }) => ({
-    title: data.title,
-    slug: { current: data.slug },
-    summary: data.summary,
-    clientType: data.clientType,
-  }))
-
-const pageData: HomePage | undefined = page?.data
-const hero = pageData?.hero ?? {}
+  .map(({ data }) => data)
+const studies = await getCollection('caseStudies')
+const caseSection = homepage.sections.find(
+  (section) => section.type === 'case-studies'
+)
+const caseStudies = (caseSection?.slugs ?? []).map((slug) => {
+  const study = studies.find((entry) => entry.data.slug === slug)
+  if (!study)
+    throw new Error(`The homepage references a missing case study: ${slug}`)
+  return study.data
+})
 ---
 
 <Layout
-  title={pageData?.seoTitle ??
-    pageData?.title ??
-    'Platform Engineering for Real-World Environments | FrontierHQ'}
-  description={pageData?.seoDescription ??
-    'Design, integration and hands-on platform engineering across bare metal, cloud, hybrid and Kubernetes environments.'}
-  activeNav="/what-we-do"
+  title={page.data.seoTitle ?? 'FrontierHQ'}
+  description={page.data.seoDescription}
 >
   <main>
     <Hero {...hero} />
-
-    <WhyProgressGetsHard />
-
-    <WhatWeDo />
-
-    <PlatformEstate />
-
-    <PartnerEcosystem partners={partners} />
-
-    <FeaturedCaseStudies caseStudies={caseStudies} />
-
-    <CTASection
-      eyebrow="Operate predictably. Innovate safely."
-      heading="What does your platform need to make possible?"
-      body="Tell us what you need to achieve. We’ll help you see the whole system, make risk visible and find a practical path forward."
-      primaryCtaLabel="Let’s Talk"
-      primaryCtaUrl="/contact"
-    />
+    <SectionDivider colorway="green-cyan" />
+    {
+      homepage.sections.map((section) => {
+        switch (section.type) {
+          case 'what-we-do':
+            return <Capabilities section={section} />
+          case 'how-we-work':
+            return <HowWeWork section={section} />
+          case 'case-studies':
+            return (
+              <FeaturedCaseStudies
+                section={section}
+                caseStudies={caseStudies}
+              />
+            )
+          case 'partners':
+            return (
+              <>
+                <SectionDivider colorway="cyan-blue" />
+                <PartnerEcosystem section={section} partners={partners} />
+              </>
+            )
+          case 'cta':
+            return (
+              <>
+                <CTASection id="cta" {...section} />
+                <SectionDivider colorway="cyan-purple" />
+              </>
+            )
+        }
+      })
+    }
   </main>
 </Layout>

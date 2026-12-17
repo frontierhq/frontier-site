@@ -1,26 +1,27 @@
 {
-  "title": "Migrations and modernisation",
+  "title": "Migration & application modernisation",
   "slug": "migrations-and-modernisation",
   "featured": false,
-  "summary": "Modernise platforms and applications without losing control of the services people rely on.",
-  "overview": "Your organisation needs to move forward while critical services keep running. Legacy dependencies, platform boundaries and incomplete visibility can make each migration decision carry more risk than it should.\n\nWe make the current environment and its dependencies visible, then work alongside your teams to plan and deliver the transition. From virtualisation and infrastructure modernisation to Kubernetes adoption and hybrid migration, we help you change the platform without losing operational control.",
-  "positioning": "Make the migration path visible, protect operational continuity and leave your teams ready for the next change.",
+  "summary": "Deliver data centre exit, public-cloud migration and application modernisation around the services your business relies on.",
+  "overview": "Your organisation needs to move or modernise workloads while critical services keep running. The path depends on the applications, their data and integrations, and the requirements of the platform they are moving to.\n\nWe plan and deliver data centre exit, public-cloud migration and changes to existing infrastructure. We containerise applications and adapt their configuration, integrations and deployment workflows for cloud and Kubernetes. We work alongside your teams through testing, transition and operational handover so they can run what comes next.",
+  "positioning": "Modernise the platform and the applications that depend on it.",
   "capabilities": [
-    "Platform migration planning",
-    "Virtualisation migration",
-    "Kubernetes adoption",
-    "Legacy integration",
-    "Infrastructure modernisation",
-    "Environment transition management"
+    "Data centre exit planning and delivery",
+    "Application and infrastructure dependency mapping",
+    "Public-cloud workload and data migration",
+    "Application containerisation and modernisation",
+    "Virtualisation migration and infrastructure modernisation",
+    "Migration testing, transition and operational handover"
   ],
   "outcomes": [
-    "Move forward with migration risk visible",
-    "Keep critical services running through change",
-    "Improve platform scalability",
-    "Modernise operational capabilities",
-    "Leave the platform easier to maintain",
-    "Give teams confidence for the next change"
+    "Choose a migration path around workload requirements",
+    "Account for application and data dependencies before transition",
+    "Adapt applications for cloud and Kubernetes platforms",
+    "Retire infrastructure as workloads move",
+    "Manage continuity through testing and planned cutover",
+    "Leave teams ready to operate the target environment"
   ],
   "technologies": [],
-  "relatedCaseStudies": []
+  "relatedCaseStudies": [],
+  "sortOrder": 5
 }

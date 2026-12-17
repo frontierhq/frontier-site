@@ -1,0 +1,18 @@
+---
+interface Props {
+  href?: string
+  theme?: 'light' | 'dark'
+  class?: string
+}
+
+const { href, theme = 'light', class: className = '' } = Astro.props
+const Tag = href ? 'a' : 'article'
+---
+
+<Tag
+  href={href}
+  data-theme={theme}
+  class:list={['frontier-card', href && 'group', className]}
+>
+  <slot />
+</Tag>

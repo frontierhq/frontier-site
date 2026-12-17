@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro'
+import CaseStudyCard from '../../components/CaseStudyCard.astro'
 import PageHero from '../../components/PageHero.astro'
 import Section from '../../components/Section.astro'
 import CTASection from '../../components/CTASection.astro'
@@ -35,10 +36,10 @@ const caseStudies: CaseStudyListItem[] = (await getCollection('caseStudies'))
 
 const hero = page?.data.hero ?? {
   eyebrow: 'Case Studies',
-  headingPrimary: 'See how teams made',
-  headingAccent: 'confident change possible.',
+  headingPrimary: 'See what confident change',
+  headingAccent: 'makes possible.',
   subHeading:
-    'Real platform challenges, the engineering choices that made risk visible and what each team could do next.',
+    'Real platform challenges, the engineering choices and what each client’s team could do next.',
 }
 ---
 
@@ -54,72 +55,29 @@ const hero = page?.data.hero ?? {
     <PageHero {...hero} />
 
     <Section
-      eyebrow="Proof in Practice"
-      heading="The challenge is only part of the story."
-      body="Each case study follows the work from the pressure behind the change to the confidence and freedom the client’s team gained."
+      eyebrow="Client work"
+      heading="The engineering and what it made possible."
+      body="Explore the systems each team needed to change, how we approached the work and what the team achieved."
       theme="light"
     >
       <div class="grid gap-6 lg:grid-cols-2">
         {
           caseStudies.map((study, index) => (
-            <a
+            <CaseStudyCard
+              title={study.title}
+              summary={study.summary}
               href={`/case-studies/${study.slug.current}`}
-              class="group overflow-hidden border border-frontier-light-grey bg-frontier-white text-frontier-dark transition hover:-translate-y-1 hover:border-frontier-cyan/40 hover:shadow-2xl"
-            >
-              <div
-                class:list={[
-                  'h-56',
-                  index % 3 === 0 && 'frontier-gradient-green-cyan',
-                  index % 3 === 1 && 'frontier-gradient-cyan-blue',
-                  index % 3 === 2 && 'frontier-gradient-cyan-purple',
-                ]}
-              />
-
-              <div class="p-8">
-                <div class="flex flex-wrap gap-2">
-                  {study.clientType && (
-                    <span class="rounded-full bg-frontier-dark px-3 py-1 text-xs font-semibold text-frontier-white">
-                      {study.clientType}
-                    </span>
-                  )}
-
-                  {(study.environment ?? []).slice(0, 3).map((item) => (
-                    <span class="rounded-full bg-frontier-light-grey px-3 py-1 text-xs font-semibold text-frontier-dark">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                <h2 class="mt-6 text-3xl font-bold tracking-tight">
-                  {study.title}
-                </h2>
-
-                {study.summary && (
-                  <p class="mt-5 text-sm leading-7 text-frontier-mid-grey">
-                    {study.summary}
-                  </p>
-                )}
-
-                {(study.metrics ?? []).length > 0 && (
-                  <div class="mt-8 grid gap-4 sm:grid-cols-2">
-                    {(study.metrics ?? []).slice(0, 2).map((metric) => (
-                      <div>
-                        <p class="text-3xl font-bold text-frontier-dark">
-                          {metric.value}
-                        </p>
-                        <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-frontier-mid-grey">
-                          {metric.label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                <p class="mt-8 text-sm font-semibold text-frontier-dark transition group-hover:text-frontier-cyan">
-                  Read the case study →
-                </p>
-              </div>
-            </a>
+              clientType={study.clientType}
+              environment={study.environment}
+              metrics={study.metrics}
+              accent={
+                index % 3 === 0
+                  ? 'green-cyan'
+                  : index % 3 === 1
+                    ? 'cyan-blue'
+                    : 'cyan-purple'
+              }
+            />
           ))
         }
       </div>
@@ -128,10 +86,10 @@ const hero = page?.data.hero ?? {
     <CTASection
       eyebrow="Operate predictably. Innovate safely."
       heading="What would your next platform change make possible?"
-      body="Tell us where progress feels harder than it should. We’ll help make the risk visible and find a practical route forward."
-      primaryCtaLabel="Let’s Talk"
+      body="Tell us about your workloads and delivery goals. We’ll work with your team to define the engineering and agree the next step."
+      primaryCtaLabel="Talk to us about your platform"
       primaryCtaUrl="/contact"
-      secondaryCtaLabel="See What We Do"
+      secondaryCtaLabel="See what we do"
       secondaryCtaUrl="/what-we-do"
     />
   </main>

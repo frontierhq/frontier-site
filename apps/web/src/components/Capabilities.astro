@@ -1,0 +1,25 @@
+---
+import Section from './Section.astro'
+import TextCard from './TextCard.astro'
+import type { HomeSection } from '../types/homepage'
+
+interface Props {
+  section: Extract<HomeSection, { type: 'what-we-do' }>
+}
+const { section } = Astro.props
+---
+
+<Section
+  id="what-we-do"
+  eyebrow={section.eyebrow}
+  heading={section.heading}
+  body={section.body}
+>
+  <div class="grid gap-6 md:grid-cols-3">
+    {
+      section.items.map((item) => (
+        <TextCard title={item.title} body={item.body} />
+      ))
+    }
+  </div>
+</Section>

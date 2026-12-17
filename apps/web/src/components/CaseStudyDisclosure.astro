@@ -1,0 +1,166 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  study: CollectionEntry<'caseStudies'>['data']
+  accent: 'cyan-purple' | 'cyan-blue'
+}
+const { study, accent } = Astro.props
+const paragraphs = (text: string) =>
+  text
+    .replace(/\\n/g, '\n')
+    .split(/\n\s*\n/)
+    .filter(Boolean)
+const sections = [
+  { heading: 'Challenge', body: study.problem },
+  { heading: 'Approach', body: study.solution },
+  { heading: 'Outcome', body: study.outcome },
+]
+---
+
+<article
+  id={`case-study-${study.slug}`}
+  tabindex="-1"
+  data-case-study
+  data-theme="light"
+  class="frontier-card case-study-disclosure"
+>
+  <div class="study-overview">
+    <div class="study-art">
+      <img
+        src={`/images/frontier/${accent}-triangles.svg`}
+        alt=""
+        width="2520"
+        height="1420"
+        loading="lazy"
+      />
+    </div>
+    <div class="p-8 sm:p-10">
+      {
+        study.clientType && (
+          <p class="eyebrow context-label">{study.clientType}</p>
+        )
+      }
+      <h3
+        class="mt-5 text-2xl font-bold leading-tight tracking-tight sm:text-3xl"
+      >
+        {study.title}
+      </h3>
+      <p class="mt-5 text-base leading-7 text-muted">{study.summary}</p>
+    </div>
+  </div>
+  <details>
+    <summary class="study-toggle">
+      <span
+        ><span class="when-closed">Read the case study</span><span
+          class="when-open">Close the case study</span
+        ></span
+      >
+      <span class="study-toggle-icon" aria-hidden="true">+</span>
+    </summary>
+    <div class="study-detail">
+      {
+        sections.map((section) => (
+          <div>
+            <h4 class="text-xl font-bold">{section.heading}</h4>
+            {paragraphs(section.body).map((paragraph) => (
+              <p class="mt-4 text-base leading-8 text-muted">{paragraph}</p>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </details>
+</article>
+
+<script>
+  const openLinkedStudy = () => {
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target?.matches('[data-case-study]')) return
+    const disclosure = target.querySelector('details')
+    if (disclosure) disclosure.open = true
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+  }
+  window.addEventListener('hashchange', openLinkedStudy)
+  openLinkedStudy()
+</script>
+
+<style>
+  .frontier-card.case-study-disclosure {
+    padding: 0;
+  }
+  .case-study-disclosure::before {
+    display: none;
+  }
+  .study-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .study-toggle {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-top: 1px solid var(--border);
+    padding: 20px 32px;
+    color: var(--link);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .study-toggle::-webkit-details-marker {
+    display: none;
+  }
+  .study-toggle > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .study-toggle:hover {
+    background: var(--soft);
+  }
+  .study-toggle:focus-visible {
+    outline-offset: -5px;
+  }
+  .study-toggle-icon {
+    font-size: 24px;
+    font-weight: 400;
+  }
+  .when-open {
+    display: none;
+  }
+  details[open] .when-closed {
+    display: none;
+  }
+  details[open] .when-open {
+    display: inline;
+  }
+  details[open] .study-toggle-icon {
+    transform: rotate(45deg);
+  }
+  .study-detail {
+    display: grid;
+    max-width: calc(65ch + 64px);
+    gap: 32px;
+    padding: 16px 32px 40px;
+  }
+  @media (min-width: 900px) {
+    .study-overview {
+      display: grid;
+      grid-template-columns: 34% minmax(0, 1fr);
+    }
+    .study-art {
+      position: relative;
+      min-width: 0;
+    }
+    .study-art img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+  }
+</style>

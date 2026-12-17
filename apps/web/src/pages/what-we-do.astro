@@ -12,49 +12,24 @@ const page = (await getCollection('pages')).find(
 )
 const hero = page?.data.hero ?? {}
 
-const platformAreas = [
-  {
-    title: 'Data Centre & Infrastructure Platforms',
-    summary:
-      'Bare metal, Linux, virtualisation, provisioning and lifecycle automation for reliable data centre infrastructure.',
-    href: '/services/bare-metal-platforms',
-    accent: 'green',
-  },
-  {
-    title: 'Cloud & Hybrid Platforms',
-    summary:
-      'Public cloud, private cloud and hybrid integration built around your operating model and real-world environment.',
-    href: '/services/cloud-platforms',
-    accent: 'cyan',
-  },
-  {
-    title: 'Kubernetes & Cloud Native',
-    summary:
-      'Production-ready Kubernetes platforms, developer workflows and observability for modern applications.',
-    href: '/services/kubernetes-platforms',
-    accent: 'purple',
-  },
-  {
-    title: 'Migration & Modernisation',
-    summary:
-      'Risk-managed platform and application change that maintains operational continuity as you move forward.',
-    href: '/services/migrations-and-modernisation',
-    accent: 'green',
-  },
-]
+const platformAreas = (
+  await getCollection('services', ({ data }) => data.featured)
+)
+  .sort((a, b) => (a.data.sortOrder ?? 0) - (b.data.sortOrder ?? 0))
+  .map(({ data }) => data)
 
 const deliveryCapabilities = [
   {
-    title: 'Platform engineering & delivery workflows',
-    body: 'We build the internal platforms, automation and delivery practices that make the right path easier for engineering teams.',
+    title: 'Automation & delivery workflows',
+    body: 'We build repeatable provisioning, CI/CD and GitOps workflows, giving teams consistent ways to manage infrastructure and release applications.',
   },
   {
-    title: 'Consulting & integration',
-    body: 'We bring the right technologies, suppliers and decisions together around the outcome your organisation needs.',
+    title: 'Security & operational integration',
+    body: 'We connect identity, networking, security controls and observability across data centre and cloud environments.',
   },
   {
-    title: 'Enablement for lasting change',
-    body: 'We work alongside your teams so the platform can be understood, operated and evolved with confidence.',
+    title: 'Engineering & team enablement',
+    body: 'We carry the architecture through to production, with testing, documentation and operational handover that prepare your teams to run it.',
   },
 ]
 ---
@@ -64,26 +39,25 @@ const deliveryCapabilities = [
     page?.data.title ??
     'Platform Engineering Services | Frontier'}
   description={page?.data.seoDescription ??
-    "Explore Frontier's platform engineering services across data centres, cloud, hybrid, Kubernetes, CI/CD, migration and integration."}
+    'Data centre and AI platforms, cloud and hybrid platforms, and Kubernetes platforms, including migration and application modernisation.'}
   activeNav="/what-we-do"
 >
   <main>
     <PageHero {...hero} />
 
     <Section
-      eyebrow="Across the Platform Estate"
-      heading="Your platform should support what comes next."
-      body="From bare metal to Kubernetes, we help you connect the environments you already run and build stronger foundations for change."
+      eyebrow="Our services"
+      heading="Three ways to build stronger platform foundations."
+      body="Build on the infrastructure you own, connect cloud and hybrid environments or engineer Kubernetes for your workloads. Each engagement starts with your environment and what your teams need to achieve."
       theme="light"
     >
-      <div class="grid gap-6 md:grid-cols-2">
+      <div class="grid gap-6 md:grid-cols-3">
         {
           platformAreas.map((area) => (
             <ServiceCard
               title={area.title}
               summary={area.summary}
-              href={area.href}
-              accent={area.accent}
+              href={`/services/${area.slug}`}
               alignTitle
             />
           ))
@@ -92,16 +66,15 @@ const deliveryCapabilities = [
     </Section>
 
     <Section
-      eyebrow="How Frontier Helps"
-      heading="Bring the whole platform around your outcome."
-      body="We combine hands-on engineering, integration and enablement so your teams can see the path forward and make the next change with confidence."
+      eyebrow="Across all three areas"
+      heading="The engineering that connects the platform."
+      body="Automation, security and observability run through all our work. Hybrid integration connects the environments, and modernisation can happen wherever your workloads need to run."
       theme="dark"
     >
       <div class="grid gap-6 md:grid-cols-3">
         {
           deliveryCapabilities.map((capability) => (
-            <div class="border border-frontier-cyan/10 bg-white/5 p-8">
-              <div class="frontier-gradient-green-cyan mb-6 h-1 w-16 rounded-full" />
+            <div class="frontier-card">
               <h3 class="text-xl font-bold text-frontier-white">
                 {capability.title}
               </h3>
@@ -117,10 +90,10 @@ const deliveryCapabilities = [
     <CTASection
       eyebrow="Operate predictably. Innovate safely."
       heading="What do you need your platform to make possible?"
-      body="Start with the outcome. We’ll help you understand the platform you have, make the path visible and build the foundations for confident change."
-      primaryCtaLabel="Let’s Talk"
+      body="Tell us what you need to build, modernise or move. We’ll work with your team to define the engineering and agree the next step."
+      primaryCtaLabel="Talk to us about your platform"
       primaryCtaUrl="/contact"
-      secondaryCtaLabel="See Case Studies"
+      secondaryCtaLabel="See case studies"
       secondaryCtaUrl="/case-studies"
     />
   </main>

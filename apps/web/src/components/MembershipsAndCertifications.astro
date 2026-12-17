@@ -60,23 +60,63 @@ const groups: {
 ]
 ---
 
-<section
-  class:list={[
-    'px-6 lg:px-8',
-    compact ? 'py-12' : 'py-20',
-    isDark
-      ? 'bg-frontier-dark text-frontier-white'
-      : 'bg-frontier-white text-frontier-dark',
-  ]}
->
-  <div class="mx-auto max-w-7xl">
-    {
-      !compact && (
+{
+  compact ? (
+    <div
+      data-theme={theme}
+      class="border-y border-frontier-cyan/10 px-6 py-8 lg:px-8"
+    >
+      <div class="mx-auto max-w-frontier">
+        <h3 class="eyebrow context-label">Memberships &amp; certifications</h3>
+        <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
+          {groups
+            .flatMap((group) => group.items)
+            .map((item) => {
+              const image = (
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  class="h-10 w-full object-contain"
+                  loading="lazy"
+                />
+              )
+              return (
+                <li class="flex min-h-20 items-center justify-center rounded-lg bg-frontier-white p-3">
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex min-h-11 w-full items-center"
+                      aria-label={item.name}
+                    >
+                      {image}
+                    </a>
+                  ) : (
+                    image
+                  )}
+                </li>
+              )
+            })}
+        </ul>
+      </div>
+    </div>
+  ) : (
+    <section
+      data-theme={theme}
+      class:list={[
+        'px-6 py-20 lg:px-8',
+        isDark
+          ? 'bg-frontier-dark text-frontier-white'
+          : 'bg-frontier-white text-frontier-dark',
+      ]}
+    >
+      <div class="mx-auto max-w-frontier">
         <div class="max-w-4xl">
           <p
             class:list={[
-              'text-sm font-bold uppercase tracking-[0.25em]',
-              isDark ? 'text-frontier-cyan' : 'text-frontier-mid-grey',
+              'text-sm font-bold uppercase tracking-[0.12em]',
+              isDark ? 'text-frontier-cyan' : 'text-muted',
             ]}
           >
             Memberships & Certifications
@@ -87,62 +127,58 @@ const groups: {
             trust ecosystem.
           </h2>
         </div>
-      )
-    }
 
-    <div
-      class:list={[
-        'grid gap-8',
-        compact ? 'mt-0 md:grid-cols-3' : 'mt-14 lg:grid-cols-3',
-      ]}
-    >
-      {
-        groups.map((group) => (
-          <div
-            class:list={[
-              'border p-8',
-              isDark
-                ? 'border-frontier-cyan/10 bg-white/5'
-                : 'border-frontier-light-grey bg-frontier-white',
-            ]}
-          >
-            <h3
+        <div class="mt-14 grid gap-8 lg:grid-cols-3">
+          {groups.map((group) => (
+            <div
               class:list={[
-                'text-sm font-bold uppercase tracking-[0.25em]',
-                isDark ? 'text-frontier-cyan' : 'text-frontier-mid-grey',
+                'border p-8',
+                isDark
+                  ? 'border-frontier-cyan/10 bg-white/5'
+                  : 'border-frontier-light-grey bg-frontier-white',
               ]}
             >
-              {group.title}
-            </h3>
+              <h3
+                class:list={[
+                  'text-sm font-bold uppercase tracking-[0.12em]',
+                  isDark ? 'text-frontier-cyan' : 'text-muted',
+                ]}
+              >
+                {group.title}
+              </h3>
 
-            <div class="mt-8 flex flex-wrap items-center gap-8">
-              {group.items.map((item) => {
-                const logo = (
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    class="h-14 w-auto max-w-[180px] object-contain"
-                  />
-                )
+              <div class="mt-8 flex flex-wrap items-center gap-8">
+                {group.items.map((item) => {
+                  const logo = (
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      class="h-14 w-auto max-w-full object-contain"
+                      loading="lazy"
+                    />
+                  )
 
-                return item.href ? (
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={item.name}
-                    class="opacity-80 transition hover:opacity-100"
-                  >
-                    {logo}
-                  </a>
-                ) : (
-                  <div class="opacity-80">{logo}</div>
-                )
-              })}
+                  return item.href ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.name}
+                      class="inline-flex min-h-20 max-w-full items-center rounded-lg bg-frontier-white p-3"
+                    >
+                      {logo}
+                    </a>
+                  ) : (
+                    <div class="inline-flex min-h-20 max-w-full items-center rounded-lg bg-frontier-white p-3">
+                      {logo}
+                    </div>
+                  )
+                })}
+              </div>
             </div>
-          </div>
-        ))
-      }
-    </div>
-  </div>
-</section>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

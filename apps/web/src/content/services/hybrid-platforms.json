@@ -1,10 +1,10 @@
 {
-  "title": "Hybrid platforms",
+  "title": "Hybrid platform integration",
   "slug": "hybrid-platforms",
   "featured": false,
-  "summary": "Make data centre, cloud, edge and Kubernetes environments work as one understandable platform.",
-  "overview": "Most organisations do not run in one environment. Private infrastructure, cloud, edge and Kubernetes each solve useful problems, but the connections between them can make every change harder to understand.\n\nWe bring networking, identity, automation, governance and operations together across the estate. Your teams gain a clearer view of dependencies, more consistent ways of working and the freedom to evolve each environment without losing control of the whole.",
-  "positioning": "Connect the environments you already run so your teams can see, operate and change the whole platform with confidence.",
+  "summary": "Connect data centre, Kubernetes and public-cloud environments with consistent networking, identity and operational tooling.",
+  "overview": "Your workloads may span infrastructure you own and services in public cloud. Teams need to understand the dependencies between those environments and keep access, networking and operations consistent.\n\nWe integrate networking, identity, automation and operational tooling across the estate. Whether you are extending an on-premises platform, connecting Kubernetes to existing services or moving workloads in stages, we build the connections around your operating requirements.",
+  "positioning": "Keep connected environments under operational control.",
   "capabilities": [
     "Hybrid cloud integration",
     "Cross-environment networking",
@@ -14,13 +14,14 @@
     "Operational tooling integration"
   ],
   "outcomes": [
-    "See operations across the whole estate",
-    "Reduce fragmentation between environments",
-    "Move workloads with fewer surprises",
-    "Build resilience across platform boundaries",
-    "Manage the estate more consistently",
-    "Make integration risk visible earlier"
+    "Manage access consistently across environments",
+    "Understand dependencies between platforms",
+    "Connect workloads through reliable network foundations",
+    "Apply repeatable automation across the estate",
+    "Support staged migration and platform change",
+    "Give operations teams a shared view of the environment"
   ],
   "technologies": [],
-  "relatedCaseStudies": []
+  "relatedCaseStudies": [],
+  "sortOrder": 4
 }

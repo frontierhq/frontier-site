@@ -1,8 +1,8 @@
 {
-  "title": "Giving a financial services team confidence across a critical hybrid estate",
+  "title": "Modernising a critical hybrid estate across infrastructure and Kubernetes",
   "slug": "modernising-critical-hybrid-platform-estate",
   "featured": true,
-  "summary": "A financial services team gained a more consistent, observable platform across hybrid infrastructure and Kubernetes, creating a stronger foundation for continued modernisation.",
+  "summary": "A financial services team gained more consistent provisioning and operations across hybrid infrastructure and Kubernetes. Standardised architecture, automation and observability gave the team a platform it could maintain and extend as modernisation continued.",
   "clientType": "Financial Services",
   "environment": ["Hybrid", "Kubernetes", "Private cloud", "Linux"],
   "problem": "The team needed to modernise a critical hybrid estate without disrupting the services it supported. Fragmented infrastructure, legacy operational tooling and inconsistent ways of working made the whole platform difficult to see and slowed each delivery decision.",

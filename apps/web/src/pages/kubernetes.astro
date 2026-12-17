@@ -47,10 +47,10 @@ const page = (await getCollection('pages')).find(
 
 const hero = page?.data.hero ?? {
   eyebrow: 'Kubernetes Certified Service Provider',
-  headingPrimary: 'Give your teams a Kubernetes platform',
-  headingAccent: 'they can change with confidence.',
+  headingPrimary: 'Build a Kubernetes platform',
+  headingAccent: 'your teams can depend on.',
   subHeading:
-    'As a Kubernetes Certified Service Provider, we help you design, build and integrate Kubernetes across cloud, hybrid and private infrastructure environments.',
+    'We design, engineer and deploy Kubernetes on premises and in public cloud, with security, observability and delivery workflows built in.',
 }
 
 const sections = (page?.data.sections ?? []) as Array<
@@ -60,10 +60,10 @@ const sections = (page?.data.sections ?? []) as Array<
 const cta = {
   eyebrow: 'Operate predictably. Innovate safely.',
   heading: 'What should Kubernetes make possible for your teams?',
-  body: 'Tell us what you need to achieve and where the current platform is holding you back. We’ll help you make the path forward visible.',
-  primaryCtaLabel: 'Let’s Talk',
+  body: 'Tell us about your workloads, existing clusters and operating requirements. We’ll work with your team on the architecture, deployment or modernisation work you need.',
+  primaryCtaLabel: 'Talk to us about Kubernetes',
   primaryCtaUrl: '/contact',
-  secondaryCtaLabel: 'See What We Do',
+  secondaryCtaLabel: 'See what we do',
   secondaryCtaUrl: '/what-we-do',
 }
 
@@ -77,7 +77,7 @@ function getColumnsClass(columns?: number) {
 <Layout
   title={page?.data.seoTitle ??
     page?.data.title ??
-    'Kubernetes Consulting & Platform Engineering | Frontier'}
+    'Kubernetes Engineering, Deployment & Modernisation | Frontier'}
   description={page?.data.seoDescription ??
     'Design, build and operate secure Kubernetes platforms across cloud, hybrid and private infrastructure with a certified Frontier engineering team.'}
   activeNav="/kubernetes"
@@ -103,7 +103,7 @@ function getColumnsClass(columns?: number) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group border border-frontier-light-grey bg-frontier-white p-8 transition hover:-translate-y-1 hover:border-frontier-cyan/30 hover:shadow-2xl"
+                  class="frontier-card group"
                   aria-label={
                     section.logoAlt ??
                     'View Kubernetes Certified Service Provider programme'
@@ -117,22 +117,20 @@ function getColumnsClass(columns?: number) {
                     class="mx-auto h-40 w-auto"
                   />
 
-                  <p class="mt-6 text-center text-sm font-semibold text-frontier-dark transition group-hover:text-frontier-cyan">
+                  <p class="mt-6 text-center text-sm font-semibold text-frontier-dark transition group-hover:underline">
                     {section.linkLabel ?? 'View KCSP programme'} →
                   </p>
                 </a>
 
                 <div class="grid gap-6 md:grid-cols-3">
                   {(section.cards ?? []).map((card) => (
-                    <article class="border border-frontier-light-grey bg-frontier-white p-8">
-                      <div class="frontier-gradient-green-cyan mb-6 h-1 w-16 rounded-full" />
-
+                    <article class="frontier-card">
                       <h3 class="text-2xl font-bold text-frontier-dark">
                         {card.title}
                       </h3>
 
                       {card.body && (
-                        <p class="mt-5 text-sm leading-7 text-frontier-mid-grey">
+                        <p class="mt-5 text-sm leading-7 text-muted">
                           {card.body}
                         </p>
                       )}

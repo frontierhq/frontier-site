@@ -8,6 +8,34 @@ const relatedEntry = z.object({
   summary: z.string().optional(),
 })
 
+const sectionIntroduction = z.object({
+  eyebrow: z.string(),
+  heading: z.string(),
+  body: z.string(),
+})
+
+const contentCard = z.object({ title: z.string(), body: z.string() })
+const homepageSection = z.discriminatedUnion('type', [
+  sectionIntroduction.extend({
+    type: z.literal('what-we-do'),
+    items: z.array(contentCard).min(1),
+  }),
+  sectionIntroduction.extend({
+    type: z.literal('how-we-work'),
+    steps: z.array(contentCard).min(1),
+  }),
+  sectionIntroduction.extend({
+    type: z.literal('case-studies'),
+    slugs: z.array(z.string()).min(1),
+  }),
+  sectionIntroduction.extend({ type: z.literal('partners') }),
+  sectionIntroduction.extend({
+    type: z.literal('cta'),
+    primaryCtaLabel: z.string(),
+    primaryCtaUrl: z.string(),
+  }),
+])
+
 const services = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/services' }),
   schema: z.object({
@@ -71,6 +99,32 @@ const pages = defineCollection({
     seoDescription: z.string().optional(),
     hero: z.record(z.string(), z.string()).optional(),
     sections: z.array(z.unknown()).optional(),
+    homepage: z
+      .object({
+        sections: z
+          .array(homepageSection)
+          .length(5)
+          .refine(
+            (sections) =>
+              new Set(sections.map((section) => section.type)).size === 5,
+            'Include each homepage section exactly once.'
+          ),
+      })
+      .optional(),
+    contact: z
+      .object({
+        formHeading: z.string(),
+        formDescription: z.string(),
+        email: z.email(),
+        emailHeading: z.string(),
+        phone: z.string(),
+        phoneHeading: z.string(),
+        addressHeading: z.string(),
+        address: z.array(z.string()).min(1),
+        expectationsHeading: z.string(),
+        expectations: z.array(contentCard).min(1),
+      })
+      .optional(),
   }),
 })
 

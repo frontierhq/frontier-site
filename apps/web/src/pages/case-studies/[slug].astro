@@ -57,15 +57,13 @@ const hero = {
           {
             study?.problem && (
               <section>
-                <p class="text-sm font-bold uppercase tracking-[0.25em] text-frontier-mid-grey">
+                <p class="text-sm font-bold uppercase tracking-[0.12em] text-muted">
                   Challenge
                 </p>
                 <h2 class="mt-4 text-4xl font-bold tracking-tight text-frontier-dark">
                   What made progress difficult
                 </h2>
-                <p class="mt-6 text-lg leading-8 text-frontier-mid-grey">
-                  {study.problem}
-                </p>
+                <p class="mt-6 text-lg leading-8 text-muted">{study.problem}</p>
               </section>
             )
           }
@@ -73,13 +71,13 @@ const hero = {
           {
             study?.solution && (
               <section>
-                <p class="text-sm font-bold uppercase tracking-[0.25em] text-frontier-mid-grey">
+                <p class="text-sm font-bold uppercase tracking-[0.12em] text-muted">
                   Approach
                 </p>
                 <h2 class="mt-4 text-4xl font-bold tracking-tight text-frontier-dark">
                   How Frontier helped
                 </h2>
-                <p class="mt-6 text-lg leading-8 text-frontier-mid-grey">
+                <p class="mt-6 text-lg leading-8 text-muted">
                   {study.solution}
                 </p>
               </section>
@@ -89,27 +87,25 @@ const hero = {
           {
             study?.outcome && (
               <section>
-                <p class="text-sm font-bold uppercase tracking-[0.25em] text-frontier-mid-grey">
+                <p class="text-sm font-bold uppercase tracking-[0.12em] text-muted">
                   Outcome
                 </p>
                 <h2 class="mt-4 text-4xl font-bold tracking-tight text-frontier-dark">
                   What the team could do next
                 </h2>
-                <p class="mt-6 text-lg leading-8 text-frontier-mid-grey">
-                  {study.outcome}
-                </p>
+                <p class="mt-6 text-lg leading-8 text-muted">{study.outcome}</p>
               </section>
             )
           }
         </article>
 
-        <aside class="border border-frontier-light-grey bg-frontier-white p-8">
+        <aside class="frontier-card">
           <h3 class="text-xl font-bold text-frontier-dark">Project details</h3>
 
           {
             environment?.length > 0 && (
               <div class="mt-8">
-                <p class="text-xs font-bold uppercase tracking-[0.25em] text-frontier-mid-grey">
+                <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted">
                   Environment
                 </p>
                 <div class="mt-4 flex flex-wrap gap-2">
@@ -126,7 +122,7 @@ const hero = {
           {
             metrics?.length > 0 && (
               <div class="mt-8 space-y-6">
-                <p class="text-xs font-bold uppercase tracking-[0.25em] text-frontier-mid-grey">
+                <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted">
                   Metrics
                 </p>
 
@@ -135,9 +131,7 @@ const hero = {
                     <p class="text-3xl font-bold text-frontier-dark">
                       {metric.value}
                     </p>
-                    <p class="mt-1 text-sm text-frontier-mid-grey">
-                      {metric.label}
-                    </p>
+                    <p class="mt-1 text-sm text-muted">{metric.label}</p>
                   </div>
                 ))}
               </div>
@@ -149,11 +143,11 @@ const hero = {
 
     <CTASection
       eyebrow="Operate predictably. Innovate safely."
-      heading="What would confident change look like for your team?"
-      body="Tell us what you need to achieve and what is making the next decision difficult. We’ll help you find a practical route forward."
-      primaryCtaLabel="Let’s Talk"
+      heading="What could your teams do with stronger platform foundations?"
+      body="Tell us about the infrastructure you run and what you need to build, modernise or move. We’ll work with your team to agree a practical next step."
+      primaryCtaLabel="Talk to us about your platform"
       primaryCtaUrl="/contact"
-      secondaryCtaLabel="See More Case Studies"
+      secondaryCtaLabel="See more case studies"
       secondaryCtaUrl="/case-studies"
     />
   </main>

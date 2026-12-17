@@ -1,5 +1,6 @@
 ---
 const {
+  id,
   eyebrow = '',
   heading = '',
   headingPrimary = '',
@@ -18,46 +19,45 @@ const sectionClass = isDark
   ? 'bg-frontier-dark text-frontier-white'
   : 'bg-frontier-white text-frontier-dark'
 
-const eyebrowClass = isDark ? 'text-frontier-cyan' : 'text-frontier-mid-grey'
+const spacingClass = spacing === 'compact' ? 'py-12 sm:py-16' : 'py-16 sm:py-24'
 
-const bodyClass = isDark ? 'text-frontier-light-grey' : 'text-frontier-mid-grey'
-
-const spacingClass =
-  spacing === 'compact' ? 'py-16' : spacing === 'large' ? 'py-28' : 'py-24'
-
-const containerClass = container === 'narrow' ? 'max-w-4xl' : 'max-w-7xl'
+const containerClass = container === 'narrow' ? 'max-w-4xl' : 'max-w-frontier'
 
 const resolvedHeadingPrimary = headingPrimary || heading
 const hasHeader = eyebrow || resolvedHeadingPrimary || headingAccent || body
 const hasAction = headerActionLabel && headerActionUrl
 ---
 
-<section class:list={[sectionClass, 'px-6 lg:px-8']}>
+<section
+  id={id}
+  data-section-anchor={id ? true : undefined}
+  tabindex={id ? -1 : undefined}
+  data-theme={theme}
+  class:list={[sectionClass, 'px-6 lg:px-8']}
+>
   <div class:list={['mx-auto', containerClass, spacingClass]}>
     {
       hasHeader && (
         <div
           class:list={[
-            hasAction ? 'flex items-end justify-between gap-6' : 'max-w-4xl',
+            hasAction
+              ? 'flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end'
+              : 'max-w-4xl',
           ]}
         >
           <div class={hasAction ? '' : 'max-w-4xl'}>
-            {eyebrow && (
-              <p
-                class:list={[
-                  'text-sm font-bold uppercase tracking-[0.25em]',
-                  eyebrowClass,
-                ]}
-              >
-                {eyebrow}
-              </p>
-            )}
+            {eyebrow && <p class:list={['eyebrow context-label']}>{eyebrow}</p>}
 
             {resolvedHeadingPrimary && (
-              <h2 class="mt-5 text-4xl font-bold tracking-tight lg:text-5xl">
+              <h2 class="mt-5 max-w-[24ch] text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
                 <span class="block">{resolvedHeadingPrimary}</span>
                 {headingAccent && (
-                  <span class="mt-1 block text-frontier-green">
+                  <span
+                    class:list={[
+                      'mt-1 block',
+                      isDark ? 'text-frontier-green' : 'text-frontier-dark',
+                    ]}
+                  >
                     {headingAccent}
                   </span>
                 )}
@@ -65,7 +65,9 @@ const hasAction = headerActionLabel && headerActionUrl
             )}
 
             {body && (
-              <p class:list={['mt-8 text-lg leading-8', bodyClass]}>{body}</p>
+              <p class="mt-6 max-w-[65ch] whitespace-pre-line text-lg leading-8 text-muted">
+                {body}
+              </p>
             )}
           </div>
 
@@ -73,10 +75,10 @@ const hasAction = headerActionLabel && headerActionUrl
             <a
               href={headerActionUrl}
               class:list={[
-                'hidden text-sm font-bold transition md:block',
+                'inline-flex min-h-11 shrink-0 items-center text-sm font-bold underline underline-offset-4',
                 isDark
-                  ? 'text-frontier-green hover:text-frontier-cyan'
-                  : 'text-frontier-dark hover:text-frontier-cyan',
+                  ? 'text-frontier-green hover:underline'
+                  : 'text-frontier-dark hover:underline',
               ]}
             >
               {headerActionLabel}
@@ -86,7 +88,7 @@ const hasAction = headerActionLabel && headerActionUrl
       )
     }
 
-    <div class={hasHeader ? 'mt-14' : ''}>
+    <div class={hasHeader ? 'mt-10 sm:mt-12' : ''}>
       <slot />
     </div>
   </div>

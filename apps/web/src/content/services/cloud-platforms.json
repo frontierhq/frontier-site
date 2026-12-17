@@ -1,26 +1,28 @@
 {
-  "title": "Cloud platforms",
+  "title": "Cloud & hybrid platforms",
   "slug": "cloud-platforms",
-  "featured": false,
-  "summary": "Build a cloud platform around your operating model, with security, cost and governance visible from the start.",
-  "overview": "Cloud should give your teams room to move, but provider defaults rarely reflect the way your organisation operates. As accounts, identities, policies and workloads grow, it becomes harder to see how a change will affect the whole environment.\n\nWe design and build cloud foundations around your teams, security posture and delivery model. From landing zones and identity integration to Infrastructure as Code and operational automation, we make the platform easier to understand, govern and evolve.",
-  "positioning": "Give your teams a cloud platform they can operate predictably and change without losing control.",
+  "featured": true,
+  "summary": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation.",
+  "overview": "Your workloads may span public cloud and infrastructure you own. Dependencies, security requirements and operating costs shape how those environments connect, what to move and what to modernise.\n\nWe design cloud landing zones and platform foundations across Azure, AWS and Google Cloud, integrating networking, identity and operational tooling with your existing infrastructure. We deliver data centre exit programmes, migrate workloads and modernise applications for their target environment. Automation, governance and cost control are part of the platform from the start, leaving your teams ready to operate it.",
+  "positioning": "Build and connect the platforms your workloads need.",
   "capabilities": [
-    "Cloud landing zones",
-    "AWS, Azure and GCP platform engineering",
-    "Identity and access integration",
-    "Infrastructure as Code",
-    "FinOps and governance foundations",
-    "Cloud operations and automation"
+    "Public-cloud architecture and landing zones",
+    "Hybrid networking, identity and operational integration",
+    "Data centre exit planning and delivery",
+    "Workload and data-platform migration",
+    "Application modernisation for public cloud",
+    "Identity, security and Infrastructure as Code",
+    "FinOps, governance and operational automation"
   ],
   "outcomes": [
-    "Adopt cloud services with a clear operating model",
-    "Keep governance and compliance visible",
-    "Reduce operational complexity",
-    "Understand and control cloud costs",
-    "Operate accounts and environments consistently",
-    "Make changes with greater confidence"
+    "Move workloads onto cloud foundations built for your organisation",
+    "Plan migration around application dependencies",
+    "Retire data centre infrastructure as workloads move",
+    "Adapt applications to their target cloud environment",
+    "Understand cloud costs and govern consumption",
+    "Prepare teams to operate the platform after migration"
   ],
   "technologies": [],
-  "relatedCaseStudies": []
+  "relatedCaseStudies": [],
+  "sortOrder": 2
 }

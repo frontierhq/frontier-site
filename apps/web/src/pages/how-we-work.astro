@@ -28,108 +28,8 @@ const page = (await getCollection('pages')).find(
   (entry) => entry.data.slug === 'how-we-work'
 )
 
-const hero = {
-  eyebrow: 'How We Work',
-  headingPrimary: 'The confidence to',
-  headingAccent: 'make the right change.',
-  subHeading:
-    'We work alongside your team to understand the whole platform, make risk visible and turn the right decisions into practical progress.',
-}
-
-const roleSection: CardSection = {
-  _type: 'cardSection',
-  eyebrow: 'The role we play',
-  headingPrimary: 'Guidance grounded in',
-  headingAccent: 'delivery.',
-  body: 'We work alongside your team from platform direction through to implementation, so early decisions are practical in the environment you operate.',
-  theme: 'light',
-  columns: 3,
-  cards: [
-    {
-      title: 'Understand and shape',
-      body: 'We help you make sense of the platform, operating model and choices that will best support your organisation.',
-    },
-    {
-      title: 'Integrate what is right',
-      body: 'We bring together the technologies, suppliers and services that fit your environment and outcome.',
-    },
-    {
-      title: 'Build alongside your teams',
-      body: 'We work with your people to build, migrate, modernise and evolve platforms in production.',
-    },
-  ],
-}
-
-const methodSection: CardSection = {
-  _type: 'cardSection',
-  eyebrow: 'The way we work',
-  headingPrimary: 'Start with the reality.',
-  headingAccent: 'Move forward with confidence.',
-  body: 'No two environments are the same. We begin by understanding yours, then design and build a practical path forward with your team.',
-  theme: 'dark',
-  columns: 5,
-  cards: [
-    {
-      title: 'Understand',
-      body: 'Build a shared picture of constraints, risks, systems, teams and operating reality.',
-    },
-    {
-      title: 'Design',
-      body: 'Define the platform architecture, principles and a practical delivery roadmap.',
-    },
-    {
-      title: 'Integrate',
-      body: 'Connect infrastructure, cloud, Kubernetes, security and delivery tooling.',
-    },
-    {
-      title: 'Build',
-      body: 'Implement reliable, secure and production-ready platform foundations.',
-    },
-    {
-      title: 'Enable',
-      body: 'Help teams adopt, operate and evolve the platform with confidence.',
-    },
-  ],
-}
-
-const differentiatorSection: CardSection = {
-  _type: 'cardSection',
-  eyebrow: 'What sets our work apart',
-  headingPrimary: 'Your environment sets',
-  headingAccent: 'the direction.',
-  body: 'We start with the reality your teams operate in, then bring together the right technology, delivery capability and people around the outcome you need.',
-  theme: 'light',
-  columns: 4,
-  cards: [
-    {
-      title: 'Across the whole estate',
-      body: 'From data centre foundations to cloud, Kubernetes and applications, we work across the environments your business relies on.',
-    },
-    {
-      title: 'Technology chosen for fit',
-      body: 'Decisions are shaped by your environment and outcome, not a vendor agenda.',
-    },
-    {
-      title: 'Control built in',
-      body: 'Security, resilience, governance and operational control are designed in from the start.',
-    },
-    {
-      title: 'Delivery that builds confidence',
-      body: 'Practical decisions, production delivery and teams enabled to own what comes next.',
-    },
-  ],
-}
-
-const pageSections = (page?.data.sections ?? []) as CardSection[]
-const sections = pageSections.map((section) =>
-  section.eyebrow === 'Our role'
-    ? roleSection
-    : section.eyebrow === 'Method'
-      ? methodSection
-      : section.eyebrow === 'What makes us different'
-        ? differentiatorSection
-        : section
-)
+const hero = page?.data.hero ?? {}
+const sections = (page?.data.sections ?? []) as CardSection[]
 
 function getColumnsClass(columns?: number) {
   if (columns === 5) return 'lg:grid-cols-5'
@@ -180,12 +80,11 @@ function getColumnsClass(columns?: number) {
 
     <CTASection
       eyebrow="Operate predictably. Innovate safely."
-      headingPrimary="Make your next change"
-      headingAccent="with confidence."
-      body="Tell us what you need to achieve. We’ll help you understand the platform you have and find a practical path forward."
-      primaryCtaLabel="Let’s Talk"
+      heading="What do your teams need to build or change?"
+      body="Tell us about your workloads, existing systems and delivery goals. We’ll work with your team to agree the engineering and a practical next step."
+      primaryCtaLabel="Talk to us about your platform"
       primaryCtaUrl="/contact"
-      secondaryCtaLabel="See What We Do"
+      secondaryCtaLabel="See what we do"
       secondaryCtaUrl="/what-we-do"
     />
   </main>

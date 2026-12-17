@@ -8,7 +8,7 @@ const {
   subHeading,
   primaryCtaLabel = 'Start a conversation',
   primaryCtaUrl = '/contact',
-  secondaryCtaLabel = 'See What We Do',
+  secondaryCtaLabel = 'See what we do',
   secondaryCtaUrl = '/services',
 } = Astro.props
 
@@ -20,22 +20,16 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
 ---
 
 <section
-  class="relative overflow-hidden bg-frontier-dark px-6 pt-36 pb-20 lg:px-8"
+  id="top"
+  tabindex="-1"
+  data-theme="dark"
+  class="relative overflow-hidden bg-frontier-dark px-6 pt-12 pb-20 lg:px-8 lg:pt-8"
 >
-  <div class="absolute inset-0 opacity-20">
-    <div
-      class="frontier-gradient-cyan-purple absolute top-0 right-0 h-[500px] w-[500px] rounded-full blur-3xl"
-    >
-    </div>
-  </div>
-
   <div
-    class="relative mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_38rem]"
+    class="relative mx-auto grid max-w-frontier items-center gap-12 lg:grid-cols-[1.1fr_0.9fr]"
   >
     <div>
-      <p
-        class="text-sm font-bold uppercase tracking-[0.25em] text-frontier-cyan"
-      >
+      <p class="eyebrow context-label">
         {eyebrow}
       </p>
 
@@ -51,7 +45,7 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
         </span>
       </h1>
 
-      <p class="mt-10 max-w-xl text-lg leading-8 text-frontier-light-grey">
+      <p class="mt-8 max-w-[65ch] text-lg leading-8 text-muted">
         {subHeading}
       </p>
 
@@ -61,7 +55,7 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
           class:list={[
             contactEventClass,
             'plausible-event-placement=hero',
-            'rounded-md bg-frontier-green px-6 py-3 text-sm font-bold text-frontier-dark transition hover:bg-frontier-cyan',
+            'frontier-button frontier-button-primary',
           ]}
         >
           {primaryCtaLabel}
@@ -69,7 +63,7 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
 
         <a
           href={secondaryCtaUrl}
-          class="rounded-md border border-frontier-cyan/30 px-6 py-3 text-sm font-bold text-frontier-white transition hover:border-frontier-cyan hover:bg-frontier-cyan/10"
+          class="frontier-button frontier-button-secondary"
         >
           {secondaryCtaLabel}
         </a>
@@ -77,16 +71,25 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
     </div>
 
     <div
-      class="w-[140%] max-w-none translate-y-6 lg:w-[150%] lg:translate-y-10 [mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)]"
+      class="relative mx-auto -mt-4 w-full max-w-lg lg:mt-0 lg:w-[160%] lg:max-w-none lg:translate-y-10"
     >
-      <img
-        src="/images/platform-layers.svg"
-        alt=""
-        width="862"
-        height="584"
-        class="w-full [mask-image:linear-gradient(to_right,black_0%,black_50%,transparent_82%)] [-webkit-mask-image:linear-gradient(to_right,black_0%,black_50%,transparent_82%)]"
-        fetchpriority="high"
-      />
+      <div
+        aria-hidden="true"
+        class="frontier-gradient-cyan-purple pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[min(500px,80%)] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-20 blur-3xl"
+      >
+      </div>
+      <div
+        class="relative [mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)] [-webkit-mask-image:linear-gradient(to_bottom,black_0%,black_60%,transparent_95%)]"
+      >
+        <img
+          src="/images/platform-layers.svg"
+          alt=""
+          width="862"
+          height="584"
+          class="w-full [mask-image:linear-gradient(to_right,black_0%,black_50%,transparent_82%)] [-webkit-mask-image:linear-gradient(to_right,black_0%,black_50%,transparent_82%)]"
+          fetchpriority="high"
+        />
+      </div>
     </div>
   </div>
 
