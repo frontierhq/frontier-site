@@ -11,7 +11,8 @@
   "metrics": [
     {
       "label": "Reduction in provisioning effort",
-      "value": "40%"
+      "value": "40%",
+      "featured": true
     },
     {
       "label": "Faster environment delivery",

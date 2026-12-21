@@ -23,6 +23,12 @@
     "Prepare teams to operate the platform after migration"
   ],
   "technologies": [],
-  "relatedCaseStudies": [],
+  "relatedCaseStudies": [
+    {
+      "title": "Helping an AI SaaS team move from virtual machines to Kubernetes",
+      "slug": "ai-saas-kubernetes-modernisation",
+      "summary": "Cloud landing zones and reusable deployment workflows gave the team a foundation for moving from virtual machines to managed Kubernetes."
+    }
+  ],
   "sortOrder": 2
 }

@@ -18,7 +18,7 @@ const contentCard = z.object({ title: z.string(), body: z.string() })
 const homepageSection = z.discriminatedUnion('type', [
   sectionIntroduction.extend({
     type: z.literal('what-we-do'),
-    items: z.array(contentCard).min(1),
+    items: z.array(contentCard.extend({ href: z.string().optional() })).min(1),
   }),
   sectionIntroduction.extend({
     type: z.literal('how-we-work'),
@@ -28,7 +28,10 @@ const homepageSection = z.discriminatedUnion('type', [
     type: z.literal('case-studies'),
     slugs: z.array(z.string()).min(1),
   }),
-  sectionIntroduction.extend({ type: z.literal('partners') }),
+  sectionIntroduction.extend({
+    type: z.literal('partners'),
+    slugs: z.array(z.string()).min(1).optional(),
+  }),
   sectionIntroduction.extend({
     type: z.literal('cta'),
     primaryCtaLabel: z.string(),
@@ -84,7 +87,13 @@ const caseStudies = defineCollection({
     solution: z.string(),
     outcome: z.string(),
     metrics: z
-      .array(z.object({ label: z.string(), value: z.string() }))
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+          featured: z.boolean().optional(),
+        })
+      )
       .default([]),
     services: z.array(relatedEntry).default([]),
   }),
@@ -138,4 +147,23 @@ const legal = defineCollection({
   }),
 })
 
-export const collections = { services, partners, caseStudies, pages, legal }
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    author: z.string(),
+    published: z.iso.date(),
+    category: z.enum(['technical', 'news']),
+    related: z.object({ title: z.string(), href: z.string() }).optional(),
+  }),
+})
+
+export const collections = {
+  services,
+  partners,
+  caseStudies,
+  pages,
+  legal,
+  blog,
+}

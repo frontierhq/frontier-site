@@ -22,6 +22,7 @@ const deliveryCapabilities = [
   {
     title: 'Automation & delivery workflows',
     body: 'We build repeatable provisioning, CI/CD and GitOps workflows, giving teams consistent ways to manage infrastructure and release applications.',
+    href: '/services/platform-engineering-and-cicd',
   },
   {
     title: 'Security & operational integration',
@@ -57,7 +58,11 @@ const deliveryCapabilities = [
             <ServiceCard
               title={area.title}
               summary={area.summary}
-              href={`/services/${area.slug}`}
+              href={
+                area.slug === 'kubernetes-platforms'
+                  ? '/kubernetes'
+                  : `/services/${area.slug}`
+              }
               alignTitle
             />
           ))
@@ -81,6 +86,14 @@ const deliveryCapabilities = [
               <p class="mt-4 text-sm leading-7 text-frontier-light-grey">
                 {capability.body}
               </p>
+              {capability.href && (
+                <a
+                  href={capability.href}
+                  class="frontier-card-link mt-5 text-sm font-bold"
+                >
+                  Platform engineering and CI/CD
+                </a>
+              )}
             </div>
           ))
         }

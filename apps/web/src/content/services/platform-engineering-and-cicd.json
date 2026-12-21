@@ -11,7 +11,9 @@
     "Internal developer platforms",
     "Golden path design",
     "Deployment automation",
-    "Secure software delivery patterns"
+    "Secure software delivery patterns",
+    "Software supply chain, application and container security checks in CI/CD",
+    "Policy and governance controls in provisioning workflows"
   ],
   "outcomes": [
     "Release software through repeatable pipelines",

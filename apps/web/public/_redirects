@@ -1,0 +1,15 @@
+# Legacy HubSpot routes. Keep these rules in sync with the destination content.
+/lets-chat                                  /contact/                                 301!
+/terms-and-conditions                       /legal/terms/                             301!
+/privacy-policy                             /legal/privacy/                           301!
+/cloud                                      /services/cloud-platforms/                301!
+/automation                                 /services/platform-engineering-and-cicd/  301!
+/solutions/container-platform               /kubernetes/                              301!
+/solutions/cloud-landing-zones              /services/cloud-platforms/                301!
+/solutions/deployment-automation-framework  /services/platform-engineering-and-cicd/  301!
+/solutions/security-automation-framework    /services/platform-engineering-and-cicd/  301!
+/solutions                                  /what-we-do/                              301!
+/who-we-are                                 /about/                                   301!
+/blog/all                                   /blog/                                    301!
+/blog/tag/technical                         /blog/#technical                          301!
+/blog/tag/news                              /blog/#news                               301!

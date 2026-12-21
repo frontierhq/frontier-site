@@ -6,6 +6,7 @@ interface Props {
   accent: 'cyan-purple' | 'cyan-blue'
 }
 const { study, accent } = Astro.props
+const featuredMetric = study.metrics.find((metric) => metric.featured)
 const paragraphs = (text: string) =>
   text
     .replace(/\\n/g, '\n')
@@ -26,7 +27,13 @@ const sections = [
   class="frontier-card case-study-disclosure"
 >
   <div class="study-overview">
-    <div class="study-art">
+    <picture class="study-art">
+      <source
+        media="(max-width: 639px)"
+        srcset={`/images/frontier/${accent}-triangles-slim.svg`}
+        width="2520"
+        height="180"
+      />
       <img
         src={`/images/frontier/${accent}-triangles.svg`}
         alt=""
@@ -34,8 +41,8 @@ const sections = [
         height="1420"
         loading="lazy"
       />
-    </div>
-    <div class="p-8 sm:p-10">
+    </picture>
+    <div class="p-6 sm:p-10">
       {
         study.clientType && (
           <p class="eyebrow context-label">{study.clientType}</p>
@@ -47,6 +54,14 @@ const sections = [
         {study.title}
       </h3>
       <p class="mt-5 text-base leading-7 text-muted">{study.summary}</p>
+      {
+        featuredMetric && (
+          <dl class="mt-6 border-s-2 border-frontier-cyan ps-4">
+            <dt class="text-sm font-bold">{featuredMetric.label}</dt>
+            <dd class="mt-1 text-lg font-bold">{featuredMetric.value}</dd>
+          </dl>
+        )
+      }
     </div>
   </div>
   <details>

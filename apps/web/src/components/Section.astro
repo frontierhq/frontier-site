@@ -3,6 +3,7 @@ const {
   id,
   eyebrow = '',
   heading = '',
+  headingTag: Heading = 'h2',
   headingPrimary = '',
   headingAccent = '',
   body = '',
@@ -49,7 +50,7 @@ const hasAction = headerActionLabel && headerActionUrl
             {eyebrow && <p class:list={['eyebrow context-label']}>{eyebrow}</p>}
 
             {resolvedHeadingPrimary && (
-              <h2 class="mt-5 max-w-[24ch] text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+              <Heading class="mt-4 min-w-0 max-w-[24ch] text-3xl font-bold leading-tight tracking-tight [overflow-wrap:break-word] sm:text-4xl lg:text-5xl">
                 <span class="block">{resolvedHeadingPrimary}</span>
                 {headingAccent && (
                   <span
@@ -61,7 +62,7 @@ const hasAction = headerActionLabel && headerActionUrl
                     {headingAccent}
                   </span>
                 )}
-              </h2>
+              </Heading>
             )}
 
             {body && (

@@ -23,7 +23,8 @@
     },
     {
       "label": "Deployment Efficiency",
-      "value": "Faster, safer, and more predictable deployments through CI/CD automation"
+      "value": "Faster, safer, and more predictable deployments through CI/CD automation",
+      "featured": true
     },
     {
       "label": "Operational Improvement",

@@ -16,16 +16,18 @@ const { section, partners } = Astro.props
   eyebrow={section.eyebrow}
   heading={section.heading}
   body={section.body}
+  headerActionLabel="View all partners"
+  headerActionUrl="/partners"
 >
   <ul
-    class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5"
+    class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
     aria-label="Our partners"
   >
     {
       partners.map((partner) => (
         <li
           data-theme="light"
-          class="flex min-h-28 items-center justify-center rounded-xl border border-rule bg-frontier-white px-6 py-5 text-center text-frontier-dark"
+          class="flex min-h-24 items-center justify-center rounded-xl border border-rule bg-frontier-white p-4 text-center text-frontier-dark"
         >
           {partner.logo ? (
             <img

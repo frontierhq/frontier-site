@@ -104,11 +104,9 @@
   border-inline-start: var(--context-label-rule);
   padding-inline-start: var(--context-label-padding);
   color: var(--context-label-ink);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.5;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
 
 .frontier-button {
@@ -117,7 +115,7 @@
   min-width: 44px;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-2);
   border: 1px solid transparent;
   border-radius: var(--radius-control);
   padding: 12px 20px;
@@ -137,7 +135,7 @@
 }
 
 .frontier-button-primary:hover {
-  background: oklch(88% 0.15 168);
+  background: var(--accent-hover);
 }
 
 .frontier-button-primary:active {

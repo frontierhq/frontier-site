@@ -9,6 +9,7 @@ const {
   description = 'Data centre and AI platforms, cloud and hybrid platforms, and Kubernetes platforms.',
   activeNav = '',
   navVariant = 'dark',
+  noindex = false,
 } = Astro.props
 
 const pageTitle = title.includes('Frontier') ? title : `${title} | Frontier`
@@ -38,6 +39,7 @@ const plausibleBootstrap = `
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Frontier" />

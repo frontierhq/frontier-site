@@ -3,33 +3,39 @@
   "slug": "kubernetes",
   "sections": [
     {
+      "id": "kubernetes-services",
       "cards": [
         {
-          "title": "Design & architecture",
-          "body": "Define the platform architecture and operating model around your workloads, infrastructure and security requirements.",
+          "title": "Kubernetes consulting",
+          "body": "We review your workloads, infrastructure and security requirements with your team, then define the platform architecture and plan the work needed to adopt or modernise Kubernetes.",
           "icon": "/icons/frontier/design.svg"
         },
         {
-          "title": "Engineering & deployment",
-          "body": "Build and integrate production Kubernetes platforms with automated deployment, configuration and lifecycle workflows.",
+          "title": "Kubernetes implementation",
+          "body": "We build and integrate Kubernetes on premises and in public cloud, automate cluster deployment and configuration, and containerise and migrate your applications.",
           "icon": "/icons/frontier/gitops.svg"
         },
         {
-          "title": "Modernisation & migration",
-          "body": "Modernise existing clusters, containerise applications and migrate workloads onto a platform your teams can operate.",
-          "icon": "/icons/frontier/migration.svg"
+          "title": "Kubernetes training",
+          "body": "Your engineers get hands-on training in deploying applications with GitOps and troubleshooting clusters, with documentation and playbooks they can use in day-to-day operations.",
+          "icon": "/icons/frontier/enablement.svg"
         },
         {
-          "title": "Operations & enablement",
-          "body": "Improve reliability, observability and upgrade processes, with practical documentation and enablement for your teams.",
-          "icon": "/icons/frontier/enablement.svg"
+          "title": "Kubernetes support",
+          "body": "We help your team diagnose production incidents, plan cluster upgrades and improve observability so you can see how the platform is running and make changes safely.",
+          "icon": "/icons/frontier/resilience.svg"
         }
       ],
       "columns": 4,
-      "eyebrow": "Kubernetes services",
+      "eyebrow": "Kubernetes professional services",
       "heading": "Design, build and modernise your Kubernetes platform.",
       "theme": "dark",
       "_type": "iconCardSection"
+    },
+    {
+      "_type": "caseStudySection",
+      "heading": "Case study",
+      "slug": "ai-saas-kubernetes-modernisation"
     },
     {
       "body": "We integrate Kubernetes with the infrastructure underneath it and the delivery workflows above it. Networking, identity, runtime security and observability are part of the platform architecture.",
@@ -71,7 +77,7 @@
           "title": "Developer platform enablement"
         }
       ],
-      "columns": 3,
+      "layout": "list",
       "eyebrow": "Capabilities",
       "heading": "The engineering around your clusters.",
       "theme": "light",
@@ -100,7 +106,7 @@
           "title": "Enabled for engineering teams"
         }
       ],
-      "columns": 4,
+      "layout": "list",
       "eyebrow": "Operating the platform",
       "heading": "Built for the work that follows deployment.",
       "theme": "dark",
@@ -158,8 +164,8 @@
       "_type": "iconCardSection"
     }
   ],
-  "seoTitle": "Kubernetes Engineering, Deployment & Modernisation | Frontier",
-  "seoDescription": "Kubernetes architecture, engineering, deployment and modernisation across on-premises infrastructure and public cloud, from a Kubernetes Certified Service Provider.",
+  "seoTitle": "Kubernetes Professional Services | Frontier",
+  "seoDescription": "Frontier provides Kubernetes consulting, implementation, training and support across data centres and public cloud. We are a Kubernetes Certified Service Provider.",
   "hero": {
     "eyebrow": "Kubernetes platforms",
     "headingPrimary": "Build a Kubernetes platform",

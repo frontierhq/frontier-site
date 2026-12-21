@@ -31,7 +31,8 @@
           },
           {
             "title": "Kubernetes platforms",
-            "body": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in."
+            "body": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in.",
+            "href": "/kubernetes"
           }
         ]
       },
@@ -77,7 +78,15 @@
         "type": "partners",
         "eyebrow": "Our partners",
         "heading": "The right technology for the job.",
-        "body": "We select and integrate technologies around your workloads, security requirements and operating model, keeping your options open as the platform evolves."
+        "body": "We select and integrate technologies around your workloads, security requirements and operating model, keeping your options open as the platform evolves.",
+        "slugs": [
+          "cloudcasa",
+          "coder",
+          "nutanix",
+          "portworx",
+          "red-hat",
+          "sysdig"
+        ]
       },
       {
         "type": "cta",

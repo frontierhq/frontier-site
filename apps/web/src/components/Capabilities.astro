@@ -16,10 +16,6 @@ const { section } = Astro.props
   body={section.body}
 >
   <div class="grid gap-6 md:grid-cols-3">
-    {
-      section.items.map((item) => (
-        <TextCard title={item.title} body={item.body} />
-      ))
-    }
+    {section.items.map((item) => <TextCard {...item} />)}
   </div>
 </Section>

@@ -1,0 +1,63 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import PageHero from '../../components/PageHero.astro'
+import Section from '../../components/Section.astro'
+import TextCard from '../../components/TextCard.astro'
+import CTASection from '../../components/CTASection.astro'
+---
+
+<Layout
+  title="Sheriff | Microsoft Entra PIM automation | Frontier"
+  description="Use Sheriff to manage Microsoft Entra PIM assignments and policies from version-controlled configuration."
+>
+  <main>
+    <PageHero
+      eyebrow="Sheriff"
+      headingPrimary="Manage privileged access"
+      headingAccent="with configuration you can review."
+      subHeading="Sheriff gives your teams a repeatable way to manage Microsoft Entra Privileged Identity Management across Azure resources, Entra roles and PIM-enabled groups."
+      compact
+    >
+      <a
+        slot="actions"
+        href="/contact"
+        class="frontier-button frontier-button-primary plausible-event-name=Contact+CTA plausible-event-page=products-sheriff plausible-event-placement=hero"
+      >
+        Talk to us about Sheriff
+      </a>
+    </PageHero>
+    <Section
+      heading="Manage assignments and policies together"
+      spacing="compact"
+    >
+      <div class="grid gap-6 md:grid-cols-3">
+        <TextCard
+          title="Role assignments"
+          body="Define active and eligible assignments and keep a reviewable record of the access each team needs."
+        />
+        <TextCard
+          title="Activation policies"
+          body="Set policies for approvals, authentication and activation duration consistently across the environments you manage."
+        />
+        <TextCard
+          title="Configuration drift"
+          body="Compare the live configuration with the state in your repository so your team can see and address unexpected changes."
+        />
+      </div>
+    </Section>
+    <Section
+      heading="Bring PIM changes into your delivery workflow"
+      body="Start by importing existing assignments and policy settings. Review planned changes in your pipeline before applying them, and keep the configuration alongside the code your team already reviews."
+      theme="dark"
+      spacing="compact"
+    />
+    <CTASection
+      heading="Discuss licensing, evaluation and support"
+      body="Tell us which tenants, subscriptions and roles you manage. We’ll work through the scope with you."
+      primaryCtaLabel="Talk to us about Sheriff"
+      primaryCtaUrl="/contact"
+      secondaryCtaLabel="View all products"
+      secondaryCtaUrl="/products"
+    />
+  </main>
+</Layout>

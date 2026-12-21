@@ -16,6 +16,16 @@ const { hero, homepage } = page.data
 const partners = (await getCollection('partners'))
   .sort((a, b) => a.data.name.localeCompare(b.data.name))
   .map(({ data }) => data)
+const partnerSection = homepage.sections.find(
+  (section) => section.type === 'partners'
+)
+const featuredPartners =
+  partnerSection?.slugs?.map((slug) => {
+    const partner = partners.find((entry) => entry.slug === slug)
+    if (!partner)
+      throw new Error(`The homepage references a missing partner: ${slug}`)
+    return partner
+  }) ?? partners
 const studies = await getCollection('caseStudies')
 const caseSection = homepage.sections.find(
   (section) => section.type === 'case-studies'
@@ -53,7 +63,10 @@ const caseStudies = (caseSection?.slugs ?? []).map((slug) => {
             return (
               <>
                 <SectionDivider colorway="cyan-blue" />
-                <PartnerEcosystem section={section} partners={partners} />
+                <PartnerEcosystem
+                  section={section}
+                  partners={featuredPartners}
+                />
               </>
             )
           case 'cta':

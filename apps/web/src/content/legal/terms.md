@@ -1,11 +1,9 @@
 ---
-title: 'Terms'
+title: 'Standard Terms and Conditions'
 slug: 'terms'
 ---
 
-# Standard Terms and Conditions
-
-### 1 DEFINITIONS AND INTERPRETATIONS
+## 1 DEFINITIONS AND INTERPRETATIONS
 
 The following definitions and rules of interpretation apply in these Conditions.
 
@@ -63,7 +61,7 @@ The following definitions and rules of interpretation apply in these Conditions.
 
 (e) A reference to writing or written includes email.
 
-### 2 BASIS OF CONTRACT
+## 2 BASIS OF CONTRACT
 
 2.1 Any Statement of Work shall be governed by these Conditions and shall only be deemed to be accepted when signed by authorised representatives of both the Customer and the Supplier, or accepted in writing by the Supplier, at which point and on which date the Contract shall come into existence.
 
@@ -73,7 +71,7 @@ The following definitions and rules of interpretation apply in these Conditions.
 
 2.4 Any quotation given by the Supplier shall not constitute an offer. A quotation is only valid for a period of 20 Business Days from its date of issue.
 
-### 3 SUPPLY OF SERVICES
+## 3 SUPPLY OF SERVICES
 
 3.1 The Supplier shall supply the Services to the Customer in accordance with the Specification in all material respects.
 
@@ -83,7 +81,7 @@ The following definitions and rules of interpretation apply in these Conditions.
 
 3.4 The Supplier warrants to the Customer that the Services will be provided using reasonable care and skill.
 
-### 4 CUSTOMER’S OBLIGATIONS
+## 4 CUSTOMER’S OBLIGATIONS
 
 4.1 The Customer shall:
 
@@ -113,7 +111,7 @@ The following definitions and rules of interpretation apply in these Conditions.
 
 (c) the Customer shall reimburse the Supplier on written demand for any costs or losses sustained or incurred by the Supplier arising directly or indirectly from the Customer Default.
 
-### 5 CHARGES AND PAYMENT
+## 5 CHARGES AND PAYMENT
 
 5.1 Unless otherwise agreed by the parties in writing, the Charges for the Services shall be calculated on a time and materials basis:
 
@@ -129,7 +127,7 @@ The following definitions and rules of interpretation apply in these Conditions.
 
 The Supplier shall provide the Customer with no less than 90 days’ written notice of any increase in the Charges. If the Customer does not agree to the increase, the Customer shall have the right to terminate the Contract by providing written notice within 30 days of receipt of the Supplier’s notice.
 
-5.4 The Supplier shall invoice the Customer [on completion of the Services] OR [weekly OR monthly] in arrears.
+5.4 The Supplier shall invoice the Customer on completion of the Services in arrears.
 
 5.5 The Customer shall pay each invoice submitted by the Supplier:
 
@@ -145,21 +143,21 @@ time for payment shall be of the essence of the Contract.
 
 5.8 All amounts due under the Contract shall be paid in full without any set-off, counterclaim, deduction, or withholding, except where required by law or expressly agreed in writing by both parties.
 
-### 6 INTELLECTUAL PROPERTY RIGHTS
+## 6 INTELLECTUAL PROPERTY RIGHTS
 
 6.1 All Intellectual Property Rights in or arising out of or in connection with the Services (other than Intellectual Property Rights in any materials provided by the Customer) shall be owned by the Supplier.
 
-6.2 The Supplier grants to the Customer, or shall procure the direct grant to the Customer of, a fully paid-up, worldwide, non-exclusive, royalty-free [perpetual and irrevocable licence] or [licence during the term of the Contract] to copy [and modify] the Deliverables (excluding materials provided by the Customer) for the purpose of receiving and using the Services and the Deliverables in its business.
+6.2 The Supplier grants to the Customer, or shall procure the direct grant to the Customer of, a fully paid-up, worldwide, non-exclusive, royalty-free perpetual and irrevocable licence to copy and modify the Deliverables (excluding materials provided by the Customer) for the purpose of receiving and using the Services and the Deliverables in its business.
 
 6.3 The Customer shall not sub-license, assign or otherwise transfer the rights granted in Clause 6.2.
 
 6.4 The Customer grants the Supplier a fully paid-up, non-exclusive, royalty-free, non-transferable licence to copy and modify any materials provided by the Customer to the Supplier for the term of the Contract for the purpose of providing the Services to the Customer.
 
-### 7 DATA PROTECTION
+## 7 DATA PROTECTION
 
-Both parties shall comply with all relevant data protection laws and regulations. Parties confirm and acknowledge that no personal data shall be transferred between them during the Services. In any case, the Supplier’s collection and use of any personal data will be done in accordance with the Supplier’s privacy notice, available at [insert link].
+Both parties shall comply with all relevant data protection laws and regulations. Parties confirm and acknowledge that no personal data shall be transferred between them during the Services. In any case, the Supplier’s collection and use of any personal data will be done in accordance with the Supplier’s privacy notice, available at [https://frontierhq.com/legal/privacy](/legal/privacy).
 
-### 8 LIMITATION OF LIABILITY
+## 8 LIMITATION OF LIABILITY
 
 8.1 The Supplier has obtained insurance cover in respect of its own legal liability for individual claims not exceeding £5,000,000 per claim. The limits and exclusions in this Clause reflect the insurance cover the Supplier has been able to arrange and the Customer is responsible for making its own arrangements for the insurance of any excess loss.
 
@@ -197,9 +195,9 @@ For the avoidance of doubt, nothing in this Clause 8.5 shall exclude or limit li
 
 8.7 This Clause 8 shall survive termination of the Contract.
 
-### 9 TERMINATION
+## 9 TERMINATION
 
-9.1 Without affecting any other right or remedy available to it, either party may terminate the Contract by giving the other party [3] months’ written notice.
+9.1 Without affecting any other right or remedy available to it, either party may terminate the Contract by giving the other party 3 months’ written notice.
 
 9.2 Without affecting any other right or remedy available to it, either party may terminate the Contract with immediate effect by giving written notice to the other party if:
 
@@ -221,7 +219,7 @@ For the avoidance of doubt, nothing in this Clause 8.5 shall exclude or limit li
 
 (c) the Supplier reasonably believes that the Customer is about to become subject to any of the events listed in Clause 9.2(b).
 
-### 10 CONSEQUENCES OF TERMINATION
+## 10 CONSEQUENCES OF TERMINATION
 
 10.1 On termination of the Contract:
 
@@ -235,7 +233,7 @@ If the Supplier terminates the Contract under Clause 9.1 (termination without ca
 
 10.3 Any provision of the Contract that expressly or by implication is intended to come into or continue in force on or after termination or expiry of the Contract shall remain in full force and effect.
 
-### 11 GENERAL
+## 11 GENERAL
 
 11.1 Force majeure
 

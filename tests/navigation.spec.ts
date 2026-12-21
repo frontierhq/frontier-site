@@ -49,7 +49,15 @@ test('homepage presents the seven-part journey without detail-page links', async
   ])
   await expect(page.locator('#what-we-do .frontier-card')).toHaveCount(3)
   await expect(page.locator('#how-we-work ol > li')).toHaveCount(5)
-  await expect(page.locator('#partners a')).toHaveCount(0)
+  await expect(page.locator('#partners li')).toHaveCount(6)
+  await expect(
+    page.locator('#partners').getByRole('link', { name: 'View all partners' })
+  ).toHaveAttribute('href', '/partners')
+  await expect(
+    page
+      .locator('#case-studies')
+      .getByRole('link', { name: 'View all case studies' })
+  ).toHaveAttribute('href', '/case-studies')
   await expect(page.locator('footer')).toContainText(
     'Memberships & certifications'
   )
@@ -149,6 +157,64 @@ test('supporting pages link back to the correct homepage section', async ({
   }
 })
 
+test('Kubernetes has a standalone professional services page', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto('/')
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Footer navigation' })
+      .getByRole('link', {
+        name: 'Kubernetes',
+      })
+  ).toHaveAttribute('href', '/kubernetes')
+  await page
+    .locator('#what-we-do')
+    .getByRole('link', { name: /Kubernetes platforms/ })
+    .click()
+  await expect(page).toHaveURL(/\/kubernetes\/?$/)
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    /^https:\/\/frontierhq\.com\/kubernetes\/?$/
+  )
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en-GB')
+  await expect(page.locator('main h1')).toContainText('Kubernetes')
+  const heroAction = page
+    .locator('main > section')
+    .first()
+    .getByRole('link', { name: 'Talk to us about Kubernetes' })
+  await expect(heroAction).toHaveAttribute('href', '/contact')
+  await expect(heroAction).toBeInViewport({ ratio: 1 })
+  for (const offering of [
+    'consulting',
+    'implementation',
+    'training',
+    'support',
+  ]) {
+    await expect(
+      page.getByRole('heading', { name: `Kubernetes ${offering}`, exact: true })
+    ).toBeVisible()
+  }
+  await expect(
+    page.getByRole('link', { name: /Helping an AI SaaS team/ })
+  ).toHaveAttribute('href', '/case-studies/ai-saas-kubernetes-modernisation')
+  await expect(
+    page.getByRole('heading', { name: 'Memberships & certifications' })
+  ).toHaveCount(1)
+
+  await page.setViewportSize({ width: 1024, height: 768 })
+  await page.evaluate(() => document.fonts.ready)
+  const overflowingHeadings = await page
+    .locator('main h3')
+    .evaluateAll((headings) =>
+      headings
+        .filter((heading) => heading.scrollWidth > heading.clientWidth + 1)
+        .map((heading) => heading.textContent?.trim())
+    )
+  expect(overflowingHeadings).toEqual([])
+})
+
 test('case studies expand independently from the keyboard', async ({
   page,
 }) => {
@@ -156,6 +222,8 @@ test('case studies expand independently from the keyboard', async ({
   const studies = page.locator('[data-case-study]')
   await expect(studies).toHaveCount(2)
   await expect(studies.locator('details[open]')).toHaveCount(0)
+  await expect(studies.locator('dl')).toHaveCount(2)
+  await expect(studies.last().locator('dd')).toHaveText('40%')
   for (const study of await studies.all()) {
     const toggle = study.locator('summary')
     await toggle.focus()
@@ -212,11 +280,16 @@ test('keyboard users can skip the repeated navigation', async ({ page }) => {
 test('contact keeps the form, email fallback, and next steps inside the section', async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/contact')
   await expect(page.locator('[data-fillout-id="9N3ay1kbTbus"]')).toHaveCount(1)
+  await expect(page.locator('.contact-form-embed')).toHaveCSS('height', '0px')
   await expect(
     page.locator('main a[href="mailto:hello@frontierhq.com"]')
-  ).toBeVisible()
+  ).toBeInViewport()
+  await expect(
+    page.locator('main a[href="tel:+441412047835"]')
+  ).toBeInViewport()
   await expect(page.locator('main aside ol > li')).toHaveCount(3)
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 })
@@ -238,12 +311,28 @@ test('contact keeps the form, email fallback, and next steps inside the section'
   }
 })
 
-for (const width of [360, 390, 768, 900, 1440]) {
+test('the primary contact action fits the first screen on a narrow phone', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto('/')
+  await expect(
+    page.getByRole('link', { name: 'Talk to us about your platform' })
+  ).toBeInViewport({ ratio: 1 })
+})
+
+for (const width of [320, 360, 390, 768, 900, 1440]) {
   test(`home and supporting pages fit a ${width}px viewport`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 })
-    for (const path of ['/', '/contact', '/legal/privacy', '/what-we-do']) {
+    for (const path of [
+      '/',
+      '/contact',
+      '/kubernetes',
+      '/legal/privacy',
+      '/what-we-do',
+    ]) {
       const response = await page.goto(path)
       expect(response?.ok(), path).toBe(true)
       const documentWidth = await page.evaluate(
