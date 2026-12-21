@@ -4,6 +4,7 @@ import Capabilities from '../components/Capabilities.astro'
 import CTASection from '../components/CTASection.astro'
 import FeaturedCaseStudies from '../components/FeaturedCaseStudies.astro'
 import Hero from '../components/Hero.astro'
+import HomeResources from '../components/HomeResources.astro'
 import HowWeWork from '../components/HowWeWork.astro'
 import Layout from '../layouts/Layout.astro'
 import PartnerEcosystem from '../components/PartnerEcosystem.astro'
@@ -69,6 +70,8 @@ const caseStudies = (caseSection?.slugs ?? []).map((slug) => {
                 />
               </>
             )
+          case 'articles-and-events':
+            return <HomeResources heading={section.heading} />
           case 'cta':
             return (
               <>

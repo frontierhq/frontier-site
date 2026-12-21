@@ -1,0 +1,76 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import EventDate from '../../components/EventDate.astro'
+import PageHero from '../../components/PageHero.astro'
+import { isUpcomingEvent } from '../../data/events'
+import Layout from '../../layouts/Layout.astro'
+
+export async function getStaticPaths() {
+  return (await getCollection('events')).map((event) => ({
+    params: { slug: event.id },
+    props: { event },
+  }))
+}
+
+interface Props {
+  event: CollectionEntry<'events'>
+}
+
+const { event } = Astro.props
+const { Content } = await render(event)
+const { title, description, date, endDate, location, registrationUrl } =
+  event.data
+const upcoming = isUpcomingEvent(
+  event.data,
+  new Date().toISOString().slice(0, 10)
+)
+---
+
+<Layout title={`${title} | Frontier Events`} description={description}>
+  <main>
+    <PageHero headingPrimary={title} subHeading={description} compact />
+    <div data-theme="light" class="bg-canvas px-6 text-ink lg:px-8">
+      <article class="mx-auto max-w-4xl py-10 sm:py-14">
+        <a
+          href="/events"
+          class="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+        >
+          All events
+        </a>
+        <dl
+          class="mt-4 grid gap-4 border-y border-rule py-5 text-base leading-7 sm:grid-cols-2"
+        >
+          <div>
+            <dt class="font-bold">Date</dt>
+            <dd class="text-muted">
+              <EventDate date={date} endDate={endDate} />
+            </dd>
+          </div>
+          <div>
+            <dt class="font-bold">Location</dt>
+            <dd class="text-muted">{location}</dd>
+          </div>
+        </dl>
+        {
+          upcoming ? (
+            registrationUrl && (
+              <a
+                href={registrationUrl}
+                class="frontier-button frontier-button-primary mt-6"
+              >
+                Register for this event
+              </a>
+            )
+          ) : (
+            <p class="mt-5 text-sm font-bold text-muted">
+              This event has passed.
+            </p>
+          )
+        }
+        <div class="prose mt-8 max-w-3xl">
+          <Content />
+        </div>
+      </article>
+    </div>
+  </main>
+</Layout>

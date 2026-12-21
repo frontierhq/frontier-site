@@ -1,0 +1,20 @@
+---
+import { formatEventDate } from '../data/events'
+
+interface Props {
+  date: string
+  endDate?: string
+}
+
+const { date, endDate } = Astro.props
+---
+
+<time datetime={date}>{formatEventDate(date)}</time>
+{
+  endDate && endDate !== date && (
+    <>
+      {' '}
+      to <time datetime={endDate}>{formatEventDate(endDate)}</time>
+    </>
+  )
+}

@@ -34,6 +34,24 @@
             "body": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in.",
             "href": "/kubernetes"
           }
+        ],
+        "delivery": [
+          {
+            "title": "Architecture and integration",
+            "body": "Choose technologies around your workloads and connect them to the systems your teams already run."
+          },
+          {
+            "title": "Developer platforms and delivery",
+            "body": "Build reusable pipelines, GitOps workflows and security checks so teams have a clear route to production."
+          },
+          {
+            "title": "Migration and modernisation",
+            "body": "Map application dependencies, test the move and plan cutover around the services that need to stay available."
+          },
+          {
+            "title": "Data platforms and analytics",
+            "body": "Build governed pipelines and data platforms that give teams reliable data for reporting, analysis and AI."
+          }
         ]
       },
       {
@@ -71,7 +89,8 @@
         "body": "Explore the platform challenge, the engineering choices and what each client’s team could do next.",
         "slugs": [
           "ai-saas-kubernetes-modernisation",
-          "modernising-critical-hybrid-platform-estate"
+          "modernising-critical-hybrid-platform-estate",
+          "azure-cloud-cost-optimisation-financial-services"
         ]
       },
       {
@@ -87,6 +106,10 @@
           "red-hat",
           "sysdig"
         ]
+      },
+      {
+        "type": "articles-and-events",
+        "heading": "Articles and events"
       },
       {
         "type": "cta",

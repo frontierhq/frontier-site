@@ -19,6 +19,7 @@ const homepageSection = z.discriminatedUnion('type', [
   sectionIntroduction.extend({
     type: z.literal('what-we-do'),
     items: z.array(contentCard.extend({ href: z.string().optional() })).min(1),
+    delivery: z.array(contentCard).min(1).optional(),
   }),
   sectionIntroduction.extend({
     type: z.literal('how-we-work'),
@@ -31,6 +32,10 @@ const homepageSection = z.discriminatedUnion('type', [
   sectionIntroduction.extend({
     type: z.literal('partners'),
     slugs: z.array(z.string()).min(1).optional(),
+  }),
+  z.object({
+    type: z.literal('articles-and-events'),
+    heading: z.string(),
   }),
   sectionIntroduction.extend({
     type: z.literal('cta'),
@@ -112,11 +117,15 @@ const pages = defineCollection({
       .object({
         sections: z
           .array(homepageSection)
-          .length(5)
+          .min(5)
           .refine(
             (sections) =>
-              new Set(sections.map((section) => section.type)).size === 5,
-            'Include each homepage section exactly once.'
+              new Set(sections.map((section) => section.type)).size ===
+                sections.length &&
+              sections.filter(
+                (section) => section.type !== 'articles-and-events'
+              ).length === 5,
+            'Include each core homepage section exactly once.'
           ),
       })
       .optional(),
@@ -159,6 +168,23 @@ const blog = defineCollection({
   }),
 })
 
+const events = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/events' }),
+  schema: z
+    .object({
+      title: z.string().trim().min(1),
+      description: z.string().trim().min(1),
+      date: z.iso.date(),
+      endDate: z.iso.date().optional(),
+      location: z.string().trim().min(1),
+      registrationUrl: z.url({ protocol: /^https?$/ }).optional(),
+    })
+    .refine(({ date, endDate }) => !endDate || endDate >= date, {
+      path: ['endDate'],
+      message: 'The end date must be on or after the start date.',
+    }),
+})
+
 export const collections = {
   services,
   partners,
@@ -166,4 +192,5 @@ export const collections = {
   pages,
   legal,
   blog,
+  events,
 }

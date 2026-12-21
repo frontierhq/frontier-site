@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://server.fillout.com/**', (route) => route.abort())
 })
 
-test('homepage presents the seven-part journey without detail-page links', async ({
+test('homepage shows customers, delivery work and resources without service detail links', async ({
   page,
 }) => {
   await page.goto('/')
@@ -45,9 +45,40 @@ test('homepage presents the seven-part journey without detail-page links', async
     'how-we-work',
     'case-studies',
     'partners',
+    'articles-and-events',
     'cta',
   ])
-  await expect(page.locator('#what-we-do .frontier-card')).toHaveCount(3)
+  await expect(page.locator('#top li')).toHaveText([
+    'Vitol',
+    'HSBC',
+    'Fidelity',
+    'SIX Group',
+    'SITA',
+  ])
+  const capabilities = page.locator('#what-we-do')
+  await expect(capabilities.getByRole('heading', { level: 3 })).toHaveText([
+    'Where we build',
+    'What we deliver',
+  ])
+  await expect(capabilities.getByRole('heading', { level: 4 })).toHaveText([
+    'Data centre & AI platforms',
+    'Cloud & hybrid platforms',
+    'Kubernetes platforms',
+  ])
+  await expect(capabilities.locator('dt')).toHaveText([
+    'Architecture and integration',
+    'Developer platforms and delivery',
+    'Migration and modernisation',
+    'Data platforms and analytics',
+  ])
+  await expect(capabilities.locator('a').last()).toHaveText(
+    'Explore all services'
+  )
+  await expect(
+    page
+      .locator('#articles-and-events')
+      .getByRole('link', { name: 'View all events' })
+  ).toHaveAttribute('href', '/events')
   await expect(page.locator('#how-we-work ol > li')).toHaveCount(5)
   await expect(page.locator('#partners li')).toHaveCount(6)
   await expect(
@@ -171,7 +202,7 @@ test('Kubernetes has a standalone professional services page', async ({
   ).toHaveAttribute('href', '/kubernetes')
   await page
     .locator('#what-we-do')
-    .getByRole('link', { name: /Kubernetes platforms/ })
+    .getByRole('link', { name: 'Explore Kubernetes platforms', exact: true })
     .click()
   await expect(page).toHaveURL(/\/kubernetes\/?$/)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -220,10 +251,10 @@ test('case studies expand independently from the keyboard', async ({
 }) => {
   await page.goto('/#case-studies')
   const studies = page.locator('[data-case-study]')
-  await expect(studies).toHaveCount(2)
+  await expect(studies).toHaveCount(3)
   await expect(studies.locator('details[open]')).toHaveCount(0)
   await expect(studies.locator('dl')).toHaveCount(2)
-  await expect(studies.last().locator('dd')).toHaveText('40%')
+  await expect(studies.nth(1).locator('dd')).toHaveText('40%')
   for (const study of await studies.all()) {
     const toggle = study.locator('summary')
     await toggle.focus()
@@ -235,7 +266,7 @@ test('case studies expand independently from the keyboard', async ({
       ).toBeVisible()
     }
   }
-  await expect(studies.locator('details[open]')).toHaveCount(2)
+  await expect(studies.locator('details[open]')).toHaveCount(3)
   await expect(page).toHaveURL(/\/#case-studies$/)
   await studies.first().locator('summary').press('Space')
   await expect(studies.first().locator('details')).not.toHaveAttribute(
@@ -332,6 +363,8 @@ for (const width of [320, 360, 390, 768, 900, 1440]) {
       '/kubernetes',
       '/legal/privacy',
       '/what-we-do',
+      '/events',
+      '/events/beyond-observability-2026',
     ]) {
       const response = await page.goto(path)
       expect(response?.ok(), path).toBe(true)
