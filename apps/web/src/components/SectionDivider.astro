@@ -14,5 +14,8 @@ const { colorway } = Astro.props
   height="180"
   loading="lazy"
   decoding="async"
-  class="block h-3 w-full object-cover sm:h-4 lg:h-6"
+  class:list={[
+    'block h-3 w-full object-cover sm:h-4 lg:h-6',
+    `frontier-gradient-${colorway}`,
+  ]}
 />
