@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro'
+import PageHero from '../components/PageHero.astro'
+import Section from '../components/Section.astro'
+import TextCard from '../components/TextCard.astro'
+import CTASection from '../components/CTASection.astro'
+---
+
+<Layout
+  title="Data and AI platform engineering | Frontier"
+  description="Design and modernise data platforms for analytics and AI, with governance and operational controls built in."
+>
+  <main>
+    <PageHero
+      headingPrimary="Build data platforms your teams can use"
+      subHeading="We design and build the infrastructure and workflows that help your teams collect, process and use data for analytics and AI."
+      compact
+    />
+    <Section heading="Engineering that makes data usable" spacing="compact">
+      <div class="grid gap-6 md:grid-cols-3">
+        <TextCard
+          title="Data foundations"
+          body="Design ingestion, transformation and storage around how your teams need to access and use their data."
+        />
+        <TextCard
+          title="Migration and integration"
+          body="Move workloads from existing data systems and connect the services and pipelines your teams depend on."
+        />
+        <TextCard
+          title="Governance and operations"
+          body="Build in access controls, monitoring and cost visibility so your team can run and improve the platform."
+        />
+      </div>
+    </Section>
+    <Section
+      heading="Build around the systems you already use"
+      body="The right foundation depends on your workloads, data sources and operating constraints. We work with cloud data services such as Azure Data Factory, Azure Synapse, Snowflake and Google BigQuery where they fit your environment."
+      theme="dark"
+      spacing="compact"
+    />
+    <CTASection
+      heading="Talk through your data platform"
+      primaryCtaLabel="Talk to us about data and AI"
+      primaryCtaUrl="/contact"
+    />
+  </main>
+</Layout>

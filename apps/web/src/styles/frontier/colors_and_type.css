@@ -1,0 +1,86 @@
+/* Maintained Frontier colour, typography and theme foundations. Layout tokens live in tokens.css. */
+@font-face {
+  font-family: 'Red Hat Display';
+  src: url('/fonts/red-hat-display-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --brand-green: #00e6b0;
+  --brand-cyan: #0ec2e3;
+  --brand-charcoal: #222321;
+  --brand-white: #ffffff;
+  --brand-mid-green: #00a67b;
+  --brand-dark-green: #00644a;
+  --brand-mid-cyan: #008fa9;
+  --brand-dark-cyan: #076272;
+  --brand-blue: #1c64ff;
+  --brand-mid-blue: #003ec7;
+  --brand-dark-blue: #0d2f78;
+  --brand-purple: #8f3bff;
+  --brand-mid-purple: #5e00dc;
+  --brand-dark-purple: #3e196e;
+  --brand-light-grey: #dedede;
+  --brand-mid-grey: #80807f;
+  --bg: var(--brand-white);
+  --surface: var(--brand-white);
+  --fg: var(--brand-charcoal);
+  --muted: oklch(45% 0.004 128.64);
+  --border: var(--brand-light-grey);
+  --accent: var(--brand-green);
+  --accent-hover: oklch(88% 0.15 168);
+  --link: var(--brand-charcoal);
+  --link-hover: var(--brand-charcoal);
+  --focus: var(--brand-blue);
+  --critical: oklch(43% 0.18 25);
+  --warning: oklch(48% 0.105 72);
+  --soft: oklch(97.5% 0.003 170);
+  --soft-green: oklch(96% 0.025 168);
+  --success: var(--brand-charcoal);
+  --info: var(--brand-charcoal);
+  --badge-success-surface: oklch(96% 0.025 168);
+  --badge-info-surface: oklch(96% 0.024 216);
+  --context-label-ink: var(--brand-charcoal);
+  --context-label-rule: 3px solid var(--brand-cyan);
+  --context-label-padding: 10px;
+  --badge-warning-surface: oklch(97% 0.02 72);
+  --badge-warning-ink: oklch(48% 0.105 72);
+  --success-surface: var(--soft-green);
+  --info-surface: oklch(97% 0.02 216);
+  --critical-surface: oklch(97% 0.018 25);
+  --switch-track: var(--brand-light-grey);
+  --shadow: 0 20px 50px oklch(25.43% 0.004 128.64 / 0.12);
+  --font-display: 'Red Hat Display', 'Helvetica Neue', sans-serif;
+  --font-body: 'Red Hat Display', 'Helvetica Neue', sans-serif;
+  --font: 'Red Hat Display', 'Helvetica Neue', sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --accent-on: var(--brand-charcoal);
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--brand-charcoal);
+  --surface: #2d302c;
+  --fg: var(--brand-white);
+  --muted: var(--brand-light-grey);
+  --border: #757b71;
+  --soft: #30352f;
+  --soft-green: #193d33;
+  --link: var(--brand-green);
+  --link-hover: var(--brand-cyan);
+  --focus: var(--brand-cyan);
+  --context-label-ink: var(--brand-cyan);
+  --context-label-rule: 0;
+  --context-label-padding: 0;
+  --critical: #ff9b96;
+  --warning: #ffd17a;
+  --success: var(--brand-green);
+  --info: var(--brand-cyan);
+  --success-surface: #193d33;
+  --info-surface: #17323a;
+  --critical-surface: #422e2c;
+  --switch-track: #60665d;
+  --shadow: 0 20px 50px oklch(0% 0 0 / 0.32);
+}

@@ -17,6 +17,7 @@ type ServicePage = {
   title: string
   summary?: string
   overview?: string
+  positioning?: string
   capabilities: string[]
   outcomes: string[]
   technologies: string[]
@@ -64,7 +65,7 @@ const relatedCaseStudies = service?.relatedCaseStudies ?? []
 
     <Section
       eyebrow="Overview"
-      heading="What this work makes possible."
+      heading={service.positioning ?? 'What this work makes possible.'}
       body={service?.overview ?? ''}
       theme="light"
     />
@@ -75,21 +76,12 @@ const relatedCaseStudies = service?.relatedCaseStudies ?? []
       capabilities?.length > 0 && (
         <Section
           eyebrow="Capabilities"
-          heading="What we bring together around your outcome."
+          heading="The engineering work."
           theme="dark"
         >
           <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((capability, index) => (
-              <article class="border border-frontier-cyan/10 bg-white/5 p-8">
-                <div
-                  class:list={[
-                    'mb-6 h-1 w-16 rounded-full',
-                    index % 3 === 0 && 'frontier-gradient-green-cyan',
-                    index % 3 === 1 && 'frontier-gradient-cyan-blue',
-                    index % 3 === 2 && 'frontier-gradient-cyan-purple',
-                  ]}
-                />
-
+            {capabilities.map((capability) => (
+              <article class="frontier-card">
                 <p class="text-lg font-semibold text-frontier-white">
                   {capability}
                 </p>
@@ -106,21 +98,12 @@ const relatedCaseStudies = service?.relatedCaseStudies ?? []
       outcomes?.length > 0 && (
         <Section
           eyebrow="Outcomes"
-          heading="What your teams can do with confidence."
+          heading="What your teams can do next."
           theme="light"
         >
           <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {outcomes.map((outcome, index) => (
-              <article class="border border-frontier-light-grey bg-frontier-white p-8">
-                <div
-                  class:list={[
-                    'mb-6 h-1 w-16 rounded-full',
-                    index % 3 === 0 && 'frontier-gradient-green-cyan',
-                    index % 3 === 1 && 'frontier-gradient-cyan-blue',
-                    index % 3 === 2 && 'frontier-gradient-cyan-purple',
-                  ]}
-                />
-
+            {outcomes.map((outcome) => (
+              <article class="frontier-card">
                 <p class="text-lg font-semibold text-frontier-dark">
                   {outcome}
                 </p>
@@ -165,17 +148,17 @@ const relatedCaseStudies = service?.relatedCaseStudies ?? []
             {relatedCaseStudies.map((study) => (
               <a
                 href={`/case-studies/${study.slug.current}`}
-                class="group border border-frontier-light-grey bg-frontier-white p-8 transition hover:-translate-y-1 hover:border-frontier-cyan/30 hover:shadow-2xl"
+                class="frontier-card group"
               >
                 <h3 class="text-2xl font-bold text-frontier-dark">
                   {study.title}
                 </h3>
 
-                <p class="mt-5 text-sm leading-7 text-frontier-mid-grey">
+                <p class="mt-5 text-sm leading-7 text-muted">
                   {study.summary ?? ''}
                 </p>
 
-                <p class="mt-8 text-sm font-semibold text-frontier-dark transition group-hover:text-frontier-cyan">
+                <p class="mt-8 text-sm font-semibold text-frontier-dark transition group-hover:underline">
                   Read the case study →
                 </p>
               </a>
@@ -190,10 +173,10 @@ const relatedCaseStudies = service?.relatedCaseStudies ?? []
     <CTASection
       eyebrow="Operate predictably. Innovate safely."
       heading="What should this work make possible for your teams?"
-      body="Tell us what you need to achieve. We’ll help you understand the environment, make risk visible and find a practical path forward."
-      primaryCtaLabel="Let’s Talk"
+      body="Tell us about your workloads and the change you need to make. We’ll work with your team to define the architecture, integration and delivery work."
+      primaryCtaLabel="Talk to us about your platform"
       primaryCtaUrl="/contact"
-      secondaryCtaLabel="See Case Studies"
+      secondaryCtaLabel="See case studies"
       secondaryCtaUrl="/case-studies"
     />
   </main>

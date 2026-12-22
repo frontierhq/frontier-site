@@ -91,16 +91,8 @@ const hero = {
           theme="light"
         >
           <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((capability, index) => (
-              <article class="border border-frontier-light-grey bg-frontier-white p-8">
-                <div
-                  class:list={[
-                    'mb-6 h-1 w-16 rounded-full',
-                    index % 3 === 0 && 'frontier-gradient-green-cyan',
-                    index % 3 === 1 && 'frontier-gradient-cyan-blue',
-                    index % 3 === 2 && 'frontier-gradient-cyan-purple',
-                  ]}
-                />
+            {capabilities.map((capability) => (
+              <article class="frontier-card">
                 <p class="text-lg font-semibold text-frontier-dark">
                   {capability}
                 </p>
@@ -122,7 +114,7 @@ const hero = {
             {relatedServices.map((service) => (
               <a
                 href={`/services/${service.slug.current}`}
-                class="group border border-frontier-cyan/10 bg-white/5 p-8 transition hover:border-frontier-cyan/30"
+                class="group frontier-card transition hover:border-frontier-cyan/30"
               >
                 <h3 class="text-2xl font-bold text-frontier-white">
                   {service.title}
@@ -130,7 +122,7 @@ const hero = {
                 <p class="mt-5 text-sm leading-7 text-frontier-light-grey">
                   {service.summary}
                 </p>
-                <p class="mt-8 text-sm font-semibold text-frontier-green transition group-hover:text-frontier-cyan">
+                <p class="mt-8 text-sm font-semibold text-frontier-green transition group-hover:underline">
                   View service →
                 </p>
               </a>
@@ -143,11 +135,11 @@ const hero = {
     <CTASection
       eyebrow="Operate predictably. Innovate safely."
       heading={`What should ${partner?.name ?? 'this technology'} make possible for your team?`}
-      body="Tell us about the environment and outcome. We’ll help you integrate the technology into a platform your teams can operate with confidence."
-      primaryCtaLabel="Let’s Talk"
+      body="Tell us about your workloads and existing systems. We’ll help you integrate the technology, with the security controls and operational tooling your teams need."
+      primaryCtaLabel="Talk to us about your platform"
       primaryCtaUrl="/contact"
-      secondaryCtaLabel="See What We Do"
-      secondaryCtaUrl="/what-we-do"
+      secondaryCtaLabel="See what we do"
+      secondaryCtaUrl="/#what-we-do"
     />
   </main>
 </Layout>

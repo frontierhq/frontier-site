@@ -1,5 +1,6 @@
 ---
 const {
+  id,
   eyebrow = '',
   heading = '',
   headingPrimary = '',
@@ -21,6 +22,9 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
 ---
 
 <section
+  id={id}
+  data-section-anchor={id ? true : undefined}
+  tabindex={id ? -1 : undefined}
   class:list={[
     'px-6 py-20 lg:px-8',
     dark
@@ -28,47 +32,48 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
       : 'bg-frontier-white text-frontier-dark',
   ]}
 >
-  <div class="mx-auto max-w-7xl">
+  <div class="mx-auto max-w-frontier">
     <div
-      class="overflow-hidden border border-frontier-cyan/10 bg-gradient-to-br from-frontier-dark via-frontier-dark-blue to-frontier-dark-purple p-10 lg:p-14"
+      data-theme="dark"
+      class="cta-banner relative isolate overflow-hidden rounded-xl border border-rule bg-frontier-dark p-8 sm:p-12 lg:p-16"
     >
-      <div class="max-w-4xl">
-        {
-          eyebrow && (
-            <p class="text-sm font-bold uppercase tracking-[0.25em] text-frontier-cyan">
-              {eyebrow}
-            </p>
-          )
-        }
+      <div class="cta-glow" aria-hidden="true"></div>
+      <div
+        class="relative grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center"
+      >
+        <div class="max-w-3xl">
+          {eyebrow && <p class="eyebrow context-label">{eyebrow}</p>}
 
-        {
-          resolvedHeadingPrimary && (
-            <h2 class="mt-5 text-4xl font-bold tracking-tight text-frontier-white lg:text-5xl">
-              <span class="block">{resolvedHeadingPrimary}</span>
-              {headingAccent && (
-                <span class="mt-1 block text-frontier-green">
-                  {headingAccent}
-                </span>
-              )}
-            </h2>
-          )
-        }
+          {
+            resolvedHeadingPrimary && (
+              <h2 class="mt-5 max-w-[24ch] text-3xl font-bold leading-tight tracking-tight text-frontier-white sm:text-4xl lg:text-5xl">
+                <span class="block">{resolvedHeadingPrimary}</span>
+                {headingAccent && (
+                  <span class="mt-1 block text-frontier-green">
+                    {headingAccent}
+                  </span>
+                )}
+              </h2>
+            )
+          }
 
-        {
-          body && (
-            <p class="mt-6 max-w-2xl text-lg leading-8 text-frontier-light-grey">
-              {body}
-            </p>
-          )
-        }
-
-        <div class="mt-10 flex flex-wrap gap-4">
+          {
+            body && (
+              <p class="mt-6 max-w-2xl text-lg leading-8 text-frontier-light-grey">
+                {body}
+              </p>
+            )
+          }
+        </div>
+        <div
+          class="flex flex-wrap gap-4 lg:max-w-48 lg:flex-col lg:items-start"
+        >
           <a
             href={primaryCtaUrl}
             class:list={[
               contactEventClass,
               'plausible-event-placement=cta-section',
-              'rounded-md bg-frontier-green px-6 py-3 text-sm font-bold text-frontier-dark transition hover:bg-frontier-cyan',
+              'frontier-button frontier-button-primary',
             ]}
           >
             {primaryCtaLabel}
@@ -78,7 +83,7 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
             secondaryCtaLabel && (
               <a
                 href={secondaryCtaUrl}
-                class="rounded-md border border-frontier-cyan/30 px-6 py-3 text-sm font-bold text-frontier-white transition hover:border-frontier-cyan hover:bg-frontier-cyan/10"
+                class="frontier-button frontier-button-secondary"
               >
                 {secondaryCtaLabel}
               </a>
@@ -89,3 +94,19 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
     </div>
   </div>
 </section>
+
+<style>
+  .cta-glow {
+    position: absolute;
+    top: 50%;
+    right: -48px;
+    width: min(360px, 55%);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: linear-gradient(90deg, var(--brand-cyan), var(--brand-purple));
+    opacity: 0.16;
+    filter: blur(64px);
+    pointer-events: none;
+  }
+</style>

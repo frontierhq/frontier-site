@@ -1,8 +1,8 @@
 {
-  "title": "Containerising and Modernising an AI-Powered SaaS Platform on Kubernetes",
+  "title": "Helping an AI SaaS team move from virtual machines to Kubernetes",
   "slug": "ai-saas-kubernetes-modernisation",
   "featured": true,
-  "summary": "We helped an AI-powered SaaS provider modernise its application platform by containerising workloads, implementing CI/CD automation, and migrating to a secure multi-cluster Kubernetes environment. The project reduced operational overhead, improved deployment reliability, lowered infrastructure costs, and accelerated product delivery.",
+  "summary": "An AI-powered SaaS provider moved its applications from virtual machines to a multi-cluster Kubernetes platform. Containerisation, CI/CD automation and shared deployment patterns reduced operational overhead and gave the team a more reliable way to release software as its customer base grew.",
   "clientType": "Technology",
   "environment": [
     "Microsoft Azure",
@@ -23,7 +23,8 @@
     },
     {
       "label": "Deployment Efficiency",
-      "value": "Faster, safer, and more predictable deployments through CI/CD automation"
+      "value": "Faster, safer, and more predictable deployments through CI/CD automation",
+      "featured": true
     },
     {
       "label": "Operational Improvement",
@@ -38,22 +39,22 @@
     {
       "title": "Kubernetes platforms",
       "slug": "kubernetes-platforms",
-      "summary": "Give engineering teams a Kubernetes platform they can operate, secure and evolve with confidence."
+      "summary": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in."
     },
     {
       "title": "Platform engineering & CI/CD",
       "slug": "platform-engineering-and-cicd",
-      "summary": "Make the safest route to production the easiest one for your engineering teams."
+      "summary": "Give engineering teams a repeatable route from code to production, with automation and security controls built in."
     },
     {
-      "title": "Cloud platforms",
+      "title": "Cloud & hybrid platforms",
       "slug": "cloud-platforms",
-      "summary": "Build a cloud platform around your operating model, with security, cost and governance visible from the start."
+      "summary": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation."
     },
     {
-      "title": "Migrations and modernisation",
+      "title": "Migration & application modernisation",
       "slug": "migrations-and-modernisation",
-      "summary": "Modernise platforms and applications without losing control of the services people rely on."
+      "summary": "Deliver data centre exit, public-cloud migration and application modernisation around the services your business relies on."
     }
   ]
 }

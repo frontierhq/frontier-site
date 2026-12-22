@@ -1,16 +1,133 @@
 {
   "title": "Home",
   "slug": "home",
-  "seoTitle": "Platform Engineering for Real-World Environments | FrontierHQ",
-  "seoDescription": "Design, integration and hands-on platform engineering across bare metal, cloud, hybrid and Kubernetes environments.",
+  "seoTitle": "Data Centre, Kubernetes & Cloud Platform Engineering | FrontierHQ",
+  "seoDescription": "We design and build across bare metal, cloud and Kubernetes. We automate infrastructure, migrate workloads and modernise applications.",
   "hero": {
-    "eyebrow": "Platform engineering for real-world environments",
-    "headingAccent": "your teams can change with confidence.",
-    "headingPrimary": "Build what comes next on a platform",
-    "primaryCtaLabel": "Start a Conversation",
+    "eyebrow": "Platform engineering across bare metal, cloud and Kubernetes",
+    "headingAccent": "on platforms you trust.",
+    "headingPrimary": "Build what comes next",
+    "primaryCtaLabel": "Talk to us about your platform",
     "primaryCtaUrl": "/contact",
-    "secondaryCtaLabel": "See What We Do",
-    "secondaryCtaUrl": "/what-we-do",
-    "subHeading": "We help you see the whole system, make risk visible and bring the right technologies together across bare metal, cloud, hybrid and Kubernetes environments."
+    "secondaryCtaLabel": "See what we do",
+    "secondaryCtaUrl": "/#what-we-do",
+    "subHeading": "We build automated control planes for bare metal and GPU infrastructure, engineer Kubernetes platforms, and modernise applications for public cloud. Your teams get reliable foundations they can operate and evolve with confidence."
+  },
+  "homepage": {
+    "sections": [
+      {
+        "type": "what-we-do",
+        "eyebrow": "What we do",
+        "heading": "Platform engineering for the environments you run.",
+        "body": "Your next platform might run in your data centre, in public cloud or both. We design and build around that reality.",
+        "items": [
+          {
+            "title": "Data centre and AI infrastructure",
+            "body": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling.",
+            "href": "/services/bare-metal-platforms",
+            "linkLabel": "Explore bare metal engineering"
+          },
+          {
+            "title": "Cloud and hybrid environments",
+            "body": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation.",
+            "href": "/services/cloud-platforms",
+            "linkLabel": "Explore cloud and hybrid engineering"
+          },
+          {
+            "title": "Kubernetes engineering",
+            "body": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in.",
+            "href": "/kubernetes",
+            "linkLabel": "Explore Kubernetes services"
+          }
+        ],
+        "delivery": [
+          {
+            "title": "Architecture and integration",
+            "body": "Choose technologies around your workloads and connect identity, networking and observability across the systems your teams run."
+          },
+          {
+            "title": "Developer platforms and delivery",
+            "body": "Build reusable pipelines, GitOps workflows and security checks so teams have a clear route to production.",
+            "href": "/services/platform-engineering-and-cicd",
+            "linkLabel": "Explore platform engineering and CI/CD"
+          },
+          {
+            "title": "Migration and modernisation",
+            "body": "Map application dependencies, test the move and plan cutover around the services that need to stay available."
+          },
+          {
+            "title": "Data platforms and analytics",
+            "body": "Build governed pipelines and data platforms that give teams reliable data for reporting, analysis and AI.",
+            "href": "/data-ai",
+            "linkLabel": "Explore data and AI engineering"
+          }
+        ]
+      },
+      {
+        "type": "how-we-work",
+        "eyebrow": "How we work",
+        "heading": "Start with what your teams need.",
+        "body": "We start by understanding your workloads, dependencies and what needs to change. We work alongside your teams from design through to production, then share the workflows and documentation they need to run and improve the platform.",
+        "steps": [
+          {
+            "title": "Understand",
+            "body": "Map the workloads, dependencies and operating requirements that shape the work."
+          },
+          {
+            "title": "Design",
+            "body": "Define the architecture and a delivery plan your teams can put into practice."
+          },
+          {
+            "title": "Integrate",
+            "body": "Connect infrastructure, security and delivery tooling around your workloads."
+          },
+          {
+            "title": "Build",
+            "body": "Engineer, test and deploy the platform, including the migration work it needs."
+          },
+          {
+            "title": "Enable",
+            "body": "Give your teams the documentation, workflows and knowledge to operate it."
+          }
+        ]
+      },
+      {
+        "type": "case-studies",
+        "eyebrow": "Case studies",
+        "heading": "See what confident change makes possible.",
+        "body": "Explore the platform challenge, the engineering choices and what each client’s team could do next.",
+        "slugs": [
+          "ai-saas-kubernetes-modernisation",
+          "modernising-critical-hybrid-platform-estate",
+          "azure-cloud-cost-optimisation-financial-services"
+        ]
+      },
+      {
+        "type": "partners",
+        "eyebrow": "Our partners",
+        "heading": "The right technology for the job.",
+        "body": "We select and integrate technologies around your workloads, security requirements and operating model, keeping your options open as the platform evolves.",
+        "slugs": [
+          "cloudcasa",
+          "coder",
+          "nutanix",
+          "portworx",
+          "red-hat",
+          "sysdig"
+        ]
+      },
+      {
+        "type": "articles-and-events",
+        "heading": "Articles and events"
+      },
+      {
+        "type": "cta",
+        "eyebrow": "Operate predictably. Innovate safely.",
+        "heading": "What does your platform need to make possible?",
+        "body": "Tell us what you need to build, modernise or move. We’ll work with your team to define the engineering and agree a practical next step.",
+        "primaryCtaLabel": "Let’s talk",
+        "primaryCtaUrl": "/contact"
+      }
+    ]
   }
 }

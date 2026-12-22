@@ -3,87 +3,90 @@
   "slug": "how-we-work",
   "hero": {
     "eyebrow": "How we work",
-    "headingAccent": "make the right change.",
-    "headingPrimary": "The confidence to",
-    "subHeading": "We work alongside your team to understand the whole platform, make risk visible and turn the right decisions into practical progress."
+    "headingPrimary": "Start with the reality.",
+    "headingAccent": "Build what comes next.",
+    "subHeading": "We work alongside your teams from the first architecture decision through to production. Your workloads, dependencies and operating requirements shape the platform we build."
   },
   "sections": [
     {
-      "body": "Frontier works across strategy, architecture, integration and implementation. That means the platforms we design are grounded in delivery reality — and the platforms we build are aligned to long-term operational goals.",
-      "cards": [
-        {
-          "body": "We help you understand the right platform direction, architecture and operating model for your environment.",
-          "title": "Technical consultancy"
-        },
-        {
-          "body": "We bring together cloud, infrastructure, Kubernetes, security and delivery tooling into coherent platforms.",
-          "title": "Product integration"
-        },
-        {
-          "body": "We work alongside your teams to build, migrate, modernise and enable platforms in production.",
-          "title": "Hands-on delivery"
-        }
-      ],
-      "columns": 3,
+      "_type": "cardSection",
       "eyebrow": "Our role",
-      "heading": "We do not just advise on platforms. We build them.",
-      "showAccent": true,
-      "theme": "light"
-    },
-    {
-      "body": "Every engagement is different, but our work usually follows a simple pattern: understand the reality, design the platform, integrate the right technologies, build the foundation, and enable teams to operate it.",
+      "heading": "Engineering that reaches production.",
+      "body": "We design the architecture, integrate the technologies and do the implementation work. Your team stays involved in the decisions and learns how to run the result.",
+      "theme": "light",
+      "columns": 3,
       "cards": [
         {
-          "body": "Understand constraints, risks, systems, teams and operating reality.",
-          "title": "Discover"
+          "title": "Design around your workloads",
+          "body": "Define the architecture and delivery plan against the systems, constraints and operating model you have."
         },
         {
-          "body": "Define the platform architecture, principles and delivery roadmap.",
-          "title": "Design"
+          "title": "Integrate the platform",
+          "body": "Connect infrastructure, identity, networking and delivery tooling so the components work together."
         },
         {
-          "body": "Connect infrastructure, cloud, Kubernetes, security and delivery tooling.",
-          "title": "Integrate"
-        },
-        {
-          "body": "Implement reliable, secure and production-ready platform foundations.",
-          "title": "Build"
-        },
-        {
-          "body": "Help teams adopt, operate and evolve the platform with confidence.",
-          "title": "Enable"
+          "title": "Build alongside your teams",
+          "body": "Engineer, test and deploy the platform, including the application changes and migration work it needs."
         }
-      ],
-      "columns": 5,
+      ]
+    },
+    {
+      "_type": "cardSection",
       "eyebrow": "Method",
-      "heading": "A practical path from complexity to control.",
-      "showAccent": true,
-      "theme": "dark"
-    },
-    {
+      "heading": "From the first decision to operational ownership.",
+      "body": "The work varies with your environment. We agree the scope with your team, test the approach and carry it through to a platform you can operate.",
+      "theme": "dark",
+      "columns": 5,
       "cards": [
         {
-          "body": "We work across the full platform stack — from bare metal, Linux, provisioning and virtualisation through to cloud, Kubernetes and developer platforms.",
-          "title": "From metal to Kubernetes"
+          "title": "Understand",
+          "body": "Map the workloads, dependencies and operating requirements that shape the work."
         },
         {
-          "body": "We work with product companies and ecosystem partners, but our advice is shaped by your environment rather than a single vendor architecture.",
-          "title": "Not vendor-led"
+          "title": "Design",
+          "body": "Define the architecture and a delivery plan your teams can put into practice."
         },
         {
-          "body": "Security, resilience, governance and operational control are designed into the platform rather than added as afterthoughts.",
-          "title": "Designed for control"
+          "title": "Integrate",
+          "body": "Connect infrastructure, security and delivery tooling around your workloads."
         },
         {
-          "body": "We build credibility by doing the work: making pragmatic technical decisions, delivering production systems and enabling teams to own them.",
-          "title": "Trust through delivery"
+          "title": "Build",
+          "body": "Engineer, test and deploy the platform, including the migration work it needs."
+        },
+        {
+          "title": "Enable",
+          "body": "Give your teams the documentation, workflows and knowledge to operate it."
         }
-      ],
-      "columns": 4,
+      ]
+    },
+    {
+      "_type": "cardSection",
       "eyebrow": "What makes us different",
-      "heading": "Built for the environments businesses actually run in.",
-      "showAccent": true,
-      "theme": "light"
+      "heading": "Your environment sets the direction.",
+      "body": "We apply the same engineering principles whether the work starts with bare metal and GPU infrastructure, Kubernetes or a public-cloud migration.",
+      "theme": "light",
+      "columns": 4,
+      "cards": [
+        {
+          "title": "Across the platform",
+          "body": "Work spans infrastructure control planes, Kubernetes and public cloud, including the connections between them."
+        },
+        {
+          "title": "Technology chosen for fit",
+          "body": "We choose and integrate technologies against your workload requirements, existing systems and operating model."
+        },
+        {
+          "title": "Controls built into delivery",
+          "body": "Security, observability and repeatable automation form part of the architecture and implementation."
+        },
+        {
+          "title": "Teams ready to operate",
+          "body": "Documentation, practical enablement and operational handover give your teams the knowledge to maintain and improve the platform."
+        }
+      ]
     }
-  ]
+  ],
+  "seoTitle": "How We Deliver Platform Engineering | Frontier",
+  "seoDescription": "From architecture and integration to production engineering and team enablement, see how Frontier designs, builds and modernises platforms."
 }

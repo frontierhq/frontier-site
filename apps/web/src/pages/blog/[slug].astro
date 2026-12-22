@@ -1,0 +1,67 @@
+---
+import { render, type CollectionEntry } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import { formatBlogDate, getBlogPosts } from '../../data/blog'
+
+export async function getStaticPaths() {
+  return (await getBlogPosts()).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }))
+}
+
+const { post } = Astro.props as { post: CollectionEntry<'blog'> }
+const { Content } = await render(post)
+const { title, description, author, published, related } = post.data
+---
+
+<Layout title={`${title} | Frontier`} description={description}>
+  <main data-theme="light" class="bg-canvas px-6 py-12 text-ink sm:py-16">
+    <article class="mx-auto max-w-3xl">
+      <a href="/blog" class="text-sm font-bold underline underline-offset-4"
+        >All articles</a
+      >
+      <h1
+        class="mt-6 text-4xl font-bold leading-tight tracking-tight [overflow-wrap:break-word] sm:text-5xl"
+      >
+        {title}
+      </h1>
+      <p class="mt-4 text-sm font-normal text-muted">
+        {author}, <time datetime={published}>{formatBlogDate(published)}</time>
+      </p>
+      <div class="prose blog-prose mt-10">
+        <Content />
+      </div>
+      {
+        related && (
+          <div class="mt-12 border-t border-rule pt-6">
+            <a
+              href={related.href}
+              class="font-bold underline underline-offset-4"
+            >
+              {related.title}
+            </a>
+          </div>
+        )
+      }
+    </article>
+  </main>
+</Layout>
+
+<style>
+  .blog-prose :global(pre) {
+    overflow-x: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-control);
+    background: var(--soft);
+    color: var(--fg);
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+
+  .blog-prose :global(img) {
+    max-width: 100%;
+    height: auto;
+    margin-block: var(--space-5);
+  }
+</style>

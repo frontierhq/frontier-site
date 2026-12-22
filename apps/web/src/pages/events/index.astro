@@ -1,0 +1,44 @@
+---
+import EventList from '../../components/EventList.astro'
+import PageHero from '../../components/PageHero.astro'
+import Section from '../../components/Section.astro'
+import { getEventSchedule } from '../../data/events'
+import Layout from '../../layouts/Layout.astro'
+
+const { upcoming, past } = await getEventSchedule()
+const description =
+  'Join Frontier and our partners for engineering talks, workshops and discussions.'
+---
+
+<Layout title="Events | Frontier" description={description}>
+  <main>
+    <PageHero headingPrimary="Events" subHeading={description} compact />
+    {
+      upcoming.length > 0 && (
+        <Section heading="Upcoming events" spacing="compact">
+          <EventList events={upcoming} />
+        </Section>
+      )
+    }
+    {
+      past.length > 0 && (
+        <Section
+          heading="Past events"
+          body={upcoming.length ? '' : 'No upcoming events are listed.'}
+          spacing="compact"
+        >
+          <EventList events={past} />
+        </Section>
+      )
+    }
+    {
+      !upcoming.length && !past.length && (
+        <Section spacing="compact">
+          <p class="text-base leading-7 text-muted">
+            No events have been announced.
+          </p>
+        </Section>
+      )
+    }
+  </main>
+</Layout>

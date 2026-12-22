@@ -1,9 +1,18 @@
 ---
-type Metric = {
-  label: string
-  value: string
-}
+import Card from './Card.astro'
 
+type Metric = { label: string; value: string }
+interface Props {
+  title: string
+  summary?: string
+  href: string
+  clientType?: string
+  environment?: string[]
+  metrics?: Metric[]
+  accent?: 'green-cyan' | 'cyan-blue' | 'cyan-purple'
+  theme?: 'light' | 'dark'
+  layout?: 'card' | 'banner'
+}
 const {
   title,
   summary,
@@ -13,132 +22,88 @@ const {
   metrics = [],
   accent = 'cyan-purple',
   theme = 'light',
-} = Astro.props as {
-  title: string
-  summary?: string
-  href: string
-  clientType?: string
-  environment?: string[]
-  metrics?: Metric[]
-  accent?: 'green-cyan' | 'cyan-blue' | 'cyan-purple'
-  theme?: 'light' | 'dark'
-}
-
-const isDark = theme === 'dark'
-
-const accentClass =
-  accent === 'green-cyan'
-    ? 'frontier-gradient-green-cyan'
-    : accent === 'cyan-blue'
-      ? 'frontier-gradient-cyan-blue'
-      : 'frontier-gradient-cyan-purple'
+  layout = 'card',
+} = Astro.props
+const artwork = `/images/frontier/${accent}-triangles.svg`
 ---
 
-<a
+<Card
   href={href}
-  class:list={[
-    'group flex h-full flex-col overflow-hidden transition',
-    isDark
-      ? 'border border-frontier-cyan/10 bg-white/5 hover:border-frontier-cyan/30'
-      : 'border border-frontier-light-grey bg-frontier-white text-frontier-dark hover:-translate-y-1 hover:border-frontier-cyan/40 hover:shadow-2xl',
-  ]}
+  theme={theme}
+  class={`case-study-card ${layout === 'banner' ? 'case-study-banner' : ''}`}
 >
-  <div class:list={[accentClass, 'h-56', isDark && 'opacity-70']}></div>
-
+  <div class="case-study-art">
+    <img
+      src={artwork}
+      alt=""
+      width="2520"
+      height="1420"
+      class="w-full"
+      loading="lazy"
+    />
+  </div>
   <div class="flex flex-1 flex-col p-8">
-    {
-      clientType && (
-        <p
-          class:list={[
-            'text-xs font-bold uppercase tracking-[0.25em]',
-            isDark ? 'text-frontier-cyan' : 'text-frontier-dark',
-          ]}
-        >
-          {clientType}
-        </p>
-      )
-    }
-
-    <h3
-      class:list={[
-        'text-3xl font-bold',
-        isDark ? 'mt-4 text-frontier-white' : 'mt-6 tracking-tight',
-      ]}
-    >
+    {clientType && <p class="eyebrow context-label">{clientType}</p>}
+    <h3 class="mt-5 text-3xl font-bold leading-tight tracking-tight">
       {title}
     </h3>
-
+    {summary && <p class="mt-5 text-base leading-7 text-muted">{summary}</p>}
     {
-      summary && (
-        <p
-          class:list={[
-            'mt-5 text-sm leading-7',
-            isDark ? 'text-frontier-light-grey' : 'text-frontier-mid-grey',
-          ]}
-        >
-          {summary}
-        </p>
-      )
-    }
-
-    {
-      (environment ?? []).length > 0 && (
+      environment.length > 0 && (
         <div class="mt-6 flex flex-wrap gap-2">
-          {(environment ?? []).slice(0, 3).map((item) => (
-            <span
-              class:list={[
-                'rounded-full px-3 py-1 text-xs font-bold',
-                isDark
-                  ? 'bg-white/10 text-frontier-light-grey'
-                  : 'bg-frontier-light-grey text-frontier-dark',
-              ]}
-            >
+          {environment.slice(0, 3).map((item) => (
+            <span class="rounded-full border border-rule px-3 py-1 text-xs font-normal">
               {item}
             </span>
           ))}
         </div>
       )
     }
-
     {
-      (metrics ?? []).length > 0 && (
+      metrics.length > 0 && (
         <div class="mt-8 grid gap-4 sm:grid-cols-2">
-          {(metrics ?? []).slice(0, 2).map((metric) => (
+          {metrics.slice(0, 2).map((metric) => (
             <div>
-              <p
-                class:list={[
-                  'text-3xl font-bold',
-                  isDark ? 'text-frontier-white' : 'text-frontier-dark',
-                ]}
-              >
-                {metric.value}
-              </p>
-              <p
-                class:list={[
-                  'mt-1 text-xs font-bold uppercase tracking-widest',
-                  isDark
-                    ? 'text-frontier-light-grey'
-                    : 'text-frontier-mid-grey',
-                ]}
-              >
-                {metric.label}
-              </p>
+              <p class="text-3xl font-black">{metric.value}</p>
+              <p class="mt-1 text-sm text-muted">{metric.label}</p>
             </div>
           ))}
         </div>
       )
     }
-
-    <p
-      class:list={[
-        'mt-auto pt-8 text-sm font-bold transition',
-
-        isDark
-          ? 'text-frontier-green group-hover:text-frontier-cyan'
-          : 'text-frontier-dark group-hover:text-frontier-cyan',
-      ]}
-    >
-      Read the case study →
+    <p class="frontier-card-link mt-auto pt-8 text-sm font-bold">
+      Read the case study <span aria-hidden="true">→</span>
     </p>
   </div>
-</a>
+</Card>
+
+<style is:global>
+  .frontier-card.case-study-card {
+    padding: 0;
+  }
+  .frontier-card.case-study-card::before {
+    display: none;
+  }
+  .case-study-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (min-width: 900px) {
+    .frontier-card.case-study-banner {
+      display: grid;
+      grid-template-columns: 38% minmax(0, 1fr);
+    }
+    .case-study-banner .case-study-art {
+      position: relative;
+      min-width: 0;
+    }
+    .case-study-banner .case-study-art img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+  }
+</style>

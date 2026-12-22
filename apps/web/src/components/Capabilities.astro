@@ -1,0 +1,98 @@
+---
+import Card from './Card.astro'
+import Section from './Section.astro'
+import type { HomeSection } from '../types/homepage'
+
+interface Props {
+  section: Extract<HomeSection, { type: 'what-we-do' }>
+}
+const { section } = Astro.props
+const linkClass =
+  'inline-flex min-h-11 items-center font-bold underline underline-offset-4 active:text-frontier-dark-cyan'
+---
+
+<Section
+  id="what-we-do"
+  eyebrow={section.eyebrow}
+  heading={section.heading}
+  body={section.body}
+>
+  <div class="platform-list grid lg:grid-cols-3 lg:gap-6">
+    {
+      section.items.map(({ title, body, href, linkLabel }) => (
+        <Card>
+          <h3 class="text-xl font-bold leading-tight tracking-tight [overflow-wrap:break-word] lg:text-2xl">
+            {title}
+          </h3>
+          <div class="lg:flex lg:flex-1 lg:flex-col">
+            <p class="mt-2 text-base leading-7 text-muted sm:mt-0 lg:mt-4">
+              {body}
+            </p>
+            {href && (
+              <a
+                href={href}
+                class:list={[linkClass, 'lg:mt-auto lg:self-start']}
+              >
+                {linkLabel ?? `Explore ${title}`}
+              </a>
+            )}
+          </div>
+        </Card>
+      ))
+    }
+  </div>
+  {
+    section.delivery && (
+      <div class="mt-10 sm:mt-12">
+        <h3 class="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+          What we deliver
+        </h3>
+        <dl class="mt-4 grid gap-x-10 gap-y-5 sm:mt-6 sm:grid-cols-2 sm:gap-y-6">
+          {section.delivery.map(({ title, body, href, linkLabel }) => (
+            <div>
+              <dt class="text-lg font-bold">{title}</dt>
+              <dd class="mt-1 max-w-[55ch] text-base leading-7">
+                <p class="text-muted">{body}</p>
+                {href && (
+                  <a href={href} class={linkClass}>
+                    {linkLabel ?? `Explore ${title}`}
+                  </a>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )
+  }
+</Section>
+
+<style>
+  @media (width < 64rem) {
+    .platform-list {
+      border-block-start: var(--border-width) solid var(--border);
+    }
+
+    .platform-list :global(.frontier-card) {
+      overflow: visible;
+      border: 0;
+      border-block-end: var(--border-width) solid var(--border);
+      border-radius: 0;
+      background: transparent;
+      padding: var(--space-4) 0;
+    }
+
+    .platform-list :global(.frontier-card)::before {
+      content: none;
+    }
+  }
+
+  @media (40rem <= width < 64rem) {
+    .platform-list :global(.frontier-card) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: baseline;
+      gap: var(--space-6);
+    }
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  colorway: 'green-cyan' | 'cyan-blue' | 'cyan-purple'
+}
+
+const { colorway } = Astro.props
+---
+
+<img
+  src={`/images/frontier/${colorway}-triangles-slim.svg`}
+  alt=""
+  aria-hidden="true"
+  width="2520"
+  height="180"
+  loading="lazy"
+  decoding="async"
+  class:list={[
+    'block h-3 w-full object-cover sm:h-4 lg:h-6',
+    `frontier-gradient-${colorway}`,
+  ]}
+/>

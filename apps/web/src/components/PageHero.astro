@@ -4,21 +4,29 @@ const {
   headingPrimary = '',
   headingAccent = '',
   subHeading = '',
+  compact = false,
 } = Astro.props
 ---
 
-<section class="bg-frontier-dark px-6 pt-36 pb-20 text-frontier-white lg:px-8">
-  <div class="mx-auto max-w-7xl">
-    {
-      eyebrow && (
-        <p class="text-sm font-bold uppercase tracking-[0.25em] text-frontier-cyan">
-          {eyebrow}
-        </p>
-      )
-    }
+<section
+  data-theme="dark"
+  class:list={[
+    'bg-frontier-dark px-6 text-frontier-white lg:px-8',
+    compact
+      ? 'pt-8 pb-6 sm:pt-12 sm:pb-8'
+      : 'pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-12',
+  ]}
+>
+  <div class="mx-auto max-w-frontier">
+    {eyebrow && <p class="eyebrow context-label">{eyebrow}</p>}
 
     <h1
-      class="mt-6 max-w-5xl text-5xl font-bold leading-none tracking-tight sm:text-6xl lg:text-7xl"
+      class:list={[
+        'max-w-5xl font-bold leading-none tracking-tight sm:text-6xl lg:text-7xl',
+        compact
+          ? 'mt-4 text-4xl [overflow-wrap:break-word] sm:mt-6'
+          : 'mt-6 text-5xl',
+      ]}
     >
       <span class="block text-frontier-white">
         {headingPrimary}
@@ -33,9 +41,23 @@ const {
 
     {
       subHeading && (
-        <p class="mt-10 max-w-3xl text-lg leading-8 text-frontier-light-grey">
+        <p
+          class:list={[
+            'max-w-[65ch] text-muted',
+            compact
+              ? 'mt-5 text-base leading-7 sm:mt-6 sm:text-lg sm:leading-8'
+              : 'mt-8 text-lg leading-8',
+          ]}
+        >
           {subHeading}
         </p>
+      )
+    }
+    {
+      Astro.slots.has('actions') && (
+        <div class="mt-6 sm:mt-8">
+          <slot name="actions" />
+        </div>
       )
     }
   </div>

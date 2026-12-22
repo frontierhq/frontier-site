@@ -25,19 +25,11 @@ const { Content } = await render(page)
     <Section
       eyebrow="Legal"
       heading={page.data.title}
+      headingTag="h1"
       theme="light"
       container="narrow"
     >
-      <article
-        class="prose
-          prose-lg
-          max-w-none
-          prose-headings:text-frontier-dark
-          prose-p:text-frontier-mid-grey
-          prose-li:text-frontier-mid-grey
-          prose-strong:text-frontier-dark
-          prose-a:text-frontier-mid-green"
-      >
+      <article class="prose">
         <Content />
       </article>
     </Section>

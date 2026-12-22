@@ -2,25 +2,28 @@
   "title": "Platform engineering & CI/CD",
   "slug": "platform-engineering-and-cicd",
   "featured": false,
-  "summary": "Make the safest route to production the easiest one for your engineering teams.",
-  "overview": "Your teams want to ship useful changes without having to relearn the route to production each time. Fragmented pipelines, platform choices and operating practices create friction and make delivery harder to trust.\n\nWe design and build internal platforms, CI/CD architecture, GitOps workflows and golden paths around the way your teams work. The result is a clearer, repeatable route from code to production that teams can adopt and improve over time.",
-  "positioning": "Give engineering teams a clear, repeatable route to production with the right controls built in.",
+  "summary": "Give engineering teams a repeatable route from code to production, with automation and security controls built in.",
+  "overview": "Your teams need to ship changes without rebuilding the route to production for every application. Inconsistent pipelines and platform conventions add work and make releases harder to manage.\n\nWe build internal developer platforms, CI/CD pipelines and GitOps workflows around the way your teams deliver software. Reusable components and clear deployment patterns make the platform easier to adopt, with security checks and operational controls built into the workflow.",
+  "positioning": "Make the safest route to production the easiest one.",
   "capabilities": [
     "CI/CD architecture",
     "GitOps implementation",
     "Internal developer platforms",
     "Golden path design",
     "Deployment automation",
-    "Secure software delivery patterns"
+    "Secure software delivery patterns",
+    "Software supply chain, application and container security checks in CI/CD",
+    "Policy and governance controls in provisioning workflows"
   ],
   "outcomes": [
-    "Ship software through a clearer path",
-    "Remove avoidable developer friction",
-    "Increase confidence in each deployment",
-    "Work consistently across teams",
-    "Make the platform easier to adopt",
-    "Reduce the operational burden on engineers"
+    "Release software through repeatable pipelines",
+    "Reuse infrastructure and deployment components",
+    "Integrate security checks into developer workflows",
+    "Apply consistent controls across environments",
+    "Reduce manual deployment work",
+    "Help teams adopt and improve shared delivery patterns"
   ],
   "technologies": [],
-  "relatedCaseStudies": []
+  "relatedCaseStudies": [],
+  "sortOrder": 6
 }

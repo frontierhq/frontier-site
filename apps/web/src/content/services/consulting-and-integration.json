@@ -1,10 +1,10 @@
 {
-  "title": "Consulting and integration",
+  "title": "Architecture & integration",
   "slug": "consulting-and-integration",
   "featured": false,
-  "summary": "Make the next platform decision with a clear view of the whole system and engineering support to carry it into production.",
-  "overview": "The hardest platform decisions rarely belong to one product or one team. Architecture, suppliers, delivery constraints and the operating model all shape what will work in practice.\n\nWe help you make the whole system visible, bring the right people and technologies around the outcome and turn the decision into working infrastructure. Our role can span architecture, product integration, delivery leadership and enablement, with advice grounded in what your teams will need to operate.",
-  "positioning": "See the whole platform, choose a practical direction and carry the decision through to production.",
+  "summary": "Define the platform architecture, integrate the right technologies and carry the engineering through to production.",
+  "overview": "Platform decisions often span several teams, suppliers and existing systems. The architecture needs to account for those dependencies and give your organisation a delivery plan it can put into practice.\n\nWe work with your teams on platform architecture, technology selection and integration. We carry those decisions into implementation, testing and operational readiness, with documentation and enablement that help your teams own the result.",
+  "positioning": "Architecture grounded in the work of building and operating platforms.",
   "capabilities": [
     "Platform architecture",
     "Technical consultancy",
@@ -14,13 +14,14 @@
     "Operational readiness planning"
   ],
   "outcomes": [
-    "Make platform decisions with clearer evidence",
-    "See implementation risk earlier",
-    "Align architecture with the operating model",
-    "Turn decisions into working systems",
-    "Prepare teams to operate what is built",
-    "Build internal confidence for what comes next"
+    "Choose technologies against workload and operating requirements",
+    "Understand integration dependencies before implementation",
+    "Align architecture with a practical delivery plan",
+    "Turn platform decisions into working systems",
+    "Prepare teams for operational ownership",
+    "Keep architectural choices documented as the platform evolves"
   ],
   "technologies": [],
-  "relatedCaseStudies": []
+  "relatedCaseStudies": [],
+  "sortOrder": 7
 }

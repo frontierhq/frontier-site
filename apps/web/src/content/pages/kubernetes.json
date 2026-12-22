@@ -3,57 +3,42 @@
   "slug": "kubernetes",
   "sections": [
     {
-      "body": "Frontier is a Kubernetes Certified Service Provider, recognised for helping organisations adopt Kubernetes through professional services, technical expertise and real-world delivery experience.",
+      "id": "kubernetes-services",
       "cards": [
         {
-          "body": "Frontier is part of the Kubernetes Certified Service Provider programme, demonstrating practical experience delivering Kubernetes services.",
-          "title": "KCSP recognised"
+          "title": "Kubernetes consulting",
+          "body": "We review your workloads, infrastructure and security requirements with your team, then define the platform architecture and plan the work needed to adopt or modernise Kubernetes.",
+          "icon": "/icons/frontier/design.svg"
         },
         {
-          "body": "Our engineers bring certified Kubernetes knowledge across architecture, implementation, operations and platform engineering.",
-          "title": "Certified engineers"
+          "title": "Kubernetes implementation",
+          "body": "We build and integrate Kubernetes on premises and in public cloud, automate cluster deployment and configuration, and containerise and migrate your applications.",
+          "icon": "/icons/frontier/gitops.svg"
         },
         {
-          "body": "We help clients build platforms that are secure, observable, reliable and ready for real operational use.",
-          "title": "Production focused"
-        }
-      ],
-      "eyebrow": "Certified Expertise",
-      "heading": "Recognised Kubernetes expertise, grounded in production delivery.",
-      "href": "https://www.cncf.io/training/certification/kcsp/",
-      "linkLabel": "View KCSP programme",
-      "logo": "/images/kcsp-logo.svg"
-    },
-    {
-      "cards": [
-        {
-          "body": "Kubernetes strategy, platform architecture, operating models and adoption planning for organisations moving toward cloud-native platforms.",
-          "icon": "/icons/frontier/design.svg",
-          "title": "Kubernetes Consulting"
+          "title": "Kubernetes training",
+          "body": "Your engineers get hands-on training in deploying applications with GitOps and troubleshooting clusters, with documentation and playbooks they can use in day-to-day operations.",
+          "icon": "/icons/frontier/enablement.svg"
         },
         {
-          "body": "Design and build of production-ready Kubernetes platforms across cloud, hybrid and private infrastructure environments",
-          "icon": "/icons/frontier/gitops.svg",
-          "title": "Kubernetes Implementation"
-        },
-        {
-          "body": "Operational support for Kubernetes platforms, including reliability, lifecycle management, observability, security and day-2 operations.",
-          "icon": "/icons/frontier/observability.svg",
-          "title": "Kubernetes Support"
-        },
-        {
-          "body": "Practical Kubernetes enablement for platform and engineering teams, focused on operating, securing and adopting Kubernetes effectively.",
-          "icon": "/icons/frontier/enablement.svg",
-          "title": "Kubernetes Training & Enablement"
+          "title": "Kubernetes support",
+          "body": "We help your team diagnose production incidents, plan cluster upgrades and improve observability so you can see how the platform is running and make changes safely.",
+          "icon": "/icons/frontier/resilience.svg"
         }
       ],
       "columns": 4,
-      "eyebrow": "Kubernetes services",
-      "heading": "Consulting, implementation, support and enablement.",
-      "theme": "dark"
+      "eyebrow": "Kubernetes professional services",
+      "heading": "Design, build and modernise your Kubernetes platform.",
+      "theme": "dark",
+      "_type": "iconCardSection"
     },
     {
-      "body": "Kubernetes succeeds when it is treated as part of a wider platform, not as an isolated runtime. Frontier helps organisations integrate Kubernetes with infrastructure, cloud, security, observability and software delivery workflows.",
+      "_type": "caseStudySection",
+      "heading": "Case study",
+      "slug": "ai-saas-kubernetes-modernisation"
+    },
+    {
+      "body": "We integrate Kubernetes with the infrastructure underneath it and the delivery workflows above it. Networking, identity, runtime security and observability are part of the platform architecture.",
       "cards": [
         {
           "icon": "/icons/frontier/kubernetes.svg",
@@ -92,10 +77,11 @@
           "title": "Developer platform enablement"
         }
       ],
-      "columns": 3,
+      "layout": "list",
       "eyebrow": "Capabilities",
-      "heading": "Kubernetes platform services across the stack.",
-      "theme": "light"
+      "heading": "The engineering around your clusters.",
+      "theme": "light",
+      "_type": "iconCardSection"
     },
     {
       "cards": [
@@ -120,37 +106,70 @@
           "title": "Enabled for engineering teams"
         }
       ],
-      "columns": 4,
-      "eyebrow": "Why It Matters",
-      "heading": "Kubernetes is powerful, but production platforms need more than clusters",
-      "theme": "dark"
+      "layout": "list",
+      "eyebrow": "Operating the platform",
+      "heading": "Built for the work that follows deployment.",
+      "theme": "dark",
+      "_type": "iconCardSection"
     },
     {
-      "body": "Our Kubernetes work often sits alongside hybrid platform design, cloud foundations, migration and platform engineering enablement.",
+      "body": "Frontier is a Kubernetes Certified Service Provider, recognised for helping organisations adopt Kubernetes through professional services, technical expertise and real-world delivery experience.",
       "cards": [
         {
-          "body": "Production-ready Kubernetes platforms with security, observability and developer workflows built in.",
-          "href": "/services/kubernetes-platforms",
-          "icon": "/icons/frontier/kubernetes.svg",
-          "title": "Kubernetes Platforms"
+          "body": "Frontier is part of the Kubernetes Certified Service Provider programme, demonstrating practical experience delivering Kubernetes services.",
+          "title": "KCSP recognised"
         },
         {
-          "body": "Connected platforms across data centres, cloud, edge and Kubernetes environments.",
-          "href": "/services/hybrid-platforms",
-          "icon": "/icons/frontier/hybrid.svg",
-          "title": "Hybrid Platforms"
+          "body": "Our engineers bring certified Kubernetes knowledge across architecture, implementation, operations and platform engineering.",
+          "title": "Certified engineers"
         },
         {
-          "body": "Internal developer platforms and delivery workflows that reduce friction for engineering teams.",
+          "body": "We help clients build platforms that are secure, observable, reliable and ready for real operational use.",
+          "title": "Production focused"
+        }
+      ],
+      "eyebrow": "Certified expertise",
+      "heading": "Recognised Kubernetes expertise, grounded in production delivery.",
+      "href": "https://www.cncf.io/training/certification/kcsp/",
+      "linkLabel": "View KCSP programme",
+      "logo": "/images/kcsp-logo.svg",
+      "_type": "certifiedExpertiseSection"
+    },
+    {
+      "body": "Kubernetes can run on infrastructure you own or in public cloud. We build the foundations, connections and delivery workflows around it.",
+      "cards": [
+        {
+          "title": "Data centre & AI platforms",
+          "body": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling.",
+          "href": "/services/bare-metal-platforms",
+          "icon": "/icons/frontier/lifecycle.svg"
+        },
+        {
+          "title": "Cloud & hybrid platforms",
+          "body": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation.",
+          "href": "/services/cloud-platforms",
+          "icon": "/icons/frontier/cloud.svg"
+        },
+        {
+          "title": "Platform engineering & CI/CD",
+          "body": "Give engineering teams a repeatable route from code to production, with automation and security controls built in.",
           "href": "/services/platform-engineering-and-cicd",
-          "icon": "/icons/frontier/developer-platform.svg",
-          "title": "Platform Engineering & CI/CD"
+          "icon": "/icons/frontier/developer-platform.svg"
         }
       ],
       "columns": 3,
       "eyebrow": "Related services",
-      "heading": "Kubernetes services connected to the wider platform.",
-      "theme": "light"
+      "heading": "Connect Kubernetes to the rest of your platform.",
+      "theme": "light",
+      "_type": "iconCardSection"
     }
-  ]
+  ],
+  "seoTitle": "Kubernetes Professional Services | Frontier",
+  "seoDescription": "Frontier provides Kubernetes consulting, implementation, training and support across data centres and public cloud. We are a Kubernetes Certified Service Provider.",
+  "hero": {
+    "eyebrow": "Kubernetes platforms",
+    "headingPrimary": "Build a Kubernetes platform",
+    "headingAccent": "your teams can depend on.",
+    "subHeading": "We design, engineer and deploy Kubernetes on premises and in public cloud. We modernise existing platforms and integrate the security, observability and delivery workflows your teams need to run them reliably."
+  }
 }

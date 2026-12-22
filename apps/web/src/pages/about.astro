@@ -10,13 +10,13 @@ const hero = {
   headingPrimary: 'Build the platform your teams need',
   headingAccent: 'for what comes next.',
   subHeading:
-    'Frontier works alongside your teams to understand the whole environment, make risk visible and turn sound platform decisions into working systems.',
+    'We design and build automated on-premises infrastructure, Kubernetes platforms and public-cloud foundations. We work alongside your teams through engineering, migration and operational handover.',
 }
 ---
 
 <Layout
   title="About Frontier | Platform Engineering"
-  description="Meet Frontier, a hands-on platform engineering partner for complex bare metal, cloud, hybrid and Kubernetes environments."
+  description="Meet Frontier: hands-on engineering across automated data centre and GPU infrastructure, Kubernetes, public-cloud migration and application modernisation."
   activeNav="/about"
 >
   <main>
@@ -25,7 +25,7 @@ const hero = {
     <Section
       eyebrow="Who We Are"
       heading="Platform engineering for the environments your teams actually run."
-      body="We design, integrate and build the foundations your engineering teams depend on across bare metal, cloud, hybrid, Kubernetes, CI/CD and developer platforms. We stop short of application feature development, leaving product teams free to focus on what they do best."
+      body="We build automated infrastructure control planes for bare metal and GPU platforms, engineer Kubernetes, and deliver public-cloud migration and modernisation. Our application work includes containerisation and changes to configuration, integrations and deployment workflows that help existing services run on their target platform. Your product teams can keep their focus on application features."
       theme="light"
     />
 
@@ -39,23 +39,22 @@ const hero = {
           [
             [
               'Platforms should fit the business',
-              'The right platform is not a vendor reference architecture. It reflects your constraints, teams, risks and operating model.',
+              'Architecture starts with your workloads, existing systems and operating requirements. Those needs shape the technologies we choose and the way we build.',
             ],
             [
-              'Confidence comes from visible delivery',
-              'We make pragmatic decisions, do the engineering work and leave teams with systems they can understand and operate.',
+              'Confidence comes from working systems',
+              'We test the approach, do the implementation work and leave your teams with documented systems they can operate and improve.',
             ],
             [
               'Security starts in the foundations',
-              'Control, resilience and compliance work best when they are designed into the platform from the start — not added later.',
+              'Identity, policy and operational controls form part of the architecture and delivery workflows from the start.',
             ],
             [
-              'Platform engineering is an enablement function',
-              'The goal is not to own everything. The goal is to give teams reliable foundations, clearer paths and less operational friction.',
+              'Your teams need to own the result',
+              'We build repeatable workflows and share the knowledge your teams need to maintain the platform and make the next useful change.',
             ],
           ].map(([title, body]) => (
-            <article class="border border-frontier-cyan/10 bg-white/5 p-8">
-              <div class="frontier-gradient-green-cyan mb-6 h-1 w-16 rounded-full" />
+            <article class="frontier-card">
               <h3 class="text-2xl font-bold text-frontier-white">{title}</h3>
               <p class="mt-5 text-sm leading-7 text-frontier-light-grey">
                 {body}
@@ -68,31 +67,29 @@ const hero = {
 
     <Section
       eyebrow="How We Engage"
-      heading="Advice that reaches production."
-      body="We help your teams make confident platform decisions, bring the right technologies together and carry the work through to systems they can operate in production."
+      heading="Engineering that reaches production."
+      body="We work alongside your teams from architecture and integration through implementation, migration and operational handover."
       theme="light"
     >
       <div class="grid gap-6 md:grid-cols-3">
         {
           [
             [
-              'Advise',
-              'We help define platform direction, architecture, operating models and delivery priorities.',
+              'Design',
+              'We define the platform architecture and delivery plan around your workloads and operating model.',
             ],
             [
-              'Integrate',
-              'We bring together infrastructure, cloud, Kubernetes, security, observability and delivery tooling.',
+              'Build & integrate',
+              'We engineer the infrastructure, connect the technologies and carry out the changes needed to reach production.',
             ],
             [
               'Enable',
-              'We work alongside teams so platforms can be adopted, operated and evolved with confidence.',
+              'We provide practical documentation, share operational knowledge and prepare your teams to maintain and improve the platform.',
             ],
           ].map(([title, body]) => (
-            <article class="border border-frontier-light-grey bg-frontier-white p-8">
+            <article class="frontier-card">
               <h3 class="text-2xl font-bold text-frontier-dark">{title}</h3>
-              <p class="mt-5 text-sm leading-7 text-frontier-mid-grey">
-                {body}
-              </p>
+              <p class="mt-5 text-sm leading-7 text-muted">{body}</p>
             </article>
           ))
         }
@@ -101,8 +98,8 @@ const hero = {
 
     <Section
       eyebrow="Ecosystem"
-      heading="Strong partnerships. Your outcome sets the direction."
-      body="We work with leading product companies and ecosystem partners, then shape each decision around the environment you run and the outcome you need."
+      heading="The right technologies for your environment."
+      body="We work with technology vendors and ecosystem partners to integrate the infrastructure, cloud services and tooling your platform needs."
       theme="dark"
     >
       <div
@@ -123,11 +120,11 @@ const hero = {
 
     <CTASection
       eyebrow="Operate predictably. Innovate safely."
-      heading="Ready to make the next platform decision with confidence?"
-      body="Tell us what you need your platform to make possible. We’ll help you understand the whole environment and turn the right decision into practical progress."
-      primaryCtaLabel="Let’s Talk"
+      heading="What do your teams need to build or change?"
+      body="Tell us about your environment and delivery goals. We’ll work with your team to define the engineering and agree a practical next step."
+      primaryCtaLabel="Talk to us about your platform"
       primaryCtaUrl="/contact"
-      secondaryCtaLabel="See Case Studies"
+      secondaryCtaLabel="See case studies"
       secondaryCtaUrl="/case-studies"
     />
   </main>

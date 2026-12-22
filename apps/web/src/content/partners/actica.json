@@ -26,39 +26,39 @@
   ],
   "relatedServices": [
     {
-      "title": "Consulting and integration",
+      "title": "Architecture & integration",
       "slug": "consulting-and-integration",
-      "summary": "Make the next platform decision with a clear view of the whole system and engineering support to carry it into production."
+      "summary": "Define the platform architecture, integrate the right technologies and carry the engineering through to production."
     },
     {
-      "title": "Migrations and modernisation",
+      "title": "Migration & application modernisation",
       "slug": "migrations-and-modernisation",
-      "summary": "Modernise platforms and applications without losing control of the services people rely on."
+      "summary": "Deliver data centre exit, public-cloud migration and application modernisation around the services your business relies on."
     },
     {
-      "title": "Hybrid platforms",
+      "title": "Hybrid platform integration",
       "slug": "hybrid-platforms",
-      "summary": "Make data centre, cloud, edge and Kubernetes environments work as one understandable platform."
+      "summary": "Connect data centre, Kubernetes and public-cloud environments with consistent networking, identity and operational tooling."
     },
     {
       "title": "Platform engineering & CI/CD",
       "slug": "platform-engineering-and-cicd",
-      "summary": "Make the safest route to production the easiest one for your engineering teams."
+      "summary": "Give engineering teams a repeatable route from code to production, with automation and security controls built in."
     },
     {
-      "title": "Cloud platforms",
+      "title": "Cloud & hybrid platforms",
       "slug": "cloud-platforms",
-      "summary": "Build a cloud platform around your operating model, with security, cost and governance visible from the start."
+      "summary": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation."
     },
     {
-      "title": "Bare metal platforms",
+      "title": "Data centre & AI platforms",
       "slug": "bare-metal-platforms",
-      "summary": "Give your teams reliable infrastructure they can provision, operate and change with confidence."
+      "summary": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling."
     },
     {
       "title": "Kubernetes platforms",
       "slug": "kubernetes-platforms",
-      "summary": "Give engineering teams a Kubernetes platform they can operate, secure and evolve with confidence."
+      "summary": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in."
     }
   ]
 }
