@@ -2,7 +2,6 @@
 import { getEntry } from 'astro:content'
 import Logo from './Logo.astro'
 import MembershipsAndCertifications from './MembershipsAndCertifications.astro'
-import { homepageNavigation } from '../data/navigation'
 
 const page = await getEntry('pages', 'contact')
 if (!page?.data.contact) throw new Error('The contact details are missing.')
@@ -33,15 +32,6 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
     <nav aria-label="Footer navigation">
       <p class="eyebrow context-label">Explore</p>
       <ul class="mt-4 text-sm">
-        {
-          homepageNavigation.map(({ label, id }) => (
-            <li>
-              <a href={`/#${id}`} class="hover:underline">
-                {label}
-              </a>
-            </li>
-          ))
-        }
         <li><a href="/kubernetes" class="hover:underline">Kubernetes</a></li>
         <li><a href="/data-ai" class="hover:underline">Data and AI</a></li>
         <li><a href="/products" class="hover:underline">Products</a></li>

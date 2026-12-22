@@ -8,8 +8,12 @@
 /solutions/cloud-landing-zones              /services/cloud-platforms/                301!
 /solutions/deployment-automation-framework  /services/platform-engineering-and-cicd/  301!
 /solutions/security-automation-framework    /services/platform-engineering-and-cicd/  301!
-/solutions                                  /what-we-do/                              301!
 /who-we-are                                 /about/                                   301!
 /blog/all                                   /blog/                                    301!
 /blog/tag/technical                         /blog/#technical                          301!
 /blog/tag/news                              /blog/#news                               301!
+
+# Consolidated services overview
+/what-we-do                                 /#what-we-do                              301!
+/services                                   /#what-we-do                              301!
+/solutions                                  /#what-we-do                              301!

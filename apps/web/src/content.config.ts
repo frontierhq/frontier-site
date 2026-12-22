@@ -15,11 +15,15 @@ const sectionIntroduction = z.object({
 })
 
 const contentCard = z.object({ title: z.string(), body: z.string() })
+const serviceSummary = contentCard.extend({
+  href: z.string().optional(),
+  linkLabel: z.string().optional(),
+})
 const homepageSection = z.discriminatedUnion('type', [
   sectionIntroduction.extend({
     type: z.literal('what-we-do'),
-    items: z.array(contentCard.extend({ href: z.string().optional() })).min(1),
-    delivery: z.array(contentCard).min(1).optional(),
+    items: z.array(serviceSummary).min(1),
+    delivery: z.array(serviceSummary).min(1).optional(),
   }),
   sectionIntroduction.extend({
     type: z.literal('how-we-work'),

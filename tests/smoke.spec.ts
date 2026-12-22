@@ -19,7 +19,6 @@ const legacyRoutes = readFileSync(
 
 const pages = [
   '/',
-  '/what-we-do',
   '/how-we-work',
   '/case-studies',
   '/partners',
@@ -31,6 +30,7 @@ const pages = [
   '/services/bare-metal-platforms',
   '/services/kubernetes-platforms',
   '/services/cloud-platforms',
+  '/services/platform-engineering-and-cicd',
   '/data-ai',
   '/products',
   '/products/sheriff',

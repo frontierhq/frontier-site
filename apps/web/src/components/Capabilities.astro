@@ -7,6 +7,8 @@ interface Props {
   section: Extract<HomeSection, { type: 'what-we-do' }>
 }
 const { section } = Astro.props
+const linkClass =
+  'inline-flex min-h-11 items-center font-bold underline underline-offset-4 active:text-frontier-dark-cyan'
 ---
 
 <Section
@@ -15,26 +17,23 @@ const { section } = Astro.props
   heading={section.heading}
   body={section.body}
 >
-  <h3 class="text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
-    Where we build
-  </h3>
-  <div class="platform-list mt-4 grid lg:mt-6 lg:grid-cols-3 lg:gap-6">
+  <div class="platform-list grid lg:grid-cols-3 lg:gap-6">
     {
-      section.items.map(({ title, body, href }) => (
+      section.items.map(({ title, body, href, linkLabel }) => (
         <Card>
-          <h4 class="text-xl font-bold leading-tight tracking-tight [overflow-wrap:break-word] lg:text-2xl">
+          <h3 class="text-xl font-bold leading-tight tracking-tight [overflow-wrap:break-word] lg:text-2xl">
             {title}
-          </h4>
-          <div>
+          </h3>
+          <div class="lg:flex lg:flex-1 lg:flex-col">
             <p class="mt-2 text-base leading-7 text-muted sm:mt-0 lg:mt-4">
               {body}
             </p>
             {href && (
               <a
                 href={href}
-                class="inline-flex min-h-11 items-center font-bold underline underline-offset-4 active:text-frontier-dark-cyan"
+                class:list={[linkClass, 'lg:mt-auto lg:self-start']}
               >
-                Explore {title}
+                {linkLabel ?? `Explore ${title}`}
               </a>
             )}
           </div>
@@ -49,11 +48,16 @@ const { section } = Astro.props
           What we deliver
         </h3>
         <dl class="mt-4 grid gap-x-10 gap-y-5 sm:mt-6 sm:grid-cols-2 sm:gap-y-6">
-          {section.delivery.map(({ title, body }) => (
+          {section.delivery.map(({ title, body, href, linkLabel }) => (
             <div>
               <dt class="text-lg font-bold">{title}</dt>
-              <dd class="mt-1 max-w-[55ch] text-base leading-7 text-muted">
-                {body}
+              <dd class="mt-1 max-w-[55ch] text-base leading-7">
+                <p class="text-muted">{body}</p>
+                {href && (
+                  <a href={href} class={linkClass}>
+                    {linkLabel ?? `Explore ${title}`}
+                  </a>
+                )}
               </dd>
             </div>
           ))}
@@ -61,12 +65,6 @@ const { section } = Astro.props
       </div>
     )
   }
-  <a
-    href="/what-we-do"
-    class="mt-6 inline-flex min-h-11 items-center font-bold underline underline-offset-4 active:text-frontier-dark-cyan"
-  >
-    Explore all services
-  </a>
 </Section>
 
 <style>

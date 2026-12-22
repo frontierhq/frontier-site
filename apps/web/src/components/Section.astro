@@ -12,6 +12,7 @@ const {
   container = 'default',
   headerActionLabel = '',
   headerActionUrl = '',
+  showLabelRule = false,
 } = Astro.props
 
 const isDark = theme === 'dark'
@@ -34,7 +35,11 @@ const hasAction = headerActionLabel && headerActionUrl
   data-section-anchor={id ? true : undefined}
   tabindex={id ? -1 : undefined}
   data-theme={theme}
-  class:list={[sectionClass, 'px-6 lg:px-8']}
+  class:list={[
+    sectionClass,
+    'px-6 lg:px-8',
+    showLabelRule && 'with-label-rule',
+  ]}
 >
   <div class:list={['mx-auto', containerClass, spacingClass]}>
     {
@@ -50,7 +55,12 @@ const hasAction = headerActionLabel && headerActionUrl
             {eyebrow && <p class:list={['eyebrow context-label']}>{eyebrow}</p>}
 
             {resolvedHeadingPrimary && (
-              <Heading class="mt-4 min-w-0 max-w-[24ch] text-3xl font-bold leading-tight tracking-tight [overflow-wrap:break-word] sm:text-4xl lg:text-5xl">
+              <Heading
+                class:list={[
+                  'mt-4 min-w-0 max-w-[24ch] text-3xl font-bold leading-tight tracking-tight [overflow-wrap:break-word] sm:text-4xl lg:text-5xl',
+                  showLabelRule && !eyebrow && 'heading-with-rule',
+                ]}
+              >
                 <span class="block">{resolvedHeadingPrimary}</span>
                 {headingAccent && (
                   <span
@@ -94,3 +104,15 @@ const hasAction = headerActionLabel && headerActionUrl
     </div>
   </div>
 </section>
+
+<style>
+  .with-label-rule {
+    --context-label-rule: 3px solid var(--brand-cyan);
+    --context-label-padding: 10px;
+  }
+
+  .heading-with-rule {
+    border-inline-start: var(--context-label-rule);
+    padding-inline-start: var(--context-label-padding);
+  }
+</style>

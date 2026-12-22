@@ -20,11 +20,7 @@ export const redirects = Object.fromEntries(
       return [from, to]
     })
 )
-const sitemapExclusions = new Set([
-  ...Object.keys(redirects),
-  '/services',
-  '/thanks',
-])
+const sitemapExclusions = new Set([...Object.keys(redirects), '/thanks'])
 
 /** @param {string} site
  * @returns {import('astro').AstroIntegration}

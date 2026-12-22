@@ -20,7 +20,12 @@ const recentArticles = posts
 const featuredEvent = upcoming[0] ?? past[0]
 ---
 
-<Section id="articles-and-events" heading={heading} spacing="compact">
+<Section
+  id="articles-and-events"
+  heading={heading}
+  spacing="compact"
+  showLabelRule
+>
   <div
     class="grid items-start gap-10 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]"
   >

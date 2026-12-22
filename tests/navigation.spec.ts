@@ -27,7 +27,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://server.fillout.com/**', (route) => route.abort())
 })
 
-test('homepage shows customers, delivery work and resources without service detail links', async ({
+test('homepage shows customers, platform services, delivery work and resources', async ({
   page,
 }) => {
   await page.goto('/')
@@ -57,13 +57,10 @@ test('homepage shows customers, delivery work and resources without service deta
   ])
   const capabilities = page.locator('#what-we-do')
   await expect(capabilities.getByRole('heading', { level: 3 })).toHaveText([
-    'Where we build',
+    'Data centre and AI infrastructure',
+    'Cloud and hybrid environments',
+    'Kubernetes engineering',
     'What we deliver',
-  ])
-  await expect(capabilities.getByRole('heading', { level: 4 })).toHaveText([
-    'Data centre & AI platforms',
-    'Cloud & hybrid platforms',
-    'Kubernetes platforms',
   ])
   await expect(capabilities.locator('dt')).toHaveText([
     'Architecture and integration',
@@ -71,9 +68,27 @@ test('homepage shows customers, delivery work and resources without service deta
     'Migration and modernisation',
     'Data platforms and analytics',
   ])
-  await expect(capabilities.locator('a').last()).toHaveText(
-    'Explore all services'
-  )
+  await expect(
+    capabilities.getByRole('link', {
+      name: 'Explore bare metal engineering',
+    })
+  ).toHaveAttribute('href', '/services/bare-metal-platforms')
+  await expect(
+    capabilities.getByRole('link', {
+      name: 'Explore cloud and hybrid engineering',
+    })
+  ).toHaveAttribute('href', '/services/cloud-platforms')
+  await expect(
+    capabilities.getByRole('link', {
+      name: 'Explore platform engineering and CI/CD',
+    })
+  ).toHaveAttribute('href', '/services/platform-engineering-and-cicd')
+  await expect(
+    capabilities.getByRole('link', {
+      name: 'Explore data and AI engineering',
+    })
+  ).toHaveAttribute('href', '/data-ai')
+  await expect(capabilities.locator('a[href="/what-we-do"]')).toHaveCount(0)
   await expect(
     page
       .locator('#articles-and-events')
@@ -93,9 +108,7 @@ test('homepage shows customers, delivery work and resources without service deta
     'Memberships & certifications'
   )
   await expect(
-    page.locator(
-      'a[href^="/services/"], a[href^="/case-studies/"], a[href^="/partners/"]'
-    )
+    page.locator('a[href^="/case-studies/"], a[href^="/partners/"]')
   ).toHaveCount(0)
   for (const link of await page
     .getByRole('link', { name: 'Let’s talk', exact: true })
@@ -202,7 +215,7 @@ test('Kubernetes has a standalone professional services page', async ({
   ).toHaveAttribute('href', '/kubernetes')
   await page
     .locator('#what-we-do')
-    .getByRole('link', { name: 'Explore Kubernetes platforms', exact: true })
+    .getByRole('link', { name: 'Explore Kubernetes services', exact: true })
     .click()
   await expect(page).toHaveURL(/\/kubernetes\/?$/)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
@@ -362,7 +375,7 @@ for (const width of [320, 360, 390, 768, 900, 1440]) {
       '/contact',
       '/kubernetes',
       '/legal/privacy',
-      '/what-we-do',
+      '/services/cloud-platforms',
       '/events',
       '/events/beyond-observability-2026',
     ]) {
