@@ -1,20 +1,50 @@
 ---
-import PartnerStrip from './PartnerStrip.astro'
+import type { CollectionEntry } from 'astro:content'
 import Section from './Section.astro'
+import type { HomeSection } from '../types/homepage'
 
-type Partner = {
-  name: string
+interface Props {
+  section: Extract<HomeSection, { type: 'partners' }>
+  partners: CollectionEntry<'partners'>['data'][]
 }
-
-const { partners } = Astro.props as {
-  partners: Partner[]
-}
+const { section, partners } = Astro.props
 ---
 
 <Section
-  eyebrow="Stronger Together"
-  heading="Build what matters with the right partners."
-  body="We bring technologies together around what your platform needs, so your options stay open as the environment evolves."
+  id="partners"
+  theme="dark"
+  showLabelRule
+  eyebrow={section.eyebrow}
+  heading={section.heading}
+  body={section.body}
+  headerActionLabel="View all partners"
+  headerActionUrl="/partner"
 >
-  <PartnerStrip partners={partners} variant="plain" />
+  <ul
+    class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
+    aria-label="Our partners"
+  >
+    {
+      partners.map((partner) => (
+        <li data-theme="light">
+          <a
+            href={`/partner/#partner-${partner.slug}`}
+            aria-label={`Learn more about ${partner.name}`}
+            class="flex min-h-24 items-center justify-center rounded-xl border border-rule bg-frontier-white p-4 text-center text-frontier-dark"
+          >
+            {partner.logo ? (
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                class="h-14 w-full object-contain"
+                loading="lazy"
+              />
+            ) : (
+              <span class="text-lg font-bold">{partner.name}</span>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
 </Section>

@@ -1,0 +1,37 @@
+{
+  "title": "Contact",
+  "slug": "contact",
+  "seoTitle": "Contact Frontier | Platform Engineering",
+  "seoDescription": "Talk to Frontier about data centre automation, bare metal and GPU infrastructure, Kubernetes engineering, or public-cloud migration and modernisation.",
+  "hero": {
+    "eyebrow": "Contact",
+    "headingPrimary": "Let’s talk about",
+    "headingAccent": "what comes next.",
+    "subHeading": "Tell us about the infrastructure you run and what you need to build, modernise or move. We’ll start with your workloads and operating requirements."
+  },
+  "contact": {
+    "formHeading": "Start with what you need to achieve.",
+    "formDescription": "Share a little about your environment, goals and constraints.",
+    "email": "hello@frontierhq.com",
+    "emailHeading": "Prefer email?",
+    "phone": "+44 141 204 7835",
+    "phoneHeading": "Call us",
+    "addressHeading": "Our address",
+    "address": ["Centrum House", "38 Queen Street", "Glasgow G1 3DX"],
+    "expectationsHeading": "What happens next",
+    "expectations": [
+      {
+        "title": "Understand the question",
+        "body": "We start with a practical conversation about your environment and what you need to achieve."
+      },
+      {
+        "title": "Explore the options",
+        "body": "We discuss the architecture, integration and migration work needed, along with the constraints that shape it."
+      },
+      {
+        "title": "Agree the next step",
+        "body": "Together, we identify where hands-on engineering or further investigation would help."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import PageHero from '../../components/PageHero.astro'
+import Section from '../../components/Section.astro'
+import BlogPostList from '../../components/BlogPostList.astro'
+import { getBlogPosts } from '../../data/blog'
+
+const posts = await getBlogPosts()
+---
+
+<Layout
+  title="Technical articles and news | Frontier"
+  description="Read technical articles from Frontier’s engineers and news about the company."
+>
+  <main>
+    <PageHero
+      headingPrimary="Technical articles and news"
+      subHeading="Read how our engineers approach platform engineering, and catch up on news from Frontier."
+      compact
+    />
+    <Section id="technical" heading="Technical articles" spacing="compact">
+      <BlogPostList
+        posts={posts.filter(({ data }) => data.category === 'technical')}
+      />
+    </Section>
+    <Section id="news" heading="News and perspectives" spacing="compact">
+      <BlogPostList
+        posts={posts.filter(({ data }) => data.category === 'news')}
+      />
+    </Section>
+  </main>
+</Layout>

@@ -1,0 +1,202 @@
+---
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  id: string
+  title: string
+  service: CollectionEntry<'services'>['data']
+}
+
+const { id, title, service } = Astro.props
+const paragraphs = (service.overview ?? '')
+  .replace(/\\n/g, '\n')
+  .split(/\n\s*\n/)
+  .filter(Boolean)
+---
+
+<details
+  id={id}
+  tabindex="-1"
+  data-service-disclosure
+  data-section-anchor
+  class="service-disclosure mt-6"
+>
+  <summary>
+    <span>{title}: details</span>
+    <span class="disclosure-icon" aria-hidden="true">+</span>
+  </summary>
+  <div class="service-detail">
+    <h3
+      class="max-w-[30ch] text-2xl font-bold leading-tight tracking-tight sm:text-3xl"
+    >
+      {service.positioning ?? service.title}
+    </h3>
+    {
+      paragraphs.map((paragraph) => (
+        <p class="mt-5 max-w-[65ch] text-base leading-8 text-muted">
+          {paragraph}
+        </p>
+      ))
+    }
+    <div class="mt-8 grid gap-8 md:grid-cols-2 md:gap-12">
+      {
+        [
+          { heading: 'What we build', items: service.capabilities },
+          { heading: 'What your teams gain', items: service.outcomes },
+        ].map(
+          ({ heading, items }) =>
+            items.length > 0 && (
+              <div class="min-w-0">
+                <h4 class="text-xl font-bold">{heading}</h4>
+                <ul class="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-muted">
+                  {items.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+        )
+      }
+    </div>
+    {
+      service.relatedCaseStudies.length > 0 && (
+        <div class="mt-8">
+          <h4 class="text-xl font-bold">See this work in practice</h4>
+          <ul class="mt-4 space-y-5">
+            {service.relatedCaseStudies.map((study) => (
+              <li>
+                <a
+                  href={`/#case-study-${study.slug}`}
+                  class="inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+                >
+                  {study.title}
+                </a>
+                {study.summary && (
+                  <p class="mt-2 max-w-[65ch] text-base leading-7 text-muted">
+                    {study.summary}
+                  </p>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    <a
+      href="/contact"
+      class="mt-8 inline-flex min-h-11 items-center font-bold underline underline-offset-4"
+      >Talk to us about your platform</a
+    >
+  </div>
+</details>
+
+<script>
+  const openLinkedService = () => {
+    const target = document.getElementById(location.hash.slice(1))
+    if (
+      !(target instanceof HTMLDetailsElement) ||
+      !target.matches('[data-service-disclosure]')
+    )
+      return
+    target.open = true
+    requestAnimationFrame(() => {
+      if (!target.open || location.hash.slice(1) !== target.id) return
+      target.scrollIntoView({ block: 'start' })
+      if (!target.contains(document.activeElement))
+        target.focus({ preventScroll: true })
+    })
+  }
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href]')) {
+    const destination = new URL(link.href)
+    if (
+      destination.origin !== location.origin ||
+      destination.pathname !== location.pathname ||
+      !destination.hash
+    )
+      continue
+    const target = document.getElementById(destination.hash.slice(1))
+    if (
+      !(target instanceof HTMLDetailsElement) ||
+      !target.matches('[data-service-disclosure]')
+    )
+      continue
+    link.addEventListener('click', (event) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey ||
+        (link.target && link.target !== '_self') ||
+        link.hasAttribute('download')
+      )
+        return
+      event.preventDefault()
+      // Avoid a queued hashchange reopening a panel after a manual close.
+      if (location.href !== destination.href)
+        history.pushState(null, '', destination.href)
+      openLinkedService()
+    })
+  }
+
+  window.addEventListener('hashchange', openLinkedService)
+  openLinkedService()
+</script>
+
+<style>
+  .service-disclosure {
+    border-block: var(--border-width) solid var(--border);
+  }
+
+  summary {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    color: var(--link);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary:hover {
+    background: var(--soft);
+  }
+
+  summary:focus-visible {
+    outline-offset: -4px;
+  }
+
+  .disclosure-icon {
+    flex-shrink: 0;
+    font-size: 24px;
+    font-weight: 400;
+  }
+
+  details[open] .disclosure-icon {
+    transform: rotate(45deg);
+  }
+
+  .service-detail {
+    border-top: var(--border-width) solid var(--border);
+    padding: var(--space-5);
+  }
+
+  @media (min-width: 640px) {
+    summary {
+      padding-inline: var(--space-6);
+    }
+
+    .service-detail {
+      padding: var(--space-6);
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+# Legacy HubSpot routes. Keep these rules in sync with the destination content.
+/lets-chat                                  /contact/                                 301!
+/terms-and-conditions                       /legal/terms/                             301!
+/privacy-policy                             /legal/privacy/                           301!
+/cloud                                      /#cloud-hybrid                            301!
+/automation                                 /#what-we-do                              301!
+/solutions/container-platform               /#kubernetes                             301!
+/solutions/cloud-landing-zones              /#cloud-hybrid                            301!
+/solutions/deployment-automation-framework  /#what-we-do                              301!
+/solutions/security-automation-framework    /#what-we-do                              301!
+/who-we-are                                 /#how-we-work                             301!
+/blog/all                                   /blog/                                    301!
+/blog/tag/technical                         /blog/#technical                          301!
+/blog/tag/news                              /blog/#news                               301!
+
+# Consolidated services overview
+/what-we-do                                 /#what-we-do                              301!
+/services                                   /#what-we-do                              301!
+/solutions                                  /#what-we-do                              301!
+
+# Company information and delivery approach are part of the homepage
+/about                                      /#how-we-work                             301!
+/how-we-work                                /#how-we-work                             301!
+/services/consulting-and-integration         /#how-we-work                             301!
+
+# Service details integrated into the homepage
+/services/bare-metal-platforms              /#data-centre-ai                          301!
+/services/cloud-platforms                   /#cloud-hybrid                            301!
+/services/hybrid-platforms                  /#cloud-hybrid                            301!
+/services/migrations-and-modernisation      /#cloud-hybrid                            301!
+/services/kubernetes-platforms              /#kubernetes                             301!
+/services/platform-engineering-and-cicd      /#what-we-do                              301!
+/data-ai                                    /#what-we-do                              301!
+
+# Partners are consolidated into one expandable directory
+/partners                                   /partner/                                 301!
+/partners/actica                            /partner/#partner-actica                  301!
+/partners/cast-ai                           /partner/#partner-cast-ai                 301!
+/partners/cloudcasa                         /partner/#partner-cloudcasa               301!
+/partners/cms-distribution                  /partner/#partner-cms-distribution        301!
+/partners/coder                             /partner/#partner-coder                   301!
+/partners/edera                             /partner/#partner-edera                   301!
+/partners/ethos-technology                  /partner/#partner-ethos-technology        301!
+/partners/kasm                              /partner/#partner-kasm                    301!
+/partners/komodor                           /partner/#partner-komodor                 301!
+/partners/nutanix                           /partner/#partner-nutanix                 301!
+/partners/portworx                          /partner/#partner-portworx                301!
+/partners/red-hat                           /partner/#partner-red-hat                 301!
+/partners/sa-group                          /partner/#partner-sa-group                301!
+/partners/scanoss                           /partner/#partner-scanoss                 301!
+/partners/sonar                             /partner/#partner-sonar                   301!
+/partners/sonatype                          /partner/#partner-sonatype                301!
+/partners/spectro-cloud                     /partner/#partner-spectro-cloud           301!
+/partners/suse                              /partner/#partner-suse                    301!
+/partners/sysdig                            /partner/#partner-sysdig                  301!
+/partners/td-synnex                         /partner/#partner-td-synnex               301!
+/partners/vcluster                          /partner/#partner-vcluster                301!
+/partners/wwt                               /partner/#partner-wwt                     301!
+
+# Retired product pages and consolidated case-study overview
+/products                                   /#what-we-do                              301!
+/products/sheriff                           /#what-we-do                              301!
+/case-studies                               /#case-studies                            301!

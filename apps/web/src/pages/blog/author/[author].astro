@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Layout from '../../../layouts/Layout.astro'
+import PageHero from '../../../components/PageHero.astro'
+import Section from '../../../components/Section.astro'
+import BlogPostList from '../../../components/BlogPostList.astro'
+import { getBlogPosts } from '../../../data/blog'
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts()
+  const authors = new Set(posts.map(({ data }) => data.author))
+  return Array.from(authors, (author) => ({
+    params: { author: author.toLowerCase() },
+    props: {
+      author,
+      posts: posts.filter(({ data }) => data.author === author),
+    },
+  }))
+}
+
+const { author, posts } = Astro.props as {
+  author: string
+  posts: CollectionEntry<'blog'>[]
+}
+---
+
+<Layout
+  title={`Articles by ${author} | Frontier`}
+  description={`Read ${author}’s articles on the Frontier blog.`}
+>
+  <main>
+    <PageHero headingPrimary={`Articles by ${author}`} compact />
+    <Section spacing="compact">
+      <BlogPostList posts={posts} />
+      <a
+        href="/blog"
+        class="mt-6 inline-flex font-bold underline underline-offset-4"
+        >All articles</a
+      >
+    </Section>
+  </main>
+</Layout>

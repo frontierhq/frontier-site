@@ -1,8 +1,8 @@
 {
-  "title": "Modernising a Security Integration Platform to Accelerate Automation",
+  "title": "Modernising a security integration platform ahead of a critical go-live",
   "slug": "modernising-security-integration-platform",
   "featured": true,
-  "summary": "A large enterprise customer needed to modernise a legacy integration platform responsible for synchronising security and engineering workflow data across multiple systems. We redesigned the architecture using a modular approach, dramatically improving maintainability, scalability, and performance while enabling the customer to meet a critical go-live deadline.",
+  "summary": "An enterprise team met its go-live deadline after modernising a platform that synchronised security and engineering workflow data. A modular architecture reduced processing times from more than four hours to minutes and made the platform easier to extend.",
   "clientType": "Technology",
   "environment": [
     "Python",
@@ -36,24 +36,9 @@
   ],
   "services": [
     {
-      "title": "Platform engineering & CI/CD",
-      "slug": "platform-engineering-and-cicd",
-      "summary": "Make the safest route to production the easiest one for your engineering teams."
-    },
-    {
-      "title": "Cloud platforms",
+      "title": "Cloud & hybrid platforms",
       "slug": "cloud-platforms",
-      "summary": "Build a cloud platform around your operating model, with security, cost and governance visible from the start."
-    },
-    {
-      "title": "Migrations and modernisation",
-      "slug": "migrations-and-modernisation",
-      "summary": "Modernise platforms and applications without losing control of the services people rely on."
-    },
-    {
-      "title": "Bare metal platforms",
-      "slug": "bare-metal-platforms",
-      "summary": "Give your teams reliable infrastructure they can provision, operate and change with confidence."
+      "summary": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation."
     }
   ]
 }

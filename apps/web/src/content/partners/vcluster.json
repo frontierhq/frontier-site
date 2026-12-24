@@ -20,12 +20,12 @@
     {
       "title": "Kubernetes platforms",
       "slug": "kubernetes-platforms",
-      "summary": "Give engineering teams a Kubernetes platform they can operate, secure and evolve with confidence."
+      "summary": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in."
     },
     {
-      "title": "Bare metal platforms",
+      "title": "Data centre & AI platforms",
       "slug": "bare-metal-platforms",
-      "summary": "Give your teams reliable infrastructure they can provision, operate and change with confidence."
+      "summary": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling."
     }
   ]
 }

@@ -1,26 +1,42 @@
 {
-  "title": "Cloud platforms",
+  "title": "Cloud & hybrid platforms",
   "slug": "cloud-platforms",
-  "featured": false,
-  "summary": "Build a cloud platform around your operating model, with security, cost and governance visible from the start.",
-  "overview": "Cloud should give your teams room to move, but provider defaults rarely reflect the way your organisation operates. As accounts, identities, policies and workloads grow, it becomes harder to see how a change will affect the whole environment.\n\nWe design and build cloud foundations around your teams, security posture and delivery model. From landing zones and identity integration to Infrastructure as Code and operational automation, we make the platform easier to understand, govern and evolve.",
-  "positioning": "Give your teams a cloud platform they can operate predictably and change without losing control.",
+  "featured": true,
+  "homepageAnchor": "cloud-hybrid",
+  "summary": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation.",
+  "overview": "Your workloads may span public cloud and infrastructure you own. Dependencies, security requirements and operating costs shape how those environments connect, what to move and what to modernise.\n\nWe design cloud landing zones and platform foundations across Azure, AWS and Google Cloud, connecting networking, federated identity and operational tooling across your data centre, Kubernetes and cloud environments. Shared automation keeps provisioning and configuration consistent, with observability giving operations teams a view across the estate.\n\nWe deliver data centre exit programmes, move workloads to public cloud or between virtualisation platforms, and modernise applications for their target environment. We map application and data dependencies, test migrations and plan staged cutovers around services that need to stay available. Governance, cost control and operational handover leave your teams ready to run the target environment.",
+  "positioning": "Build and connect the platforms your workloads need.",
   "capabilities": [
-    "Cloud landing zones",
-    "AWS, Azure and GCP platform engineering",
-    "Identity and access integration",
-    "Infrastructure as Code",
-    "FinOps and governance foundations",
-    "Cloud operations and automation"
+    "Public-cloud architecture and landing zones",
+    "Hybrid networking, federated identity and operational integration",
+    "Cross-environment provisioning and configuration automation",
+    "Data centre exit planning and delivery",
+    "Application and infrastructure dependency mapping",
+    "Workload, data and virtualisation migration",
+    "Application modernisation for public cloud",
+    "Migration testing, cutover and operational handover",
+    "Security controls and Infrastructure as Code",
+    "Reusable deployment pipelines with policy and security checks",
+    "FinOps, governance and operational automation"
   ],
   "outcomes": [
-    "Adopt cloud services with a clear operating model",
-    "Keep governance and compliance visible",
-    "Reduce operational complexity",
-    "Understand and control cloud costs",
-    "Operate accounts and environments consistently",
-    "Make changes with greater confidence"
+    "Move workloads onto cloud foundations built for your organisation",
+    "Manage access and configuration consistently across environments",
+    "Give operations teams a shared view of the estate",
+    "Account for application and data dependencies before migration",
+    "Manage continuity through migration testing and planned cutover",
+    "Retire data centre infrastructure as workloads move",
+    "Adapt applications to their target cloud environment",
+    "Understand cloud costs and govern consumption",
+    "Prepare teams to operate the platform after migration"
   ],
   "technologies": [],
-  "relatedCaseStudies": []
+  "relatedCaseStudies": [
+    {
+      "title": "Helping an AI SaaS team move from virtual machines to Kubernetes",
+      "slug": "ai-saas-kubernetes-modernisation",
+      "summary": "Cloud landing zones and reusable deployment workflows gave the team a foundation for moving from virtual machines to managed Kubernetes."
+    }
+  ],
+  "sortOrder": 2
 }

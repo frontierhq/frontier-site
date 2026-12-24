@@ -1,24 +1,27 @@
 {
-  "title": "Bare metal platforms",
+  "title": "Data centre & AI platforms",
   "slug": "bare-metal-platforms",
   "featured": true,
-  "summary": "Give your teams reliable infrastructure they can provision, operate and change with confidence.",
-  "overview": "Your modern platform still depends on the metal, operating systems and lifecycle processes underneath it. When those foundations drift or rely on manual work, every layer above becomes harder to change.\n\nWe design and build automated infrastructure foundations across servers, provisioning and secure Linux baselines. Your teams get a repeatable platform they can understand, operate and evolve as demand changes.",
-  "positioning": "Build reliable, automated foundations from the metal up, with the visibility and control to change them safely.",
+  "homepageAnchor": "data-centre-ai",
+  "summary": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling.",
+  "overview": "Your workloads may need to stay on premises for performance, data control or operational requirements. Your teams still need a repeatable way to provision infrastructure, keep configurations consistent and manage change as demand grows.\n\nWe design and build automated infrastructure control planes for bare metal and GPU platforms. We integrate cloud-native tooling with provisioning, secure Linux configuration and lifecycle management, giving your teams a consistent way to operate the infrastructure they own.",
+  "positioning": "Infrastructure control planes for the platforms you own.",
   "capabilities": [
-    "Bare metal provisioning and lifecycle automation",
-    "Secure operating system baselines",
-    "Infrastructure as Code",
-    "Hardware and platform integration",
-    "Observability and operational tooling"
+    "Automated infrastructure control planes",
+    "Bare metal and GPU platform engineering",
+    "Provisioning and lifecycle automation",
+    "Secure Linux configuration and baselines",
+    "Infrastructure as Code and cloud-native tooling",
+    "Policy and governance controls in provisioning workflows",
+    "Hardware, observability and operational integration"
   ],
   "outcomes": [
-    "Provision environments with less manual effort",
-    "See and reduce infrastructure drift",
-    "Operate infrastructure more consistently",
-    "Improve platform reliability",
-    "Keep lifecycle changes under control",
-    "Give teams a foundation they can evolve"
+    "Provision infrastructure through repeatable workflows",
+    "Keep configurations consistent across environments",
+    "Bring GPU infrastructure into the wider platform",
+    "Reduce manual provisioning and maintenance",
+    "Manage upgrades and lifecycle changes with clear controls",
+    "Leave teams able to operate and extend the platform"
   ],
   "technologies": [],
   "relatedCaseStudies": [],

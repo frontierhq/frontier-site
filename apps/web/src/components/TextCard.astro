@@ -1,63 +1,25 @@
 ---
-const {
-  title = '',
-  body = '',
-  theme = 'light',
-  accent = 'green',
-  showAccent = true,
-} = Astro.props as {
+import Card from './Card.astro'
+
+interface Props {
   title?: string
   body?: string
+  href?: string
   theme?: 'light' | 'dark'
   accent?: 'green' | 'cyan' | 'purple'
   showAccent?: boolean
 }
-
-const isDark = theme === 'dark'
-
-const accentClass =
-  accent === 'cyan'
-    ? 'frontier-gradient-cyan-blue'
-    : accent === 'purple'
-      ? 'frontier-gradient-cyan-purple'
-      : 'frontier-gradient-green-cyan'
+const { title = '', body = '', href, theme = 'light' } = Astro.props
 ---
 
-<article
-  class:list={[
-    'flex h-full flex-col p-8',
-    isDark
-      ? 'border border-frontier-cyan/10 bg-white/5'
-      : 'border border-frontier-light-grey bg-frontier-white',
-  ]}
->
-  {
-    showAccent && (
-      <div class:list={[accentClass, 'mb-6 h-1 w-16 rounded-full']} />
-    )
-  }
-
+<Card theme={theme} href={href}>
   <h3
     class:list={[
-      isDark ? 'text-xl text-frontier-white' : 'text-2xl text-frontier-dark',
-      'font-bold',
+      'text-2xl font-bold leading-tight',
+      href && 'frontier-card-link',
     ]}
   >
     {title}
   </h3>
-
-  {
-    body && (
-      <p
-        class:list={[
-          isDark
-            ? 'mt-4 text-frontier-light-grey'
-            : 'mt-5 text-frontier-mid-grey',
-          'text-sm leading-7',
-        ]}
-      >
-        {body}
-      </p>
-    )
-  }
-</article>
+  {body && <p class="mt-5 text-base leading-7 text-muted">{body}</p>}
+</Card>

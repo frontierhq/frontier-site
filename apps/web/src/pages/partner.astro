@@ -1,0 +1,91 @@
+---
+import { getCollection, getEntry } from 'astro:content'
+import CTASection from '../components/CTASection.astro'
+import PageHero from '../components/PageHero.astro'
+import PartnerDisclosure from '../components/PartnerDisclosure.astro'
+import Section from '../components/Section.astro'
+import { getServiceHref } from '../data/services'
+import Layout from '../layouts/Layout.astro'
+
+const page = await getEntry('pages', 'partner')
+if (!page?.data.hero)
+  throw new Error('The partner directory content is missing.')
+const serviceHrefs = new Map(
+  (await getCollection('services')).map(({ data }) => [
+    data.slug,
+    getServiceHref(data),
+  ])
+)
+const partners = (await getCollection('partners'))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name))
+  .map(({ data }) => ({
+    partner: data,
+    services: data.relatedServices.map((service) => {
+      const href = serviceHrefs.get(service.slug)
+      if (!href)
+        throw new Error(`Missing service for ${data.name}: ${service.slug}`)
+      return { title: service.title, href }
+    }),
+  }))
+const vendors = partners.filter(({ partner }) => partner.partnerType !== 'var')
+const resellers = partners.filter(
+  ({ partner }) => partner.partnerType === 'var'
+)
+---
+
+<Layout
+  title={page.data.seoTitle ?? page.data.title}
+  description={page.data.seoDescription}
+  activeNav="/partner"
+>
+  <main>
+    <PageHero {...page.data.hero} />
+    <Section
+      eyebrow="Technology partners"
+      heading="Your platform needs technologies that work together."
+      body="We help you select, integrate and operate technologies across infrastructure, cloud, Kubernetes, security, observability and delivery workflows."
+    >
+      <ul class="space-y-4" aria-label="Technology partners">
+        {
+          vendors.map((props) => (
+            <li>
+              <PartnerDisclosure {...props} />
+            </li>
+          ))
+        }
+      </ul>
+    </Section>
+    {
+      resellers.length > 0 && (
+        <Section
+          eyebrow="Value added resellers"
+          heading="Delivery capacity where your programme needs it."
+          body="Our reseller relationships add technology reach and local delivery capacity around the outcome you need."
+        >
+          <ul class="space-y-4" aria-label="Reseller partners">
+            {resellers.map((props) => (
+              <li>
+                <PartnerDisclosure {...props} />
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )
+    }
+    <Section
+      eyebrow="Our position"
+      heading="Your outcome sets the direction."
+      body="We choose technologies against your workload requirements and integrate them with the systems you already run. Your operating model shapes the architecture."
+      theme="dark"
+    />
+    <CTASection
+      eyebrow="Operate predictably. Innovate safely."
+      heading="What does your platform need to bring together?"
+      body="Tell us about your workloads and existing systems. We’ll help you select the technologies and do the integration work around them."
+      primaryCtaLabel="Talk to us about your platform"
+      primaryCtaUrl="/contact"
+      secondaryCtaLabel="See what we do"
+      secondaryCtaUrl="/#what-we-do"
+    />
+  </main>
+</Layout>

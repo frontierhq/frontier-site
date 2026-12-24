@@ -1,0 +1,35 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import EventDate from './EventDate.astro'
+
+interface Props {
+  events: CollectionEntry<'events'>[]
+}
+
+const { events } = Astro.props
+---
+
+<ul class="divide-y divide-rule border-y border-rule">
+  {
+    events.map(({ id, data }) => (
+      <li class="grid gap-3 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] sm:gap-8">
+        <div class="text-sm leading-6 text-muted">
+          <p class="font-bold text-ink">
+            <EventDate date={data.date} endDate={data.endDate} />
+          </p>
+          <p>{data.location}</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold tracking-tight [overflow-wrap:break-word] sm:text-2xl">
+            <a href={`/events/${id}`} class="underline underline-offset-4">
+              {data.title}
+            </a>
+          </h3>
+          <p class="mt-2 max-w-[65ch] text-base leading-7 text-muted">
+            {data.description}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

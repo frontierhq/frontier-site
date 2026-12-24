@@ -1,12 +1,12 @@
 ---
-import { getCollection } from 'astro:content'
+import { getEntry } from 'astro:content'
 
 import Layout from '../layouts/Layout.astro'
 import PageHero from '../components/PageHero.astro'
 import Section from '../components/Section.astro'
 import CTASection from '../components/CTASection.astro'
 import IconCard from '../components/IconCard.astro'
-import MembershipsAndCertifications from '../components/MembershipsAndCertifications.astro'
+import CaseStudyCard from '../components/CaseStudyCard.astro'
 
 type IconCardItem = {
   icon?: string
@@ -18,12 +18,20 @@ type IconCardItem = {
 
 type IconCardSection = {
   _type: 'iconCardSection'
+  id?: string
   eyebrow?: string
   heading?: string
   body?: string
   theme?: 'light' | 'dark'
   columns?: 2 | 3 | 4
+  layout?: 'list'
   cards?: IconCardItem[]
+}
+
+type CaseStudySection = {
+  _type: 'caseStudySection'
+  heading: string
+  slug: string
 }
 
 type CertifiedExpertiseSection = {
@@ -41,52 +49,79 @@ type CertifiedExpertiseSection = {
   }[]
 }
 
-const page = (await getCollection('pages')).find(
-  (entry) => entry.data.slug === 'kubernetes'
-)
+const page = await getEntry('pages', 'kubernetes')
+if (!page?.data.hero || !page.data.sections?.length)
+  throw new Error(
+    'The Kubernetes professional services page is missing its content.'
+  )
 
-const hero = page?.data.hero ?? {
-  eyebrow: 'Kubernetes Certified Service Provider',
-  headingPrimary: 'Give your teams a Kubernetes platform',
-  headingAccent: 'they can change with confidence.',
-  subHeading:
-    'As a Kubernetes Certified Service Provider, we help you design, build and integrate Kubernetes across cloud, hybrid and private infrastructure environments.',
-}
-
-const sections = (page?.data.sections ?? []) as Array<
-  IconCardSection | CertifiedExpertiseSection
+const { hero } = page.data
+const sections = page.data.sections as Array<
+  IconCardSection | CertifiedExpertiseSection | CaseStudySection
 >
+
+const caseStudySection = sections.find(
+  (section) => section._type === 'caseStudySection'
+)
+const caseStudy = caseStudySection
+  ? await getEntry('caseStudies', caseStudySection.slug)
+  : undefined
+if (caseStudySection && !caseStudy)
+  throw new Error(
+    `The Kubernetes page references a missing case study: ${caseStudySection.slug}`
+  )
 
 const cta = {
   eyebrow: 'Operate predictably. Innovate safely.',
   heading: 'What should Kubernetes make possible for your teams?',
-  body: 'Tell us what you need to achieve and where the current platform is holding you back. We’ll help you make the path forward visible.',
-  primaryCtaLabel: 'Let’s Talk',
+  body: 'Tell us about your workloads, existing clusters and operating requirements. We’ll work with your team to define the engineering, training or support you need.',
+  primaryCtaLabel: 'Talk to us about Kubernetes',
   primaryCtaUrl: '/contact',
-  secondaryCtaLabel: 'See What We Do',
-  secondaryCtaUrl: '/what-we-do',
+  secondaryCtaLabel: 'See what we do',
+  secondaryCtaUrl: '/#what-we-do',
 }
 
 function getColumnsClass(columns?: number) {
-  if (columns === 4) return 'lg:grid-cols-4'
+  if (columns === 4) return 'xl:grid-cols-4'
   if (columns === 2) return 'lg:grid-cols-2'
   return 'lg:grid-cols-3'
 }
 ---
 
 <Layout
-  title={page?.data.seoTitle ??
-    page?.data.title ??
-    'Kubernetes Consulting & Platform Engineering | Frontier'}
-  description={page?.data.seoDescription ??
-    'Design, build and operate secure Kubernetes platforms across cloud, hybrid and private infrastructure with a certified Frontier engineering team.'}
+  title={page.data.seoTitle ?? page.data.title}
+  description={page.data.seoDescription}
   activeNav="/kubernetes"
 >
   <main>
-    <PageHero {...hero} />
+    <PageHero {...hero} compact>
+      <a
+        slot="actions"
+        href={cta.primaryCtaUrl}
+        class="frontier-button frontier-button-primary plausible-event-name=Contact+CTA plausible-event-page=kubernetes plausible-event-placement=hero"
+      >
+        {cta.primaryCtaLabel}
+      </a>
+    </PageHero>
 
     {
       sections.map((section) => {
+        if (section._type === 'caseStudySection') {
+          return (
+            caseStudy && (
+              <Section heading={section.heading} spacing="compact">
+                <CaseStudyCard
+                  title={caseStudy.data.title}
+                  summary={caseStudy.data.summary}
+                  href={`/case-studies/${caseStudy.data.slug}`}
+                  accent="green-cyan"
+                  layout="banner"
+                />
+              </Section>
+            )
+          )
+        }
+
         if (section._type === 'certifiedExpertiseSection') {
           return (
             <Section
@@ -94,8 +129,9 @@ function getColumnsClass(columns?: number) {
               heading={section.heading}
               body={section.body}
               theme="light"
+              spacing="compact"
             >
-              <div class="grid items-center gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+              <div class="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
                 <a
                   href={
                     section.href ??
@@ -103,7 +139,7 @@ function getColumnsClass(columns?: number) {
                   }
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group border border-frontier-light-grey bg-frontier-white p-8 transition hover:-translate-y-1 hover:border-frontier-cyan/30 hover:shadow-2xl"
+                  class="frontier-card group"
                   aria-label={
                     section.logoAlt ??
                     'View Kubernetes Certified Service Provider programme'
@@ -117,28 +153,24 @@ function getColumnsClass(columns?: number) {
                     class="mx-auto h-40 w-auto"
                   />
 
-                  <p class="mt-6 text-center text-sm font-semibold text-frontier-dark transition group-hover:text-frontier-cyan">
+                  <p class="mt-6 text-center text-sm font-semibold text-frontier-dark transition group-hover:underline">
                     {section.linkLabel ?? 'View KCSP programme'} →
                   </p>
                 </a>
 
-                <div class="grid gap-6 md:grid-cols-3">
+                <ul class="divide-y divide-rule border-y border-rule">
                   {(section.cards ?? []).map((card) => (
-                    <article class="border border-frontier-light-grey bg-frontier-white p-8">
-                      <div class="frontier-gradient-green-cyan mb-6 h-1 w-16 rounded-full" />
-
-                      <h3 class="text-2xl font-bold text-frontier-dark">
-                        {card.title}
-                      </h3>
+                    <li class="py-4">
+                      <h3 class="text-xl font-bold">{card.title}</h3>
 
                       {card.body && (
-                        <p class="mt-5 text-sm leading-7 text-frontier-mid-grey">
+                        <p class="mt-2 max-w-[65ch] text-base leading-7 text-muted">
                           {card.body}
                         </p>
                       )}
-                    </article>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </Section>
           )
@@ -149,21 +181,38 @@ function getColumnsClass(columns?: number) {
 
           return (
             <Section
+              id={section.id}
               eyebrow={section.eyebrow}
               heading={section.heading}
               body={section.body}
               theme={theme}
+              spacing="compact"
             >
-              <div
-                class:list={[
-                  'grid gap-6 md:grid-cols-2',
-                  getColumnsClass(section.columns),
-                ]}
-              >
-                {(section.cards ?? []).map((card) => (
-                  <IconCard {...card} theme={theme} />
-                ))}
-              </div>
+              {section.layout === 'list' ? (
+                <ul class="grid gap-x-8 md:grid-cols-2 lg:gap-x-12">
+                  {(section.cards ?? []).map((card) => (
+                    <li class="border-t border-rule py-4">
+                      <h3 class="text-xl font-bold">{card.title}</h3>
+                      {card.body && (
+                        <p class="mt-2 max-w-[65ch] text-base leading-7 text-muted">
+                          {card.body}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div
+                  class:list={[
+                    'grid gap-6 md:grid-cols-2',
+                    getColumnsClass(section.columns),
+                  ]}
+                >
+                  {(section.cards ?? []).map((card) => (
+                    <IconCard {...card} theme={theme} />
+                  ))}
+                </div>
+              )}
             </Section>
           )
         }
@@ -171,8 +220,6 @@ function getColumnsClass(columns?: number) {
         return null
       })
     }
-
-    <MembershipsAndCertifications theme="light" compact />
 
     <CTASection {...cta} />
   </main>

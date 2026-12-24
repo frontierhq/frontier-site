@@ -2,14 +2,14 @@
 import '../styles/global.css'
 
 import Footer from '../components/Footer.astro'
-import MembershipsAndCertifications from '../components/MembershipsAndCertifications.astro'
 import Nav from '../components/Nav.astro'
 
 const {
   title = 'FrontierHQ',
-  description = 'Platform engineering for real-world environments.',
+  description = 'Data centre and AI platforms, cloud and hybrid platforms, and Kubernetes platforms.',
   activeNav = '',
   navVariant = 'dark',
+  noindex = false,
 } = Astro.props
 
 const pageTitle = title.includes('Frontier') ? title : `${title} | Frontier`
@@ -19,10 +19,19 @@ const canonicalUrl = new URL(
 ).toString()
 const isProductionDeploy =
   import.meta.env.PROD && import.meta.env.CONTEXT === 'production'
+const plausibleBootstrap = `
+  window.plausible = window.plausible || function (...args) {
+    (window.plausible.q = window.plausible.q || []).push(args);
+  };
+  window.plausible.init = window.plausible.init || function (options) {
+    window.plausible.o = options || {};
+  };
+  window.plausible.init();
+`
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -30,6 +39,7 @@ const isProductionDeploy =
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Frontier" />
@@ -44,35 +54,26 @@ const isProductionDeploy =
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
 
+    <!-- Privacy-friendly analytics by Plausible -->
     {
       isProductionDeploy && (
         <>
-          <!-- Privacy-friendly analytics by Plausible -->
           <script
             is:inline
             async
             src="https://plausible.io/js/pa-mCQkVx_dVk-1b34QZl55f.js"
-          ></script>
-          <script is:inline>
-            window.plausible =
-              window.plausible ||
-              function () {
-                ;(plausible.q = plausible.q || []).push(arguments)
-              }
-            plausible.init = plausible.init || function (i) {
-              plausible.o = i || {}
-            }
-            plausible.init()
-          </script>
+          />
+          <script is:inline set:html={plausibleBootstrap} />
         </>
       )
     }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@300;400;700;900&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/red-hat-display-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
 
     <meta name="generator" content={Astro.generator} />
@@ -81,12 +82,12 @@ const isProductionDeploy =
   <body
     class="bg-frontier-dark font-sans font-light text-frontier-white antialiased"
   >
-    <header class="absolute inset-x-0 top-0 z-50">
-      <Nav variant={navVariant} activeNav={activeNav} />
-    </header>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Nav variant={navVariant} activeNav={activeNav} />
 
-    <slot />
-    <MembershipsAndCertifications theme="dark" compact />
+    <div id="main-content" tabindex="-1">
+      <slot />
+    </div>
     <Footer />
   </body>
 </html>
