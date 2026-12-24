@@ -36,24 +36,9 @@
       "summary": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation."
     },
     {
-      "title": "Hybrid platform integration",
-      "slug": "hybrid-platforms",
-      "summary": "Connect data centre, Kubernetes and public-cloud environments with consistent networking, identity and operational tooling."
-    },
-    {
       "title": "Data centre & AI platforms",
       "slug": "bare-metal-platforms",
       "summary": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling."
-    },
-    {
-      "title": "Architecture & integration",
-      "slug": "consulting-and-integration",
-      "summary": "Define the platform architecture, integrate the right technologies and carry the engineering through to production."
-    },
-    {
-      "title": "Platform engineering & CI/CD",
-      "slug": "platform-engineering-and-cicd",
-      "summary": "Give engineering teams a repeatable route from code to production, with automation and security controls built in."
     }
   ]
 }

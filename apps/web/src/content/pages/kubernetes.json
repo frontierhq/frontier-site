@@ -12,7 +12,7 @@
         },
         {
           "title": "Kubernetes implementation",
-          "body": "We build and integrate Kubernetes on premises and in public cloud, automate cluster deployment and configuration, and containerise and migrate your applications.",
+          "body": "We build Kubernetes on premises and in public cloud, automate cluster deployment and configuration, and containerise applications. We adapt integrations and deployment workflows, test the migration and hand over the platform with your team.",
           "icon": "/icons/frontier/gitops.svg"
         },
         {
@@ -141,23 +141,17 @@
         {
           "title": "Data centre & AI platforms",
           "body": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling.",
-          "href": "/services/bare-metal-platforms",
+          "href": "/#data-centre-ai",
           "icon": "/icons/frontier/lifecycle.svg"
         },
         {
           "title": "Cloud & hybrid platforms",
           "body": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation.",
-          "href": "/services/cloud-platforms",
+          "href": "/#cloud-hybrid",
           "icon": "/icons/frontier/cloud.svg"
-        },
-        {
-          "title": "Platform engineering & CI/CD",
-          "body": "Give engineering teams a repeatable route from code to production, with automation and security controls built in.",
-          "href": "/services/platform-engineering-and-cicd",
-          "icon": "/icons/frontier/developer-platform.svg"
         }
       ],
-      "columns": 3,
+      "columns": 2,
       "eyebrow": "Related services",
       "heading": "Connect Kubernetes to the rest of your platform.",
       "theme": "light",

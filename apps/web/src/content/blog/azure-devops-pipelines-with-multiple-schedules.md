@@ -5,8 +5,8 @@ author: 'Neil'
 published: '2023-02-22'
 category: 'technical'
 related:
-  title: 'Platform engineering and CI/CD'
-  href: '/services/platform-engineering-and-cicd'
+  title: 'Platform engineering'
+  href: '/#what-we-do'
 ---
 
 ## Context
@@ -59,7 +59,7 @@ However, there’s a painful limitation: you cannot - within the YAML schema - s
 
 ADO exposes many [built in variables](https://learn.microsoft.com/en-us/azure/devops/pipelines/build/variables?view=azure-devops&tabs=yaml#agent-variables-devops-services), but it strangely seems that inspecting the trigger is one of them.
 
-You could create multiple pipelines - one for each schedule - with some hardcoded set of arguments to pass to your pipeline payload template, but that creates duplication, and will get unmanageable quickly. I am also working in a [Frontier Digital](/about) ADO framework where GitOps rules all, and there’s automation both upstream and downstream creating and consuming the config - even *this* pipeline will be programmatically created!
+You could create multiple pipelines - one for each schedule - with some hardcoded set of arguments to pass to your pipeline payload template, but that creates duplication, and will get unmanageable quickly. I am also working in a [Frontier Digital](/#how-we-work) ADO framework where GitOps rules all, and there’s automation both upstream and downstream creating and consuming the config - even *this* pipeline will be programmatically created!
 
 ## REST API to the rescue
 

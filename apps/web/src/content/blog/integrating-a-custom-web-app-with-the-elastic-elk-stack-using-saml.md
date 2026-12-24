@@ -5,8 +5,8 @@ author: 'Fraser'
 published: '2024-10-22'
 category: 'technical'
 related:
-  title: 'Architecture and integration'
-  href: '/services/consulting-and-integration'
+  title: 'How we work'
+  href: '/#how-we-work'
 ---
 
 We've been working with a financial services client to help them migrate from self-hosted Elastic (ELK) stacks to Elastic Cloud.

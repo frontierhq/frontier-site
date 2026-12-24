@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content'
+import { getServiceHref } from '../data/services'
 import Section from './Section.astro'
 import ServiceCard from './ServiceCard.astro'
 
@@ -20,7 +21,7 @@ const areas = (await getCollection('services', ({ data }) => data.featured))
         <ServiceCard
           title={area.title}
           summary={area.summary}
-          href={`/services/${area.slug}`}
+          href={getServiceHref(area)}
           theme="dark"
           accent={
             index % 3 === 0 ? 'green' : index % 3 === 1 ? 'cyan' : 'purple'

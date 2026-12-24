@@ -19,47 +19,25 @@
         "type": "what-we-do",
         "eyebrow": "What we do",
         "heading": "Platform engineering for the environments you run.",
-        "body": "Your next platform might run in your data centre, in public cloud or both. We design and build around that reality.",
+        "body": "Your next platform might run in your data centre, in public cloud or both. We design and build around your workloads and the systems your teams already run.",
         "items": [
           {
             "title": "Data centre and AI infrastructure",
             "body": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling.",
-            "href": "/services/bare-metal-platforms",
-            "linkLabel": "Explore bare metal engineering"
+            "inlineService": "bare-metal-platforms",
+            "linkLabel": "Learn more"
           },
           {
             "title": "Cloud and hybrid environments",
             "body": "Public-cloud foundations and connected environments, including data centre exit, migration and application modernisation.",
-            "href": "/services/cloud-platforms",
-            "linkLabel": "Explore cloud and hybrid engineering"
+            "inlineService": "cloud-platforms",
+            "linkLabel": "Learn more"
           },
           {
             "title": "Kubernetes engineering",
             "body": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in.",
-            "href": "/kubernetes",
-            "linkLabel": "Explore Kubernetes services"
-          }
-        ],
-        "delivery": [
-          {
-            "title": "Architecture and integration",
-            "body": "Choose technologies around your workloads and connect identity, networking and observability across the systems your teams run."
-          },
-          {
-            "title": "Developer platforms and delivery",
-            "body": "Build reusable pipelines, GitOps workflows and security checks so teams have a clear route to production.",
-            "href": "/services/platform-engineering-and-cicd",
-            "linkLabel": "Explore platform engineering and CI/CD"
-          },
-          {
-            "title": "Migration and modernisation",
-            "body": "Map application dependencies, test the move and plan cutover around the services that need to stay available."
-          },
-          {
-            "title": "Data platforms and analytics",
-            "body": "Build governed pipelines and data platforms that give teams reliable data for reporting, analysis and AI.",
-            "href": "/data-ai",
-            "linkLabel": "Explore data and AI engineering"
+            "inlineService": "kubernetes-platforms",
+            "linkLabel": "Learn more"
           }
         ]
       },
@@ -67,7 +45,7 @@
         "type": "how-we-work",
         "eyebrow": "How we work",
         "heading": "Start with what your teams need.",
-        "body": "We start by understanding your workloads, dependencies and what needs to change. We work alongside your teams from design through to production, then share the workflows and documentation they need to run and improve the platform.",
+        "body": "We work alongside your teams from architecture and technology selection through to production. Your workloads, dependencies and operating requirements shape the design and delivery plan. We build in security controls, test operational readiness and document the decisions and workflows your teams need to operate and improve the platform.",
         "steps": [
           {
             "title": "Understand",
@@ -75,19 +53,19 @@
           },
           {
             "title": "Design",
-            "body": "Define the architecture and a delivery plan your teams can put into practice."
+            "body": "Document the architecture and technology choices, then agree a delivery plan around your operating model."
           },
           {
             "title": "Integrate",
-            "body": "Connect infrastructure, security and delivery tooling around your workloads."
+            "body": "Connect the right technologies with existing infrastructure, identity and networking, with security controls and observability built in."
           },
           {
             "title": "Build",
-            "body": "Engineer, test and deploy the platform, including the migration work it needs."
+            "body": "Engineer, test and deploy the platform, including migration and operational readiness checks."
           },
           {
             "title": "Enable",
-            "body": "Give your teams the documentation, workflows and knowledge to operate it."
+            "body": "Share workflows, documentation and operational knowledge so your teams can own and improve the platform."
           }
         ]
       },

@@ -5,8 +5,8 @@ author: 'Craig'
 published: '2022-11-15'
 category: 'news'
 related:
-  title: 'About Frontier'
-  href: '/about'
+  title: 'How we work'
+  href: '/#how-we-work'
 ---
 
 It’s time for your business to move to the Cloud, but how do you ensure you get there safely, securely and without it running away with the pennies? Or perhaps you are already have a platform, but it isn’t working for you as well as you had hoped?

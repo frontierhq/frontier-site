@@ -21,26 +21,6 @@
   ],
   "relatedServices": [
     {
-      "title": "Platform engineering & CI/CD",
-      "slug": "platform-engineering-and-cicd",
-      "summary": "Give engineering teams a repeatable route from code to production, with automation and security controls built in."
-    },
-    {
-      "title": "Hybrid platform integration",
-      "slug": "hybrid-platforms",
-      "summary": "Connect data centre, Kubernetes and public-cloud environments with consistent networking, identity and operational tooling."
-    },
-    {
-      "title": "Migration & application modernisation",
-      "slug": "migrations-and-modernisation",
-      "summary": "Deliver data centre exit, public-cloud migration and application modernisation around the services your business relies on."
-    },
-    {
-      "title": "Architecture & integration",
-      "slug": "consulting-and-integration",
-      "summary": "Define the platform architecture, integrate the right technologies and carry the engineering through to production."
-    },
-    {
       "title": "Kubernetes platforms",
       "slug": "kubernetes-platforms",
       "summary": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in."

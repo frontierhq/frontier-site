@@ -5,8 +5,8 @@ author: 'Fraser'
 published: '2024-09-09'
 category: 'technical'
 related:
-  title: 'Platform engineering and CI/CD'
-  href: '/services/platform-engineering-and-cicd'
+  title: 'Platform engineering'
+  href: '/#what-we-do'
 ---
 
 Standardisation, efficiency and developer experience sit front and centre for us when helping customers to operate predictably and innovate safely. And it's the same when running our own platform. Service catalogs - curated collections of re-useable, versioned and supported components that meet organisational standards - are a step in the right direction.

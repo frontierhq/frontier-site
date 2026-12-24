@@ -107,7 +107,10 @@ const contactEventClass = `plausible-event-name=Contact+CTA plausible-event-page
     ) {
       const target = document.getElementById(destination.hash.slice(1))
       if (target?.hasAttribute('tabindex'))
-        requestAnimationFrame(() => target.focus({ preventScroll: true }))
+        requestAnimationFrame(() => {
+          if (!target.contains(document.activeElement))
+            target.focus({ preventScroll: true })
+        })
     }
   })
 

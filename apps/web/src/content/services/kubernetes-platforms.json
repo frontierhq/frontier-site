@@ -1,20 +1,25 @@
 {
   "title": "Kubernetes platforms",
   "slug": "kubernetes-platforms",
+  "homepageAnchor": "kubernetes",
   "featured": true,
   "summary": "Design, engineering and modernisation of Kubernetes platforms, with security, observability and delivery automation built in.",
-  "overview": "Your teams need Kubernetes to support application delivery and reliable operations. That takes a platform architecture that fits your workloads, along with consistent security, observability and delivery workflows.\n\nWe design, engineer and deploy Kubernetes platforms across on-premises infrastructure and public cloud. We modernise existing environments, migrate applications and integrate the tooling your teams need to manage clusters and release software reliably. Our work spans upstream Kubernetes and enterprise distributions such as OpenShift.",
+  "overview": "Your teams need Kubernetes to support application delivery and reliable operations. That takes a platform architecture that fits your workloads, along with consistent security, observability and delivery workflows.\n\nWe design, engineer and deploy Kubernetes platforms across on-premises infrastructure and public cloud. We modernise existing clusters and containerise applications, adapting their configuration, integrations and deployment workflows for Kubernetes. Migration testing and operational handover prepare your teams to run the platform. Our work spans upstream Kubernetes and enterprise distributions such as OpenShift.\n\nWe build internal developer platforms, GitOps workflows and reusable delivery patterns around how your teams release software. Security checks for application code, containers and the software supply chain are built into CI/CD, giving teams a consistent route to production.",
   "positioning": "Build a Kubernetes platform your teams can depend on.",
   "capabilities": [
     "Kubernetes architecture and platform design",
     "Cluster engineering, deployment and lifecycle automation",
     "OpenShift and Kubernetes modernisation",
     "Application containerisation and migration",
+    "Migration testing and operational handover",
     "GitOps, CI/CD and developer workflows",
+    "Internal developer platforms and reusable delivery patterns",
+    "Software supply chain, application and container security checks in CI/CD",
     "Security, observability and operational integration"
   ],
   "outcomes": [
-    "Deploy applications through consistent workflows",
+    "Release software through reusable pipelines and deployment patterns",
+    "Move applications through tested migration and cutover plans",
     "Operate clusters with clear ownership and lifecycle processes",
     "Manage upgrades and platform changes more safely",
     "Build security controls into delivery and runtime",

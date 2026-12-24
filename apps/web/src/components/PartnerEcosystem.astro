@@ -18,7 +18,7 @@ const { section, partners } = Astro.props
   heading={section.heading}
   body={section.body}
   headerActionLabel="View all partners"
-  headerActionUrl="/partners"
+  headerActionUrl="/partner"
 >
   <ul
     class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6"
@@ -26,20 +26,23 @@ const { section, partners } = Astro.props
   >
     {
       partners.map((partner) => (
-        <li
-          data-theme="light"
-          class="flex min-h-24 items-center justify-center rounded-xl border border-rule bg-frontier-white p-4 text-center text-frontier-dark"
-        >
-          {partner.logo ? (
-            <img
-              src={partner.logo}
-              alt={partner.name}
-              class="h-14 w-full object-contain"
-              loading="lazy"
-            />
-          ) : (
-            <span class="text-lg font-bold">{partner.name}</span>
-          )}
+        <li data-theme="light">
+          <a
+            href={`/partner/#partner-${partner.slug}`}
+            aria-label={`Learn more about ${partner.name}`}
+            class="flex min-h-24 items-center justify-center rounded-xl border border-rule bg-frontier-white p-4 text-center text-frontier-dark"
+          >
+            {partner.logo ? (
+              <img
+                src={partner.logo}
+                alt={partner.name}
+                class="h-14 w-full object-contain"
+                loading="lazy"
+              />
+            ) : (
+              <span class="text-lg font-bold">{partner.name}</span>
+            )}
+          </a>
         </li>
       ))
     }

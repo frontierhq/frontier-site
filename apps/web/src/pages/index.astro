@@ -31,12 +31,20 @@ const studies = await getCollection('caseStudies')
 const caseSection = homepage.sections.find(
   (section) => section.type === 'case-studies'
 )
-const caseStudies = (caseSection?.slugs ?? []).map((slug) => {
+const highlightedStudies = (caseSection?.slugs ?? []).map((slug) => {
   const study = studies.find((entry) => entry.data.slug === slug)
   if (!study)
     throw new Error(`The homepage references a missing case study: ${slug}`)
   return study.data
 })
+const highlightedSlugs = new Set(highlightedStudies.map((study) => study.slug))
+const caseStudies = [
+  ...highlightedStudies,
+  ...studies
+    .filter(({ data }) => !highlightedSlugs.has(data.slug))
+    .sort((a, b) => a.data.title.localeCompare(b.data.title))
+    .map(({ data }) => data),
+]
 ---
 
 <Layout

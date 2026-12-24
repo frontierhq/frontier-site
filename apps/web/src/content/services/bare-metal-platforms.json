@@ -2,6 +2,7 @@
   "title": "Data centre & AI platforms",
   "slug": "bare-metal-platforms",
   "featured": true,
+  "homepageAnchor": "data-centre-ai",
   "summary": "Automated control planes for bare metal and GPU infrastructure, built with cloud-native tooling.",
   "overview": "Your workloads may need to stay on premises for performance, data control or operational requirements. Your teams still need a repeatable way to provision infrastructure, keep configurations consistent and manage change as demand grows.\n\nWe design and build automated infrastructure control planes for bare metal and GPU platforms. We integrate cloud-native tooling with provisioning, secure Linux configuration and lifecycle management, giving your teams a consistent way to operate the infrastructure they own.",
   "positioning": "Infrastructure control planes for the platforms you own.",
@@ -11,6 +12,7 @@
     "Provisioning and lifecycle automation",
     "Secure Linux configuration and baselines",
     "Infrastructure as Code and cloud-native tooling",
+    "Policy and governance controls in provisioning workflows",
     "Hardware, observability and operational integration"
   ],
   "outcomes": [

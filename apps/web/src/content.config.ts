@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content'
+import { defineCollection, reference } from 'astro:content'
 import { glob } from 'astro/loaders'
 import { z } from 'astro/zod'
 
@@ -22,8 +22,13 @@ const serviceSummary = contentCard.extend({
 const homepageSection = z.discriminatedUnion('type', [
   sectionIntroduction.extend({
     type: z.literal('what-we-do'),
-    items: z.array(serviceSummary).min(1),
-    delivery: z.array(serviceSummary).min(1).optional(),
+    items: z
+      .array(
+        serviceSummary.extend({
+          inlineService: reference('services').optional(),
+        })
+      )
+      .min(1),
   }),
   sectionIntroduction.extend({
     type: z.literal('how-we-work'),
@@ -58,6 +63,10 @@ const services = defineCollection({
     overview: z.string().optional(),
     positioning: z.string().optional(),
     sortOrder: z.number().optional(),
+    homepageAnchor: z
+      .string()
+      .regex(/^[a-z][a-z0-9-]*$/)
+      .optional(),
     capabilities: z.array(z.string()).default([]),
     outcomes: z.array(z.string()).default([]),
     technologies: z.array(z.string()).default([]),

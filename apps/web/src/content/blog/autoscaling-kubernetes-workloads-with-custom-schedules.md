@@ -6,7 +6,7 @@ published: '2023-08-03'
 category: 'technical'
 related:
   title: 'Kubernetes professional services'
-  href: '/kubernetes'
+  href: '/#kubernetes'
 ---
 
 ## Context

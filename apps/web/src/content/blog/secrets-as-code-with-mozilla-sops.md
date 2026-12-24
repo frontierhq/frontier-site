@@ -5,8 +5,8 @@ author: 'Anthony'
 published: '2023-03-01'
 category: 'technical'
 related:
-  title: 'Platform engineering and CI/CD'
-  href: '/services/platform-engineering-and-cicd'
+  title: 'Platform engineering'
+  href: '/#what-we-do'
 ---
 
 ## The problem

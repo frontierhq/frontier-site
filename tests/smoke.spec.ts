@@ -8,6 +8,12 @@ const blogPosts = readdirSync(
   .filter((name) => name.endsWith('.md'))
   .map((name) => `/blog/${name.slice(0, -3)}`)
 
+const caseStudies = readdirSync(
+  resolve(__dirname, '../apps/web/src/content/case-studies')
+)
+  .filter((name) => name.endsWith('.json'))
+  .map((name) => `/case-studies/${name.slice(0, -5)}`)
+
 const legacyRoutes = readFileSync(
   resolve(__dirname, '../apps/web/public/_redirects'),
   'utf8'
@@ -19,27 +25,18 @@ const legacyRoutes = readFileSync(
 
 const pages = [
   '/',
-  '/how-we-work',
-  '/case-studies',
-  '/partners',
-  '/about',
+  '/partner',
   '/contact',
   '/legal/privacy',
   '/legal/terms',
   '/kubernetes',
-  '/services/bare-metal-platforms',
-  '/services/kubernetes-platforms',
-  '/services/cloud-platforms',
-  '/services/platform-engineering-and-cicd',
-  '/data-ai',
-  '/products',
-  '/products/sheriff',
   '/blog',
   '/blog/author/fraser',
   '/events',
   '/events/beyond-observability-2026',
   '/events/openshift-virtualization-2026',
   ...blogPosts,
+  ...caseStudies,
 ]
 
 test.describe('site smoke tests', () => {
@@ -50,6 +47,9 @@ test.describe('site smoke tests', () => {
       await expect(page.locator('body')).toBeVisible()
       await expect(page).toHaveTitle(/Frontier/)
       await expect(page.locator('main h1')).toContainText(/\S/)
+      await expect(
+        page.locator('a[href="/kubernetes"], a[href="/kubernetes/"]')
+      ).toHaveCount(0)
     })
   }
 

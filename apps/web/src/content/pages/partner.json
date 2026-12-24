@@ -1,0 +1,12 @@
+{
+  "title": "Partners",
+  "slug": "partner",
+  "seoTitle": "Technology Partners | Frontier",
+  "seoDescription": "Frontier integrates infrastructure, Kubernetes, cloud, security and delivery technologies into platforms built around your workloads.",
+  "hero": {
+    "eyebrow": "Partners",
+    "headingPrimary": "Build around your outcome.",
+    "headingAccent": "Keep your options open.",
+    "subHeading": "We select and integrate technologies around your workloads, existing systems and operating requirements, from data centre infrastructure to Kubernetes and public cloud."
+  }
+}
